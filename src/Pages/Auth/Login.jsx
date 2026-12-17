@@ -1,7 +1,10 @@
 
 function Login() {
   return (
-    <div>Login</div>
+    <div className="bg-primary">
+    <h2 className="text-center text-secondary">Login</h2>
+
+    </div>
   )
 }
 
