@@ -1,8 +1,10 @@
 function Home() {
   return (
-    <div className='bg-color-primary h-screen w-screen flex justify-center items-center'>
-      <h1 className='text-3xl font-bold'>Welcome to the Home Page</h1>
-    </div>
+    <>
+      <div className='flex min-h-[calc(100svh-88px)] items-center justify-center'>
+        <h1 className='text-3xl font-bold'>Welcome to the Home Page</h1>
+      </div>
+    </>
   )
 }
 
