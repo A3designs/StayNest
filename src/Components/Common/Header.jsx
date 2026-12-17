@@ -26,8 +26,11 @@ function Header() {
         </Link>
 
         <nav aria-label='Main navigation' className='hidden items-center gap-1 lg:flex'>
+          <NavLink to='/' end className={navClass}>
+            Home
+          </NavLink>
           <NavLink to='/properties' className={navClass}>
-            Explore stays
+            Browse homes
           </NavLink>
         </nav>
 
@@ -65,11 +68,18 @@ function Header() {
         >
           <nav aria-label='Mobile navigation' className='flex flex-col gap-1'>
             <Link
+              to='/'
+              onClick={closeMenu}
+              className='flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white'
+            >
+              Home
+            </Link>
+            <Link
               to='/properties'
               onClick={closeMenu}
               className='flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white'
             >
-              Explore stays
+              Browse homes
             </Link>
             <div className='mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-3'>
               <Link
