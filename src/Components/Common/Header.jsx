@@ -29,9 +29,6 @@ function Header() {
           <NavLink to='/properties' className={navClass}>
             Explore stays
           </NavLink>
-          <NavLink to='/owner/properties/new' className={navClass}>
-            List your property
-          </NavLink>
         </nav>
 
         <div className='hidden items-center gap-2 lg:flex'>
@@ -73,13 +70,6 @@ function Header() {
               className='flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white'
             >
               Explore stays
-            </Link>
-            <Link
-              to='/owner/properties/new'
-              onClick={closeMenu}
-              className='flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white'
-            >
-              List your property
             </Link>
             <div className='mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-3'>
               <Link
