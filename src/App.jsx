@@ -1,5 +1,6 @@
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './Components/Common/Header'
+import Footer from './Components/Common/Footer'
 import Login from './Pages/Auth/Login'
 import Register from './Pages/Auth/Register'
 import Home from './Pages/Customer/Home'
@@ -12,6 +13,12 @@ import EquiryDetails from './Pages/Owner/EquiryDetails'
 import NotFound from './Pages/Customer/NotFound'
 
 function App() {
+  const { pathname } = useLocation()
+  const hideFooter =
+    pathname.startsWith('/owner') ||
+    pathname === '/login' ||
+    pathname === '/register'
+
   return (
     <>
       <Header />
@@ -30,6 +37,7 @@ function App() {
         <Route path='/owner/enquiries/:id' element={<EquiryDetails />} />
         <Route path='*' element={<NotFound />} />
       </Routes>
+      {!hideFooter && <Footer />}
     </>
   )
 }

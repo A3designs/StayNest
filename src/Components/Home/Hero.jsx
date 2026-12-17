@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { CalendarDays, MapPin, Search, Tag } from 'lucide-react'
 
 const today = new Date().toISOString().split('T')[0]
-const popularCities = ['Bengaluru', 'Pune', 'Hyderabad', 'Goa']
+const popularCities = ['Kakkanad', 'Edappally', 'Marine Drive', 'Tripunithura']
 
 const inputClass =
   'w-full rounded-2xl border border-primary/15 bg-white px-4 py-3 pl-11 text-sm text-primary placeholder:text-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
@@ -42,7 +42,7 @@ function Hero() {
           StayNest Rentals
         </p>
         <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-5xl">
-          Find apartments, villas and rooms for rent
+          Find apartments, villas and rooms in Kochi
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
           Browse homes by city, property type and move-in date. Enquire on a
