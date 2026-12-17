@@ -132,7 +132,7 @@ function Hero() {
           <Link
             key={city}
             to={`/properties?search=${city}`}
-            className="rounded-full border border-white/20 px-3 py-1 font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+            className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
           >
             {city}
           </Link>

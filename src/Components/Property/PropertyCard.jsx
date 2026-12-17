@@ -33,7 +33,7 @@ function PropertyCard({ property, linkSuffix = '' }) {
         <img
           src={property.images[0]}
           alt={property.title}
-          className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+          className="h-56 w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
         <span className="absolute left-4 top-4 rounded-full bg-sage px-3 py-1 text-xs font-bold text-primary">
           {property.category}
@@ -49,13 +49,13 @@ function PropertyCard({ property, linkSuffix = '' }) {
           <h3 className="line-clamp-1 text-lg font-bold text-primary transition group-hover:text-secondary">
             {property.title}
           </h3>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-primary/70">
+          <p className="mt-1 flex items-center gap-1.5 text-sm text-primary/80">
             <MapPin size={16} className="shrink-0 text-secondary" />
             {property.area}, {property.city}
           </p>
         </div>
 
-        <p className="text-sm text-primary/70">
+        <p className="text-sm text-primary/80">
           {property.configuration} · {property.furnishing} · {property.areaSqft} sq.ft
         </p>
 
@@ -74,7 +74,7 @@ function PropertyCard({ property, linkSuffix = '' }) {
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-primary/70">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-primary/80">
           <span className="inline-flex items-center gap-1.5">
             <CalendarRange size={14} className="text-secondary" />
             {property.agreementMonths} months agreement
@@ -97,9 +97,9 @@ function PropertyCard({ property, linkSuffix = '' }) {
             <span className="text-xl font-bold text-primary">
               {formatINR(property.rent)}
             </span>{' '}
-            <span className="text-sm text-primary/60">/month</span>
+            <span className="text-sm text-primary/80">/month</span>
           </p>
-          <p className="text-xs text-primary/60">{property.reviewCount} reviews</p>
+          <p className="text-xs text-primary/80">{property.reviewCount} reviews</p>
         </div>
       </div>
     </Link>

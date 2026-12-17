@@ -339,12 +339,12 @@ function PropertyView() {
             <span className="rounded-full bg-sage px-3 py-1 text-xs font-bold text-primary">
               {property.category}
             </span>
-            <span className="text-sm font-medium text-primary/70">
+            <span className="text-sm font-medium text-primary/80">
               {property.configuration} · {property.furnishing}
             </span>
           </div>
           <h1 className="mt-3 text-3xl font-bold text-primary">{property.title}</h1>
-          <p className="mt-2 flex items-center gap-1.5 text-primary/70">
+          <p className="mt-2 flex items-center gap-1.5 text-primary/80">
             <MapPin size={18} className="text-secondary" />
             {property.area}, {property.city}
           </p>
@@ -352,7 +352,7 @@ function PropertyView() {
         <p className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary shadow-sm">
           <Star size={16} className="fill-sage text-sage" />
           {property.rating}
-          <span className="font-normal text-primary/60">
+          <span className="font-normal text-primary/80">
             ({property.reviewCount} reviews)
           </span>
         </p>
@@ -406,7 +406,7 @@ function PropertyView() {
                 Up to {property.maxOccupants} occupants
               </span>
             </div>
-            <p className="mt-4 leading-relaxed text-primary/70">
+            <p className="mt-4 leading-relaxed text-primary/80">
               {property.description}
             </p>
           </section>
@@ -419,14 +419,14 @@ function PropertyView() {
                   key={fact.label}
                   className="rounded-2xl bg-background px-4 py-3"
                 >
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-primary/60">
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-primary/80">
                     {fact.label}
                   </dt>
                   <dd className="mt-1 font-semibold text-primary">{fact.value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-sm text-primary/60">
+            <p className="mt-4 text-sm text-primary/80">
               Agreement of {property.agreementMonths} months runs from your
               move-in date once the booking is confirmed.
             </p>
@@ -456,9 +456,9 @@ function PropertyView() {
               <span className="text-2xl font-bold text-primary">
                 {formatINR(property.rent)}
               </span>{' '}
-              <span className="text-primary/60">/month</span>
+              <span className="text-primary/80">/month</span>
             </p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-primary/60">
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-primary/80">
               <Star size={15} className="fill-sage text-sage" />
               {property.rating} · {property.reviewCount} reviews
             </p>
@@ -479,7 +479,7 @@ function PropertyView() {
                   onChange={(event) => setMoveIn(event.target.value)}
                   className={inputClass}
                 />
-                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-primary/60">
+                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-primary/80">
                   <CalendarDays size={13} className="text-secondary" />
                   Available from {formatDate(property.availableFrom)}
                 </p>
@@ -531,7 +531,7 @@ function PropertyView() {
             </div>
 
             {/* EnquiryForm (teammate) will be added here */}
-            <p className="mt-4 text-xs leading-relaxed text-primary/60">
+            <p className="mt-4 text-xs leading-relaxed text-primary/80">
               Pick your move-in date above — the enquiry form plugs in here,
               and the advance payment follows once the owner accepts.
             </p>

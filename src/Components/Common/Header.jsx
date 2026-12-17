@@ -31,6 +31,15 @@ function Header() {
     return () => desktopQuery.removeEventListener('change', handleChange)
   }, [])
 
+  useEffect(() => {
+    if (!isMenuOpen) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false)
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isMenuOpen])
+
   const closeMenu = () => setIsMenuOpen(false)
 
   const activeCategory =
@@ -71,7 +80,7 @@ function Header() {
             <span className='block text-lg font-bold text-white'>
               Stay<span className='text-sage'>Nest</span>
             </span>
-            <span className='hidden text-[10px] font-medium text-white/60 sm:block'>
+            <span className='hidden text-xs font-medium text-white/60 sm:block'>
               Find your perfect stay
             </span>
           </span>
@@ -137,7 +146,7 @@ function Header() {
       {isMenuOpen && (
         <div
           id='mobile-navigation'
-          className='mx-3 mt-2 max-w-7xl rounded-[2rem] border border-white/10 bg-primary p-3 shadow-xl sm:mx-4 lg:hidden lg:mx-auto'
+          className='absolute left-1/2 top-full mt-2 w-[calc(100%-24px)] max-w-7xl -translate-x-1/2 rounded-[2rem] border border-white/10 bg-primary p-3 shadow-xl sm:w-[calc(100%-32px)] lg:hidden'
         >
           <nav aria-label='Mobile navigation' className='flex flex-col gap-1'>
             <Link
@@ -157,7 +166,7 @@ function Header() {
               All homes
             </Link>
 
-            <p className='px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-widest text-white/50'>
+            <p className='px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-widest text-white/70'>
               Browse by type
             </p>
             <div className='grid grid-cols-3 gap-2 px-1 pb-2'>

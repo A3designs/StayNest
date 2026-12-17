@@ -56,7 +56,7 @@ function Footer() {
           </p>
           <a
             href='mailto:hello@staynest.in'
-            className={`mt-2 inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-sage ${focusRing}`}
+            className={`mt-2 inline-flex min-h-11 items-center gap-2 text-sm text-white/70 transition hover:text-sage ${focusRing}`}
           >
             <Mail size={16} className='shrink-0 text-sage' />
             hello@staynest.in
@@ -67,12 +67,12 @@ function Footer() {
           <h2 className='text-sm font-bold uppercase tracking-widest text-sage'>
             Explore
           </h2>
-          <ul className='mt-4 space-y-2.5'>
+          <ul className='mt-4 space-y-1'>
             {exploreLinks.map((link) => (
               <li key={link.label}>
                 <Link
                   to={link.to}
-                  className={`text-sm text-white/70 transition hover:text-white ${focusRing}`}
+                  className={`inline-flex min-h-11 items-center text-sm text-white/70 transition hover:text-white ${focusRing}`}
                 >
                   {link.label}
                 </Link>
@@ -85,12 +85,12 @@ function Footer() {
           <h2 className='text-sm font-bold uppercase tracking-widest text-sage'>
             Kochi localities
           </h2>
-          <ul className='mt-4 space-y-2.5'>
+          <ul className='mt-4 space-y-1'>
             {localityLinks.map((locality) => (
               <li key={locality}>
                 <Link
                   to={`/properties?search=${encodeURIComponent(locality)}`}
-                  className={`text-sm text-white/70 transition hover:text-white ${focusRing}`}
+                  className={`inline-flex min-h-11 items-center text-sm text-white/70 transition hover:text-white ${focusRing}`}
                 >
                   Homes in {locality}
                 </Link>
@@ -103,12 +103,12 @@ function Footer() {
           <h2 className='text-sm font-bold uppercase tracking-widest text-sage'>
             Get started
           </h2>
-          <ul className='mt-4 space-y-2.5'>
+          <ul className='mt-4 space-y-1'>
             {accountLinks.map((link) => (
               <li key={link.label}>
                 <Link
                   to={link.to}
-                  className={`text-sm text-white/70 transition hover:text-white ${focusRing}`}
+                  className={`inline-flex min-h-11 items-center text-sm text-white/70 transition hover:text-white ${focusRing}`}
                 >
                   {link.label}
                 </Link>
@@ -124,7 +124,7 @@ function Footer() {
       </div>
 
       <div className='border-t border-white/10'>
-        <div className='mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-white/50 sm:flex-row sm:px-6 sm:text-left lg:px-8'>
+        <div className='mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-white/70 sm:flex-row sm:px-6 sm:text-left lg:px-8'>
           <p>© {year} StayNest. All rights reserved.</p>
           <p>Apartments · Villas · Rooms — now in Kochi, Kerala</p>
         </div>
