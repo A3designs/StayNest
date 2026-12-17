@@ -1,40 +1,113 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
-import logo from '../../assets/logo.png'
-
-const navClass = ({ isActive }) =>
-  `rounded-full px-4 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
-    isActive
-      ? 'bg-white/10 font-semibold text-white'
-      : 'font-medium text-white/70 hover:bg-white/10 hover:text-white'
-  }`
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { House, Menu, X } from 'lucide-react'
 
 const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 focus-visible:ring-offset-black'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+
+const categories = [
+  { label: 'Apartments', value: 'Apartment' },
+  { label: 'Villas', value: 'Villa' },
+  { label: 'Rooms', value: 'Room' },
+]
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const location = useLocation()
+
+  const routeKey = `${location.pathname}${location.search}`
+  const [prevRouteKey, setPrevRouteKey] = useState(routeKey)
+  if (routeKey !== prevRouteKey) {
+    setPrevRouteKey(routeKey)
+    setIsMenuOpen(false)
+  }
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 1024px)')
+    const handleChange = (event) => {
+      if (event.matches) setIsMenuOpen(false)
+    }
+    desktopQuery.addEventListener('change', handleChange)
+    return () => desktopQuery.removeEventListener('change', handleChange)
+  }, [])
 
   const closeMenu = () => setIsMenuOpen(false)
 
+  const activeCategory =
+    location.pathname === '/properties'
+      ? new URLSearchParams(location.search).get('category')
+      : null
+  const isHomeActive = location.pathname === '/'
+  const isAllHomesActive =
+    location.pathname.startsWith('/properties') && !activeCategory
+
+  const navClass = (isActive) =>
+    `inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage xl:px-4 xl:text-sm ${
+      isActive
+        ? 'bg-white/10 font-semibold text-white'
+        : 'font-medium text-white/70 hover:bg-white/10 hover:text-white'
+    }`
+
+  const mobileLinkClass = (isActive) =>
+    `flex min-h-11 items-center rounded-full px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+      isActive
+        ? 'bg-white/10 font-semibold text-white'
+        : 'font-medium text-white/80 hover:bg-white/10 hover:text-white'
+    }`
+
   return (
-    <div className='sticky top-0 z-50 px-3 pt-3 sm:px-4'>
-      <header className='mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-3 rounded-full border border-white/10 bg-black px-4 shadow-xl sm:px-5'>
-        <Link to='/' aria-label='StayNest home' onClick={closeMenu} className={`flex items-center rounded-full ${focusRing}`}>
-          <img src={logo} alt='StayNest' width={1536} height={1024} className='h-14 w-auto sm:h-16' />
+    <div className='sticky top-0 z-50 sm:px-4 sm:pt-3'>
+      <header className='mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-2 border-b border-sage/20 bg-primary px-3 shadow-lg sm:min-h-[76px] sm:gap-3 sm:rounded-full sm:border sm:px-5 sm:shadow-xl'>
+        <Link
+          to='/'
+          aria-label='StayNest home'
+          onClick={closeMenu}
+          className={`flex shrink-0 items-center gap-2.5 rounded-full ${focusRing}`}
+        >
+          <span className='inline-flex h-11 w-11 items-center justify-center rounded-full bg-sage text-primary'>
+            <House size={22} />
+          </span>
+          <span className='leading-tight'>
+            <span className='block text-lg font-bold text-white'>
+              Stay<span className='text-sage'>Nest</span>
+            </span>
+            <span className='hidden text-[10px] font-medium text-white/60 sm:block'>
+              Find your perfect stay
+            </span>
+          </span>
         </Link>
 
-        <nav aria-label='Main navigation' className='hidden items-center gap-1 lg:flex'>
-          <NavLink to='/' end className={navClass}>
+        <nav aria-label='Main navigation' className='hidden items-center gap-0.5 lg:flex xl:gap-1'>
+          <Link
+            to='/'
+            aria-current={isHomeActive ? 'page' : undefined}
+            className={navClass(isHomeActive)}
+          >
             Home
-          </NavLink>
-          <NavLink to='/properties' className={navClass}>
-            Browse homes
-          </NavLink>
+          </Link>
+          <Link
+            to='/properties'
+            aria-current={isAllHomesActive ? 'page' : undefined}
+            className={navClass(isAllHomesActive)}
+          >
+            All homes
+          </Link>
+          {categories.map((category) => {
+            const isActive = activeCategory === category.value
+            return (
+              <Link
+                key={category.value}
+                to={`/properties?category=${category.value}`}
+                aria-current={isActive ? 'page' : undefined}
+                className={navClass(isActive)}
+              >
+                {category.label}
+              </Link>
+            )
+          })}
         </nav>
 
-        <div className='hidden items-center gap-2 lg:flex'>
+        <div className='hidden shrink-0 items-center gap-2 lg:flex'>
           <Link
             to='/login'
             className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10 ${focusRing}`}
@@ -64,35 +137,62 @@ function Header() {
       {isMenuOpen && (
         <div
           id='mobile-navigation'
-          className='mx-auto mt-2 max-w-6xl rounded-[2rem] border border-white/10 bg-black p-3 shadow-xl lg:hidden'
+          className='mx-3 mt-2 max-w-7xl rounded-[2rem] border border-white/10 bg-primary p-3 shadow-xl sm:mx-4 lg:hidden lg:mx-auto'
         >
           <nav aria-label='Mobile navigation' className='flex flex-col gap-1'>
             <Link
               to='/'
               onClick={closeMenu}
-              className='flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white'
+              aria-current={isHomeActive ? 'page' : undefined}
+              className={mobileLinkClass(isHomeActive)}
             >
               Home
             </Link>
             <Link
               to='/properties'
               onClick={closeMenu}
-              className='flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white'
+              aria-current={isAllHomesActive ? 'page' : undefined}
+              className={mobileLinkClass(isAllHomesActive)}
             >
-              Browse homes
+              All homes
             </Link>
+
+            <p className='px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-widest text-white/50'>
+              Browse by type
+            </p>
+            <div className='grid grid-cols-3 gap-2 px-1 pb-2'>
+              {categories.map((category) => {
+                const isActive = activeCategory === category.value
+                return (
+                  <Link
+                    key={category.value}
+                    to={`/properties?category=${category.value}`}
+                    onClick={closeMenu}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`flex min-h-11 items-center justify-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+                      isActive
+                        ? 'bg-sage font-semibold text-primary'
+                        : 'bg-white/10 text-white/80 hover:bg-white/20 hover:text-white'
+                    }`}
+                  >
+                    {category.label}
+                  </Link>
+                )
+              })}
+            </div>
+
             <div className='mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-3'>
               <Link
                 to='/login'
                 onClick={closeMenu}
-                className='flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10'
+                className='flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
               >
                 Log in
               </Link>
               <Link
                 to='/register'
                 onClick={closeMenu}
-                className='flex min-h-11 items-center justify-center rounded-full bg-sage px-4 text-sm font-semibold text-primary transition-colors hover:bg-white'
+                className='flex min-h-11 items-center justify-center rounded-full bg-sage px-4 text-sm font-semibold text-primary transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
               >
                 Sign up
               </Link>
