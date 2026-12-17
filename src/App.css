@@ -1,0 +1,23 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #263F35;
+  --color-secondary: #527461;
+  --color-sage: #A8B99F;
+  --color-background: #F4F1E8;
+  --color-white: #FFFFFF;
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #F4F1E8;
+  color: #263F35;
+  font-family: 'Inter', sans-serif;
+}

@@ -1,10 +1,7 @@
 
-
 function Login() {
   return (
-    <div>
-
-    </div>
+    <div>Login</div>
   )
 }
 
