@@ -510,7 +510,7 @@ function AllProperties() {
       )}
 
       <div className="mt-8 flex items-start gap-8">
-        <aside className="sticky top-28 hidden max-h-[calc(100vh-9rem)] w-72 shrink-0 overflow-y-auto overscroll-contain rounded-3xl border border-transparent bg-white p-5 shadow-panel lg:block">
+        <aside className="sticky top-28 hidden max-h-[calc(100vh-9rem)] w-72 shrink-0 overflow-y-auto overscroll-contain rounded-2xl border border-transparent bg-white p-5 shadow-panel lg:block">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-bold text-primary">
               <SlidersHorizontal size={18} className="text-secondary" />

@@ -14,6 +14,7 @@ import {
 import PropertyCard from '../../Components/Property/PropertyCard'
 import EnquiryForm from '../../Components/Enquiry/EnquiryForm'
 import Badge from '../../Components/UI/Badge'
+import Button from '../../Components/UI/Button'
 import RatingStars from '../../Components/UI/RatingStars'
 import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
 import NotFound from './NotFound'
@@ -90,7 +91,7 @@ function PropertyView() {
   ]
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <main className="mx-auto w-full max-w-7xl px-4 py-8 pb-24 sm:px-6 sm:py-10 sm:pb-24 lg:px-8 lg:pb-10">
       <Link
         to={moveInParam ? `/properties?moveIn=${moveInParam}` : '/properties'}
         className="inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
@@ -202,9 +203,10 @@ function PropertyView() {
               </span>{' '}
               <span className="text-primary/80">/month</span>
             </p>
-            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-primary/80">
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm tabular-nums text-primary/80">
               <RatingStars rating={property.rating} size={15} />
-              {property.rating} · {property.reviewCount} reviews
+              {property.rating} · {property.reviewCount.toLocaleString('en-IN')}{' '}
+              {property.reviewCount === 1 ? 'review' : 'reviews'}
             </p>
 
             <div className="mt-6 space-y-2 rounded-2xl bg-background p-4 text-sm text-primary/80">
@@ -213,8 +215,9 @@ function PropertyView() {
                   <CalendarRange size={15} className="text-secondary" />
                   Agreement
                 </span>
-                <span className="font-semibold text-primary">
-                  {property.agreementMonths} months
+                <span className="font-semibold tabular-nums text-primary">
+                  {property.agreementMonths}{' '}
+                  {property.agreementMonths === 1 ? 'month' : 'months'}
                 </span>
               </p>
               <p className="flex items-center justify-between gap-3">
@@ -228,7 +231,7 @@ function PropertyView() {
               </p>
             </div>
 
-            <div className="mt-6">
+            <div id="enquiry-form" className="mt-6 scroll-mt-28">
               <EnquiryForm property={property} initialMoveIn={moveInParam} />
             </div>
           </div>
@@ -245,6 +248,20 @@ function PropertyView() {
           ))}
         </div>
       </section>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/10 bg-white px-4 py-3 lg:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <p>
+            <span className="text-lg font-bold tabular-nums text-primary">
+              {formatINR(property.rent)}
+            </span>{' '}
+            <span className="text-sm text-primary/80">/month</span>
+          </p>
+          <Button href="#enquiry-form" className="px-5">
+            Send enquiry
+          </Button>
+        </div>
+      </div>
     </main>
   )
 }

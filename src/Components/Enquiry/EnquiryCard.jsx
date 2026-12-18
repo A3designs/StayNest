@@ -10,7 +10,7 @@ function EnquiryCard({ enquiry }) {
   const isPaid = enquiry.status === ENQUIRY_STATUS.ADVANCE_PAID
 
   return (
-    <article className='flex flex-col gap-4 rounded-3xl border border-transparent bg-white p-4 shadow-panel sm:flex-row sm:p-5'>
+    <article className='flex flex-col gap-4 rounded-2xl border border-transparent bg-white p-4 shadow-panel sm:flex-row sm:p-5'>
       <img
         src={enquiry.propertyImage}
         alt={enquiry.propertyTitle}

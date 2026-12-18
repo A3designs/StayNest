@@ -93,7 +93,7 @@ function PropertyCard({ property, linkSuffix = '' }) {
             : `available from ${formatDate(property.availableFrom)}`}
         </p>
 
-        <div className="mt-4 flex items-end justify-between gap-3 border-t border-primary/10 pt-3">
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-primary/10 pt-3">
           <p>
             <span className="text-xl font-bold tabular-nums text-primary">
               {formatINR(property.rent)}

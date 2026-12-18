@@ -35,7 +35,7 @@ function Footer() {
 
   return (
     <footer className='mt-20 border-t-4 border-sage bg-primary text-white'>
-      <div className='mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8'>
+      <div className='mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8'>
         <div>
           <Link
             to='/'
@@ -67,7 +67,7 @@ function Footer() {
         </div>
 
         <nav aria-label='Explore homes'>
-          <h2 className='text-base font-bold text-white'>
+          <h2 className='text-sm font-semibold text-white'>
             Explore
           </h2>
           <ul className='mt-4 space-y-1'>
@@ -85,7 +85,7 @@ function Footer() {
         </nav>
 
         <nav aria-label='Popular localities in Kochi'>
-          <h2 className='text-base font-bold text-white'>
+          <h2 className='text-sm font-semibold text-white'>
             Kochi localities
           </h2>
           <ul className='mt-4 space-y-1'>
@@ -103,7 +103,7 @@ function Footer() {
         </nav>
 
         <nav aria-label='Account'>
-          <h2 className='text-base font-bold text-white'>
+          <h2 className='text-sm font-semibold text-white'>
             Get started
           </h2>
           <ul className='mt-4 space-y-1'>

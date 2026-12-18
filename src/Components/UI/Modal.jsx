@@ -99,7 +99,7 @@ function Modal({
         className={`relative flex max-h-[92vh] flex-col overflow-hidden bg-background shadow-xl ${
           isDrawer
             ? 'h-[100dvh] w-[88%] max-w-sm rounded-none'
-            : `w-full ${sizeClasses[size] ?? sizeClasses.md} rounded-3xl`
+            : `w-full ${sizeClasses[size] ?? sizeClasses.md} rounded-2xl`
         } ${isDrawer ? 'drawer-in' : 'modal-in'}`}
       >
         <div className='flex items-center justify-between border-b border-primary/10 px-5 py-4'>

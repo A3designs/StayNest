@@ -232,7 +232,7 @@ function Checkout() {
         </section>
 
         <aside className='lg:col-span-1'>
-          <div className='overflow-hidden rounded-3xl border border-transparent bg-white shadow-panel lg:sticky lg:top-28'>
+          <div className='overflow-hidden rounded-2xl border border-transparent bg-white shadow-panel lg:sticky lg:top-28'>
             <img
               src={enquiry.propertyImage}
               alt={enquiry.propertyTitle}

@@ -51,7 +51,7 @@ function Hero() {
 
       <form
         onSubmit={handleSubmit}
-        className="relative mx-auto mt-10 grid max-w-4xl gap-3 rounded-3xl bg-white p-4 shadow-lg md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-end"
+        className="relative mx-auto mt-10 grid max-w-4xl gap-3 rounded-3xl bg-white p-4 shadow-panel md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-end"
       >
         <div>
           <label htmlFor="hero-location" className={labelClass}>

@@ -1,8 +1,9 @@
 import Button from './Button'
+import { panelClass } from './uiClasses'
 
 function EmptyState({ icon: Icon, title, text, actionLabel, actionTo }) {
   return (
-    <div className='rounded-3xl border border-transparent bg-white px-6 py-16 text-center shadow-panel'>
+    <div className={`${panelClass} px-6 py-16 text-center`}>
       <span className='mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-sage/40 text-primary'>
         <Icon size={24} />
       </span>

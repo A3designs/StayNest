@@ -64,7 +64,7 @@ function Header() {
 
   return (
     <div className='sticky top-0 z-50 sm:px-4 sm:pt-3'>
-      <header className='mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-2 border-b border-sage/20 bg-primary px-3 shadow-lg sm:min-h-[76px] sm:gap-3 sm:rounded-full sm:border sm:px-5 sm:shadow-xl'>
+      <header className='mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-2 border-b border-sage/20 bg-primary px-3 shadow-panel sm:min-h-[76px] sm:gap-3 sm:rounded-full sm:border sm:px-5 sm:shadow-panel'>
         <Link
           to='/'
           aria-label='StayNest home'
@@ -75,7 +75,7 @@ function Header() {
             <House size={22} />
           </span>
           <span className='leading-tight'>
-            <span className='block text-lg font-bold text-white'>
+            <span className='block text-lg font-bold tracking-tight text-white'>
               Stay<span className='text-sage'>Nest</span>
             </span>
             <span className='hidden text-xs font-medium text-white/60 sm:block'>

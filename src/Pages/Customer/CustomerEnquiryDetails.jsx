@@ -82,7 +82,7 @@ function CustomerEnquiryDetails() {
       <div className='mt-6 grid items-start gap-8 lg:grid-cols-3'>
         <div className='space-y-8 lg:col-span-2'>
           {property && (
-            <section className='flex flex-col gap-5 rounded-3xl border border-transparent bg-white p-5 shadow-panel sm:flex-row sm:p-6'>
+            <section className='flex flex-col gap-5 rounded-2xl border border-transparent bg-white p-5 shadow-panel sm:flex-row sm:p-6'>
               <img
                 src={property.images[0]}
                 alt={property.title}
