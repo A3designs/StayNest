@@ -23,6 +23,8 @@ import EnquiryDetails from './Pages/Owner/EnquiryDetails'
 import NotFound from './Pages/Customer/NotFound'
 
 
+const PRELOADER_DURATION_MS = 800
+
 function App() {
   const { pathname } = useLocation()
   const hideFooter =
@@ -35,7 +37,10 @@ function App() {
   const [showPreloader, setShowPreloader] = useState(true)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowPreloader(false), 800)
+    const timer = window.setTimeout(
+      () => setShowPreloader(false),
+      PRELOADER_DURATION_MS,
+    )
     return () => window.clearTimeout(timer)
   }, [])
 

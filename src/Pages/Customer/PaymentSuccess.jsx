@@ -57,9 +57,6 @@ function PaymentSuccess() {
           </span>
           .
         </p>
-        <p className='mt-3 text-sm font-semibold text-secondary'>
-          Demo payment. No money moved.
-        </p>
       </div>
 
       <section className='mt-10 overflow-hidden rounded-[2.5rem] border border-transparent bg-white shadow-panel'>

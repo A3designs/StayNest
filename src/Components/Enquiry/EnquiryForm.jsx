@@ -146,9 +146,6 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
           <Send size={17} strokeWidth={2} absoluteStrokeWidth />
           Send enquiry
         </Button>
-        <p className='text-center text-xs text-primary/80'>
-          Demo only. Submitting does not send an enquiry yet.
-        </p>
       </form>
     </div>
   )

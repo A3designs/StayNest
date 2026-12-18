@@ -6,7 +6,6 @@ import {
   CalendarRange,
   Loader2,
   MapPin,
-  ShieldCheck,
   Wallet,
 } from 'lucide-react'
 import Button from '../../Components/UI/Button'
@@ -223,11 +222,6 @@ function Checkout() {
               )}
             </Button>
 
-            <p className='mt-4 flex items-start gap-2 text-xs leading-relaxed text-primary/80'>
-              <ShieldCheck size={15} className='mt-0.5 shrink-0 text-secondary' />
-              Demo checkout. Payment is simulated and no card details are
-              sent anywhere.
-            </p>
           </form>
         </section>
 

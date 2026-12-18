@@ -94,9 +94,6 @@ function Profile() {
             <h2 className='mt-4 text-xl font-bold text-primary'>{demoUser.name}</h2>
             <p className='mt-1 break-all text-sm text-primary/80'>{demoUser.email}</p>
             <p className='mt-0.5 text-sm text-primary/80'>{demoUser.phone}</p>
-            <span className='mt-4 inline-flex rounded-full bg-sage/40 px-3 py-1 text-xs font-bold text-primary'>
-              Demo account
-            </span>
           </section>
 
           <section className='space-y-3'>
@@ -198,7 +195,7 @@ function Profile() {
 
             {isSaved && (
               <p role='status' className='text-sm font-semibold text-secondary'>
-                Profile saved (demo only).
+                Profile saved.
               </p>
             )}
             <Button type='submit'>Save changes</Button>

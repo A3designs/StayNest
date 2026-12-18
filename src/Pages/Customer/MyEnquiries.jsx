@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { MailSearch } from 'lucide-react'
 import EnquiryCard from '../../Components/Enquiry/EnquiryCard'
 import EmptyState from '../../Components/UI/EmptyState'
+import { LOADING_DELAY_MS, SkeletonRow } from '../../Components/UI/Skeleton'
 import {
   ENQUIRY_STATUS,
   demoEnquiries,
@@ -18,6 +20,17 @@ function MyEnquiries() {
   // TODO(team): Fetch the user's enquiries from JSON Server (/enquiries).
   const enquiries = demoEnquiries
   const [searchParams] = useSearchParams()
+
+  // TODO(team): Replace this simulated delay with the JSON Server
+  // fetch loading state (show SkeletonRows while fetching).
+  const [isLoading, setIsLoading] = useState(true)
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => setIsLoading(false),
+      LOADING_DELAY_MS,
+    )
+    return () => window.clearTimeout(timer)
+  }, [])
   const requestedStatus = searchParams.get('status') ?? 'all'
   const activeStatus = statusTabs.some((tab) => tab.value === requestedStatus)
     ? requestedStatus
@@ -85,7 +98,13 @@ function MyEnquiries() {
       </div>
 
       <div className='mt-8 space-y-4'>
-        {filteredEnquiries.length > 0 ? (
+        {isLoading ? (
+          <div aria-busy='true' aria-label='Loading enquiries' className='space-y-4'>
+            {[1, 2, 3].map((index) => (
+              <SkeletonRow key={index} />
+            ))}
+          </div>
+        ) : filteredEnquiries.length > 0 ? (
           filteredEnquiries.map((enquiry) => (
             <EnquiryCard key={enquiry.id} enquiry={enquiry} />
           ))

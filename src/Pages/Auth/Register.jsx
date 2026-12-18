@@ -38,7 +38,6 @@ function Register() {
     <main className='grid w-full lg:min-h-[100dvh] lg:grid-cols-2'>
       <AuthShowcase
         headline='List your home in Kochi, or find the one that fits.'
-        note='Demo registration. Accounts will connect later.'
         property={dummyProperties[1]}
       />
 

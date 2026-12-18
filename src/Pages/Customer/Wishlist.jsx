@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Heart } from 'lucide-react'
 import PropertyCard from '../../Components/Property/PropertyCard'
 import Button from '../../Components/UI/Button'
 import ConfirmationModal from '../../Components/UI/ConfirmationModal'
 import EmptyState from '../../Components/UI/EmptyState'
+import { LOADING_DELAY_MS, SkeletonCard } from '../../Components/UI/Skeleton'
 import { dummyProperties } from '../../data/dummyProperties'
 
 function Wishlist() {
@@ -13,6 +14,17 @@ function Wishlist() {
     dummyProperties.slice(0, 3),
   )
   const [isConfirmingClear, setIsConfirmingClear] = useState(false)
+
+  // TODO(team): Replace this simulated delay with the JSON Server
+  // fetch loading state (show SkeletonCards while fetching).
+  const [isLoading, setIsLoading] = useState(true)
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => setIsLoading(false),
+      LOADING_DELAY_MS,
+    )
+    return () => window.clearTimeout(timer)
+  }, [])
 
   const handleClearWishlist = () => {
     setSavedProperties([])
@@ -40,7 +52,17 @@ function Wishlist() {
         )}
       </div>
 
-      {savedProperties.length > 0 ? (
+      {isLoading ? (
+        <div
+          aria-busy='true'
+          aria-label='Loading wishlist'
+          className='mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3'
+        >
+          {[1, 2, 3].map((index) => (
+            <SkeletonCard key={index} />
+          ))}
+        </div>
+      ) : savedProperties.length > 0 ? (
         <div className='mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
           {savedProperties.map((property) => (
             <PropertyCard key={property.id} property={property} />

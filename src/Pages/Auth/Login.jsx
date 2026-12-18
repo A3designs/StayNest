@@ -26,7 +26,6 @@ function Login() {
     <main className='grid w-full lg:min-h-[100dvh] lg:grid-cols-2'>
       <AuthShowcase
         headline='Homes for rent in Kochi, with rent and deposit upfront.'
-        note='Demo login. Accounts will connect later.'
         property={dummyProperties[0]}
       />
 

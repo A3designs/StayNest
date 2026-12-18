@@ -76,7 +76,7 @@ export function AuthMobileBrand() {
   )
 }
 
-function AuthShowcase({ headline, note, property }) {
+function AuthShowcase({ headline, property }) {
   return (
     <div className='hidden flex-col bg-primary p-10 text-white lg:flex xl:p-14'>
       <Link
@@ -120,7 +120,6 @@ function AuthShowcase({ headline, note, property }) {
             </p>
           </div>
         </div>
-        <p className='mt-5 text-sm text-white/70'>{note}</p>
       </div>
     </div>
   )

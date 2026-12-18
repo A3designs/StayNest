@@ -62,7 +62,7 @@ export const demoEnquiries = [
 export const demoEnquiry = demoEnquiries[0]
 
 export const demoPayment = {
-  id: 'pay-demo-001',
+  id: 'pay-stn-8f3k2',
   amount: demoEnquiries[0].rent,
   method: 'upi',
   upiId: 'aarav@okbank',

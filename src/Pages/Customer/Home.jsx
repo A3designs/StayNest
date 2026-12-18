@@ -2,7 +2,6 @@ import { ArrowRight, CalendarDays, KeyRound, Search } from 'lucide-react'
 import Hero from '../../Components/Home/Hero'
 import PropertyCard from '../../Components/Property/PropertyCard'
 import Button from '../../Components/UI/Button'
-import Badge from '../../Components/UI/Badge'
 import { dummyProperties } from '../../data/dummyProperties'
 
 const steps = [
@@ -31,12 +30,9 @@ function Home() {
       <section className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="section-title">
-                Featured homes
-              </h2>
-              <Badge variant="outline">Demo listings</Badge>
-            </div>
+            <h2 className="section-title">
+              Featured homes
+            </h2>
             <p className="mt-2 text-primary/80">
               Apartments, villas and rooms in Kochi, with rent and deposit upfront.
             </p>

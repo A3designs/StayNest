@@ -1,15 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { formatINR, formatDate, getToday } from '../../utils/format'
 import { Link, useSearchParams } from 'react-router-dom'
 import { SearchX, SlidersHorizontal, X } from 'lucide-react'
 import PropertyCard from '../../Components/Property/PropertyCard'
 import PropertyFilters from '../../Components/Property/PropertyFilters'
-import Badge from '../../Components/UI/Badge'
 import Button from '../../Components/UI/Button'
 import EmptyState from '../../Components/UI/EmptyState'
 import Modal from '../../Components/UI/Modal'
 import Pagination from '../../Components/UI/Pagination'
 import Select from '../../Components/UI/Select'
+import { LOADING_DELAY_MS, SkeletonCard } from '../../Components/UI/Skeleton'
 import { dummyProperties } from '../../data/dummyProperties'
 
 const categories = ['All', 'Apartment', 'Villa', 'Room']
@@ -166,6 +166,17 @@ function sortProperties(properties, sort) {
 function AllProperties() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [isFilterOpen, setIsFilterOpen] = useState(false)
+
+  // TODO(team): Replace this simulated delay with the JSON Server
+  // fetch loading state (show SkeletonCard grid while fetching).
+  const [isLoading, setIsLoading] = useState(true)
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => setIsLoading(false),
+      LOADING_DELAY_MS,
+    )
+    return () => window.clearTimeout(timer)
+  }, [])
 
   const filters = getFilters(searchParams)
   const {
@@ -417,10 +428,7 @@ function AllProperties() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="page-title">All homes</h1>
-        <Badge variant="outline">Demo listings</Badge>
-      </div>
+      <h1 className="page-title">All homes</h1>
       <p aria-live="polite" className="mt-2 tabular-nums text-primary/80">
         {sortedProperties.length}{' '}
         {sortedProperties.length === 1 ? 'home' : 'homes'} found
@@ -535,9 +543,19 @@ function AllProperties() {
         </aside>
 
         <section id="properties-results" className="min-w-0 flex-1 scroll-mt-32">
-          {sortedProperties.length > 0 ? (
+          {isLoading ? (
+            <div
+              aria-busy="true"
+              aria-label="Loading homes"
+              className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
+            >
+              {[1, 2, 3, 4, 5, 6].map((index) => (
+                <SkeletonCard key={index} />
+              ))}
+            </div>
+          ) : sortedProperties.length > 0 ? (
             <>
-              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {paginatedProperties.map((property) => (
                   <PropertyCard
                     key={property.id}
