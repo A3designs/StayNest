@@ -21,7 +21,7 @@ function WishlistButton({ propertyTitle }) {
           ? `Remove ${propertyTitle} from wishlist`
           : `Save ${propertyTitle} to wishlist`
       }
-      className={`pointer-events-auto absolute right-4 top-16 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full shadow-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+      className={`pointer-events-auto absolute right-4 top-16 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full shadow-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
         isWishlisted
           ? 'bg-sage text-primary'
           : 'bg-white/95 text-primary/80 hover:bg-sage/40'

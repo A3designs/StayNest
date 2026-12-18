@@ -27,13 +27,13 @@ import {
 
 const STATUS_MESSAGES = {
   [ENQUIRY_STATUS.PENDING]:
-    'Waiting for the owner to respond. We will update this page as soon as they accept or decline.',
+    'The owner has not responded yet. Check back here for their reply.',
   [ENQUIRY_STATUS.ACCEPTED]:
     'The owner accepted your enquiry. Pay the advance to lock in this home before your move-in date.',
   [ENQUIRY_STATUS.ADVANCE_PAID]:
-    'Advance received. Your move-in is locked in — the security deposit is due at handover.',
+    'Advance received. Your move-in is locked in. The security deposit is due at handover.',
   [ENQUIRY_STATUS.WITHDRAWN]:
-    'This enquiry was withdrawn and is closed. You can browse similar homes anytime.',
+    'This enquiry is closed. Browse other homes in Kochi.',
 }
 
 function CustomerEnquiryDetails() {
@@ -73,7 +73,7 @@ function CustomerEnquiryDetails() {
     <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8'>
       <Link
         to='/my-enquiries'
-        className='inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+        className='inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
       >
         <ArrowLeft size={18} />
         Back to my enquiries
@@ -82,18 +82,18 @@ function CustomerEnquiryDetails() {
       <div className='mt-6 grid items-start gap-8 lg:grid-cols-3'>
         <div className='space-y-8 lg:col-span-2'>
           {property && (
-            <section className='flex flex-col gap-5 rounded-3xl border border-primary/10 bg-white p-5 shadow-sm sm:flex-row sm:p-6'>
+            <section className='flex flex-col gap-5 rounded-3xl border border-transparent bg-white p-5 shadow-panel sm:flex-row sm:p-6'>
               <img
                 src={property.images[0]}
                 alt={property.title}
-                className='h-44 w-full shrink-0 rounded-2xl object-cover sm:h-36 sm:w-56'
+                className='h-44 w-full shrink-0 rounded-2xl object-cover outline outline-1 -outline-offset-1 outline-black/10 sm:h-36 sm:w-56'
               />
               <div className='min-w-0'>
                 <Badge>{property.category}</Badge>
                 <h1 className='mt-3 text-2xl font-bold text-primary'>
                   <Link
                     to={`/properties/${property.id}`}
-                    className='transition hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+                    className='transition hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
                   >
                     {enquiry.propertyTitle}
                   </Link>
@@ -115,23 +115,23 @@ function CustomerEnquiryDetails() {
             </section>
           )}
 
-          <section className={`${panelClass} p-6 sm:p-8`}>
-            <h2 className='text-xl font-bold text-primary'>Your enquiry</h2>
+          <section className={`rounded-[2.5rem] border-transparent bg-white shadow-panel p-6 sm:p-8`}>
+            <h2 className='text-xl font-bold text-primary'>Enquiry details</h2>
             <dl className='mt-5 grid gap-4 sm:grid-cols-2'>
               <div className={factTileClass}>
-                <dt className='text-xs font-semibold text-primary/80'>
+                <dt className='text-xs font-semibold tabular-nums text-primary/80'>
                   Name
                 </dt>
-                <dd className='mt-1 font-semibold text-primary'>{enquiry.name}</dd>
+                <dd className='mt-1 font-semibold tabular-nums text-primary'>{enquiry.name}</dd>
               </div>
               <div className={factTileClass}>
-                <dt className='text-xs font-semibold text-primary/80'>
+                <dt className='text-xs font-semibold tabular-nums text-primary/80'>
                   Phone
                 </dt>
-                <dd className='mt-1 font-semibold text-primary'>
+                <dd className='mt-1 font-semibold tabular-nums text-primary'>
                   <a
                     href={`tel:${enquiry.phone.replace(/\s/g, '')}`}
-                    className='inline-flex items-center gap-1.5 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+                    className='inline-flex items-center gap-1.5 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
                   >
                     <Phone size={14} className='text-secondary' />
                     {enquiry.phone}
@@ -139,13 +139,13 @@ function CustomerEnquiryDetails() {
                 </dd>
               </div>
               <div className={factTileClass}>
-                <dt className='text-xs font-semibold text-primary/80'>
+                <dt className='text-xs font-semibold tabular-nums text-primary/80'>
                   Email
                 </dt>
-                <dd className='mt-1 break-all font-semibold text-primary'>
+                <dd className='mt-1 break-all font-semibold tabular-nums text-primary'>
                   <a
                     href={`mailto:${enquiry.email}`}
-                    className='inline-flex items-center gap-1.5 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+                    className='inline-flex items-center gap-1.5 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
                   >
                     <Mail size={14} className='shrink-0 text-secondary' />
                     {enquiry.email}
@@ -153,10 +153,10 @@ function CustomerEnquiryDetails() {
                 </dd>
               </div>
               <div className={factTileClass}>
-                <dt className='text-xs font-semibold text-primary/80'>
+                <dt className='text-xs font-semibold tabular-nums text-primary/80'>
                   Move-in · Occupants
                 </dt>
-                <dd className='mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold text-primary'>
+                <dd className='mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold tabular-nums text-primary'>
                   <span className='inline-flex items-center gap-1.5'>
                     <CalendarDays size={14} className='text-secondary' />
                     {formatDate(enquiry.moveInDate)}
@@ -169,7 +169,7 @@ function CustomerEnquiryDetails() {
                 </dd>
               </div>
               <div className={`${factTileClass} sm:col-span-2`}>
-                <dt className='text-xs font-semibold text-primary/80'>
+                <dt className='text-xs font-semibold tabular-nums text-primary/80'>
                   Message to owner
                 </dt>
                 <dd className='mt-1 text-primary/80'>
@@ -179,7 +179,7 @@ function CustomerEnquiryDetails() {
             </dl>
           </section>
 
-          <section className={`${panelClass} p-6 sm:p-8`}>
+          <section className={`rounded-[2.5rem] border-transparent bg-white shadow-panel p-6 sm:p-8`}>
             <h2 className='text-xl font-bold text-primary'>Rental snapshot</h2>
             <dl className='mt-5 grid gap-4 sm:grid-cols-3'>
               {rentalFacts.map((fact) => (
@@ -187,10 +187,10 @@ function CustomerEnquiryDetails() {
                   key={fact.label}
                   className={factTileClass}
                 >
-                  <dt className='text-xs font-semibold text-primary/80'>
+                  <dt className='text-xs font-semibold tabular-nums text-primary/80'>
                     {fact.label}
                   </dt>
-                  <dd className='mt-1 font-semibold text-primary'>{fact.value}</dd>
+                  <dd className='mt-1 font-semibold tabular-nums text-primary'>{fact.value}</dd>
                 </div>
               ))}
             </dl>
@@ -211,7 +211,7 @@ function CustomerEnquiryDetails() {
             <div className='mt-5 space-y-2 rounded-2xl bg-background p-4 text-sm text-primary/80'>
               <p className='flex items-center justify-between gap-3'>
                 <span>Monthly rent</span>
-                <span className='font-semibold text-primary'>
+                <span className='font-semibold tabular-nums text-primary'>
                   {formatINR(enquiry.rent)}
                 </span>
               </p>
@@ -220,7 +220,7 @@ function CustomerEnquiryDetails() {
                   <CalendarRange size={15} className='text-secondary' />
                   Agreement
                 </span>
-                <span className='font-semibold text-primary'>
+                <span className='font-semibold tabular-nums text-primary'>
                   {enquiry.agreementMonths} months
                 </span>
               </p>
@@ -229,7 +229,7 @@ function CustomerEnquiryDetails() {
                   <Wallet size={15} className='text-secondary' />
                   Security deposit
                 </span>
-                <span className='font-semibold text-primary'>
+                <span className='font-semibold tabular-nums text-primary'>
                   {formatINR(enquiry.depositAmount)}
                 </span>
               </p>
@@ -240,7 +240,7 @@ function CustomerEnquiryDetails() {
                 href={`/checkout/${enquiry.id}`}
                 className='mt-5 w-full'
               >
-                <Wallet size={17} />
+                <Wallet size={17} strokeWidth={2} absoluteStrokeWidth />
                 Pay advance · {formatINR(enquiry.rent)}
               </Button>
             )}
@@ -249,13 +249,13 @@ function CustomerEnquiryDetails() {
               <div className='mt-5 space-y-2 rounded-2xl bg-sage/20 p-4 text-sm text-primary/80'>
                 <p className='flex items-center justify-between gap-3'>
                   <span>Advance paid</span>
-                  <span className='font-semibold text-primary'>
+                  <span className='font-semibold tabular-nums text-primary'>
                     {formatINR(enquiry.payment.amount)}
                   </span>
                 </p>
                 <p className='flex items-center justify-between gap-3'>
                   <span>Paid on</span>
-                  <span className='font-semibold text-primary'>
+                  <span className='font-semibold tabular-nums text-primary'>
                     {formatDateTime(enquiry.payment.paidAt)}
                   </span>
                 </p>
@@ -300,7 +300,7 @@ function CustomerEnquiryDetails() {
               onConfirm={handleConfirmWithdraw}
               title="Withdraw this enquiry?"
               message="The owner will no longer see this enquiry. This cannot be undone."
-              confirmLabel="Yes, withdraw"
+              confirmLabel="Withdraw enquiry"
               cancelLabel="Keep enquiry"
             />
           </div>

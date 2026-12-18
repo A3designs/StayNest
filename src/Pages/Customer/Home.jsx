@@ -9,12 +9,12 @@ const steps = [
   {
     icon: Search,
     title: 'Discover your home',
-    text: 'Search apartments, villas and rooms by city, type and move-in date, then compare rent, agreement period and deposit upfront.',
+    text: 'Search apartments, villas and rooms by locality, type and move-in date, then compare rent, agreement period and deposit upfront.',
   },
   {
     icon: CalendarDays,
     title: 'Pick a move-in date',
-    text: 'Every listing shows when it is available from, so you only enquire on homes that fit your timeline.',
+    text: 'Every listing shows the date it becomes available, so you enquire only on homes that fit your move-in date.',
   },
   {
     icon: KeyRound,
@@ -37,13 +37,13 @@ function Home() {
               </h2>
               <Badge variant="outline">Demo listings</Badge>
             </div>
-            <p className="mt-2 text-primary/70">
-              Apartments, villas and rooms picked for your next move.
+            <p className="mt-2 text-primary/80">
+              Apartments, villas and rooms in Kochi, with rent and deposit upfront.
             </p>
           </div>
           <Button href="/properties">
             View all homes
-            <ArrowRight size={18} />
+            <ArrowRight size={18} strokeWidth={2} absoluteStrokeWidth />
           </Button>
         </div>
 
@@ -63,21 +63,21 @@ function Home() {
             <article key={step.title}>
               <step.icon size={22} className="text-secondary" />
               <h3 className="mt-3 text-lg font-bold text-primary">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-primary/70">{step.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-primary/80">{step.text}</p>
             </article>
           ))}
         </div>
       </section>
 
       <section className="mt-16 rounded-[2.5rem] bg-secondary px-5 py-12 text-center text-white sm:px-10">
-        <h2 className="text-2xl font-bold sm:text-3xl">Ready to find your next home?</h2>
+        <h2 className="text-2xl font-bold sm:text-3xl">Find your next home in Kochi</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm text-white/80 sm:text-base">
           Browse every apartment, villa and room with rent, agreement period
-          and deposit shown upfront. No hidden surprises.
+          and deposit shown upfront, before you enquire.
         </p>
         <Button variant="sage" href="/properties" className="mt-6">
           Browse all homes
-          <ArrowRight size={18} />
+          <ArrowRight size={18} strokeWidth={2} absoluteStrokeWidth />
         </Button>
       </section>
     </main>

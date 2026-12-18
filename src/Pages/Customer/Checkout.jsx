@@ -68,7 +68,7 @@ function Checkout() {
   }
 
   const methodButtonClass = (isActive) =>
-    `inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+    `inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
       isActive
         ? 'bg-primary text-white'
         : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
@@ -78,7 +78,7 @@ function Checkout() {
     <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8'>
       <Link
         to={`/my-enquiries/${enquiry.id}`}
-        className='inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+        className='inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
       >
         <ArrowLeft size={18} />
         Back to enquiry
@@ -212,12 +212,12 @@ function Checkout() {
             >
               {isProcessing ? (
                 <>
-                  <Loader2 size={18} className='animate-spin motion-reduce:animate-none' />
+                  <Loader2 size={18} strokeWidth={2} absoluteStrokeWidth className='animate-spin motion-reduce:animate-none' />
                   Processing payment…
                 </>
               ) : (
                 <>
-                  <Wallet size={18} />
+                  <Wallet size={18} strokeWidth={2} absoluteStrokeWidth />
                   Pay advance · {formatINR(advanceAmount)}
                 </>
               )}
@@ -225,18 +225,18 @@ function Checkout() {
 
             <p className='mt-4 flex items-start gap-2 text-xs leading-relaxed text-primary/80'>
               <ShieldCheck size={15} className='mt-0.5 shrink-0 text-secondary' />
-              Demo checkout. No real money moves and your payment details
-              are never stored or sent anywhere.
+              Demo checkout. Payment is simulated and no card details are
+              sent anywhere.
             </p>
           </form>
         </section>
 
         <aside className='lg:col-span-1'>
-          <div className='overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-sm lg:sticky lg:top-28'>
+          <div className='overflow-hidden rounded-3xl border border-transparent bg-white shadow-panel lg:sticky lg:top-28'>
             <img
               src={enquiry.propertyImage}
               alt={enquiry.propertyTitle}
-              className='h-40 w-full object-cover'
+              className='h-40 w-full object-cover outline outline-1 -outline-offset-1 outline-black/10'
             />
             <div className='p-5'>
               <h2 className='font-bold text-primary'>{enquiry.propertyTitle}</h2>
@@ -252,7 +252,7 @@ function Checkout() {
               <dl className='mt-5 space-y-2 rounded-2xl bg-background p-4 text-sm text-primary/80'>
                 <div className='flex items-center justify-between gap-3'>
                   <dt>Monthly rent</dt>
-                  <dd className='font-semibold text-primary'>
+                  <dd className='font-semibold tabular-nums text-primary'>
                     {formatINR(enquiry.rent)}
                   </dd>
                 </div>
@@ -261,13 +261,13 @@ function Checkout() {
                     <CalendarRange size={15} className='text-secondary' />
                     Agreement
                   </dt>
-                  <dd className='font-semibold text-primary'>
+                  <dd className='font-semibold tabular-nums text-primary'>
                     {enquiry.agreementMonths} months
                   </dd>
                 </div>
                 <div className='flex items-center justify-between gap-3'>
                   <dt>Security deposit</dt>
-                  <dd className='font-semibold text-primary'>
+                  <dd className='font-semibold tabular-nums text-primary'>
                     {formatINR(enquiry.depositAmount)}
                   </dd>
                 </div>
@@ -280,7 +280,7 @@ function Checkout() {
                 <span className='text-sm font-semibold text-primary'>
                   Advance due today
                 </span>
-                <span className='text-lg font-bold text-primary'>
+                <span className='text-lg font-bold tabular-nums text-primary'>
                   {formatINR(advanceAmount)}
                 </span>
               </div>

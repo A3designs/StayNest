@@ -40,13 +40,13 @@ function PaymentSuccess() {
     <main className='mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8'>
       <div className='text-center'>
         <span className='mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full bg-sage text-primary'>
-          <Check size={40} strokeWidth={3} />
+          <Check size={40} strokeWidth={2.5} absoluteStrokeWidth />
         </span>
         <h1 className='mt-6 text-3xl font-bold text-primary'>
-          Advance paid successfully
+          Advance paid
         </h1>
         <p className='mx-auto mt-3 max-w-xl text-primary/80'>
-          <span className='font-bold text-primary'>
+          <span className='font-bold tabular-nums text-primary'>
             {formatINR(payment.amount)}
           </span>{' '}
           advance received for {enquiry.propertyTitle}. Your home is locked
@@ -62,12 +62,12 @@ function PaymentSuccess() {
         </p>
       </div>
 
-      <section className='mt-10 overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-sm'>
+      <section className='mt-10 overflow-hidden rounded-[2.5rem] border border-transparent bg-white shadow-panel'>
         <div className='flex items-center gap-4 border-b border-primary/10 p-5'>
           <img
             src={enquiry.propertyImage}
             alt={enquiry.propertyTitle}
-            className='h-16 w-24 shrink-0 rounded-2xl object-cover'
+            className='h-16 w-24 shrink-0 rounded-2xl object-cover outline outline-1 -outline-offset-1 outline-black/10'
           />
           <div>
             <h2 className='font-bold text-primary'>{enquiry.propertyTitle}</h2>
@@ -83,7 +83,7 @@ function PaymentSuccess() {
               <dt className='text-xs font-semibold text-primary/80'>
                 {fact.label}
               </dt>
-              <dd className='mt-1 break-all font-semibold text-primary'>
+              <dd className='mt-1 break-all font-semibold tabular-nums text-primary'>
                 {fact.value}
               </dd>
             </div>
@@ -120,7 +120,7 @@ function PaymentSuccess() {
       <div className='mt-8 flex flex-wrap justify-center gap-3'>
         <Button href={`/my-enquiries/${enquiry.id}`}>
           View enquiry details
-          <ArrowRight size={17} />
+          <ArrowRight size={17} strokeWidth={2} absoluteStrokeWidth />
         </Button>
         <Button variant='sage' href='/properties'>
           Browse more homes

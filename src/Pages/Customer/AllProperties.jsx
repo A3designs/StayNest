@@ -18,12 +18,12 @@ const PAGE_SIZE = 6
 
 const sortOptions = [
   { value: 'recommended', label: 'Recommended' },
-  { value: 'rent-asc', label: 'Rent: Low to High' },
-  { value: 'rent-desc', label: 'Rent: High to Low' },
-  { value: 'rating-desc', label: 'Rating: Highest First' },
-  { value: 'reviews-desc', label: 'Most Reviewed' },
-  { value: 'available-asc', label: 'Available Soonest' },
-  { value: 'area-desc', label: 'Largest Area First' },
+  { value: 'rent-asc', label: 'Rent: low to high' },
+  { value: 'rent-desc', label: 'Rent: high to low' },
+  { value: 'rating-desc', label: 'Rating: highest first' },
+  { value: 'reviews-desc', label: 'Most reviewed' },
+  { value: 'available-asc', label: 'Available soonest' },
+  { value: 'area-desc', label: 'Largest area first' },
 ]
 
 const parseListParam = (value) =>
@@ -421,7 +421,7 @@ function AllProperties() {
         <h1 className="text-3xl font-bold text-primary">All homes</h1>
         <Badge variant="outline">Demo listings</Badge>
       </div>
-      <p aria-live="polite" className="mt-2 text-primary/80">
+      <p aria-live="polite" className="mt-2 tabular-nums text-primary/80">
         {sortedProperties.length}{' '}
         {sortedProperties.length === 1 ? 'home' : 'homes'} found
         {search && (
@@ -438,7 +438,7 @@ function AllProperties() {
             key={value}
             to={buildCategoryUrl(value)}
             aria-current={category === value ? 'true' : undefined}
-            className={`inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+            className={`inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
               category === value
                 ? 'bg-primary text-white'
                 : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
@@ -487,14 +487,14 @@ function AllProperties() {
           {activeChips.map((chip) => (
             <span
               key={chip.key}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-sage py-1 pl-3.5 pr-1.5 text-xs font-semibold text-primary"
+              className="inline-flex max-w-full min-h-11 items-center gap-1.5 rounded-full bg-sage py-1 pl-3.5 pr-1.5 text-xs font-semibold text-primary"
             >
-              {chip.label}
+              <span className="min-w-0 truncate">{chip.label}</span>
               <button
                 type="button"
                 aria-label={`Remove ${chip.label} filter`}
                 onClick={chip.onRemove}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <X size={13} />
               </button>
@@ -502,7 +502,7 @@ function AllProperties() {
           ))}
           <Link
             to="/properties"
-            className="text-sm font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+            className="text-sm font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           >
             Clear all
           </Link>
@@ -510,7 +510,7 @@ function AllProperties() {
       )}
 
       <div className="mt-8 flex items-start gap-8">
-        <aside className="sticky top-28 hidden max-h-[calc(100vh-9rem)] w-72 shrink-0 overflow-y-auto rounded-3xl border border-primary/10 bg-white p-5 shadow-sm lg:block">
+        <aside className="sticky top-28 hidden max-h-[calc(100vh-9rem)] w-72 shrink-0 overflow-y-auto overscroll-contain rounded-3xl border border-transparent bg-white p-5 shadow-panel lg:block">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-bold text-primary">
               <SlidersHorizontal size={18} className="text-secondary" />
@@ -519,7 +519,7 @@ function AllProperties() {
             {hasActiveFilters && (
               <Link
                 to="/properties"
-                className="text-xs font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+                className="text-xs font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
               >
                 Clear all
               </Link>
@@ -569,7 +569,7 @@ function AllProperties() {
             <p className="mt-8 text-center text-sm text-primary/80">
               <Link
                 to="/properties"
-                className="font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+                className="font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
               >
                 Clear all filters
               </Link>

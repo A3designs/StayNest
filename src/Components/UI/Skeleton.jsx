@@ -8,7 +8,7 @@ export function SkeletonCard() {
   return (
     <div
       aria-hidden='true'
-      className='overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-sm'
+      className='overflow-hidden rounded-3xl border border-transparent bg-white shadow-panel'
     >
       <div className={`${skeletonBlockClass} h-56 rounded-none`} />
       <div className='space-y-3 p-5'>

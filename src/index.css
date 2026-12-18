@@ -1,14 +1,28 @@
 @import "tailwindcss";
 
 @theme {
+  /* Role map: primary = actions/text on light, secondary = supporting
+     accent + focus rings on light, sage = soft highlight on dark,
+     background = page, danger = destructive actions only. */
   --color-primary: #263F35;
   --color-secondary: #527461;
   --color-sage: #A8B99F;
   --color-background: #F4F1E8;
+  --color-danger: #B42318;
+  --color-danger-dark: #8F1D13;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --shadow-panel:
+    0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06),
+    0 2px 4px 0px rgb(0 0 0 / 0.04);
+  --shadow-panel-hover:
+    0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08),
+    0 2px 4px 0px rgb(0 0 0 / 0.06);
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 104px;
+  }
   body {
     @apply bg-background font-sans text-primary antialiased;
   }
@@ -25,12 +39,19 @@
 
 @layer utilities {
   .preloader-bar {
-    animation: preloader-bar 0.9s ease-in-out forwards;
+    animation: preloader-bar 0.8s ease-in-out forwards;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .preloader-bar {
     animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }

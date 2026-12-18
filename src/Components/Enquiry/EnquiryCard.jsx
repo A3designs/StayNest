@@ -10,11 +10,11 @@ function EnquiryCard({ enquiry }) {
   const isPaid = enquiry.status === ENQUIRY_STATUS.ADVANCE_PAID
 
   return (
-    <article className='flex flex-col gap-4 rounded-3xl border border-primary/10 bg-white p-4 shadow-sm sm:flex-row sm:p-5'>
+    <article className='flex flex-col gap-4 rounded-3xl border border-transparent bg-white p-4 shadow-panel sm:flex-row sm:p-5'>
       <img
         src={enquiry.propertyImage}
         alt={enquiry.propertyTitle}
-        className='h-40 w-full shrink-0 rounded-2xl object-cover sm:h-32 sm:w-44'
+        className='h-40 w-full shrink-0 rounded-2xl object-cover outline outline-1 -outline-offset-1 outline-black/10 sm:h-32 sm:w-44'
       />
 
       <div className='min-w-0 flex-1'>
@@ -23,7 +23,7 @@ function EnquiryCard({ enquiry }) {
             <h3 className='line-clamp-1 text-base font-bold text-primary'>
               <Link
                 to={`/my-enquiries/${enquiry.id}`}
-                className='transition hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+                className='transition hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
               >
                 {enquiry.propertyTitle}
               </Link>
@@ -59,12 +59,13 @@ function EnquiryCard({ enquiry }) {
           <Button
             variant='outline'
             href={`/my-enquiries/${enquiry.id}`}
+            aria-label={`View enquiry details for ${enquiry.propertyTitle}`}
           >
             View details
           </Button>
           {isAccepted && (
             <Button href={`/checkout/${enquiry.id}`}>
-              <Wallet size={16} />
+              <Wallet size={16} strokeWidth={2} absoluteStrokeWidth />
               Pay advance
             </Button>
           )}

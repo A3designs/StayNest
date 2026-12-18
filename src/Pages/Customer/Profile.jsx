@@ -82,7 +82,7 @@ function Profile() {
     <main className='mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8'>
       <h1 className='text-3xl font-bold text-primary'>Profile</h1>
       <p className='mt-2 text-primary/80'>
-        Your details prefill enquiries and checkout, so you type less.
+        Your details fill in on the enquiry and checkout forms, so you type less.
       </p>
 
       <div className='mt-8 grid items-start gap-8 lg:grid-cols-3'>
@@ -104,17 +104,15 @@ function Profile() {
               <Link
                 key={stat.label}
                 to={stat.to}
-                className='group flex min-h-11 items-center gap-3 rounded-2xl border border-primary/10 bg-white px-4 py-3 shadow-sm transition hover:bg-sage/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+                className='group flex min-h-11 items-center gap-3 rounded-2xl border border-transparent bg-white px-4 py-3 shadow-panel transition hover:bg-sage/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
               >
-                <span className='inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage/40 text-primary'>
-                  <stat.icon size={18} />
-                </span>
+                <stat.icon size={20} className='shrink-0 text-secondary' />
                 <span className='flex-1 text-sm font-semibold text-primary'>
                   {stat.label}
                 </span>
                 <span className='font-bold text-primary'>{stat.value}</span>
                 <ArrowRight
-                  size={17}
+                  size={17} strokeWidth={2} absoluteStrokeWidth
                   className='text-secondary transition group-hover:translate-x-0.5 motion-reduce:transition-none'
                 />
               </Link>
@@ -185,7 +183,7 @@ function Profile() {
                       type='button'
                       aria-pressed={isSelected}
                       onClick={() => toggleLocality(locality)}
-                      className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+                      className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                         isSelected
                           ? 'bg-primary text-white'
                           : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'

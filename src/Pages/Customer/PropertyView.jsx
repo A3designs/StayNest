@@ -27,7 +27,7 @@ function PropertyGallery({ images, title }) {
       <img
         src={images[selectedImage]}
         alt={title}
-        className="h-80 w-full rounded-3xl object-cover shadow-sm sm:h-[420px]"
+        className="h-80 w-full rounded-3xl object-cover shadow-sm outline outline-1 -outline-offset-1 outline-black/10 sm:h-[420px]"
       />
       <div className="mt-3 grid grid-cols-3 gap-3">
         {images.map((image, index) => (
@@ -37,9 +37,9 @@ function PropertyGallery({ images, title }) {
             onClick={() => setSelectedImage(index)}
             aria-label={`View photo ${index + 1} of ${title}`}
             aria-pressed={selectedImage === index}
-            className={`overflow-hidden rounded-2xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage motion-reduce:transition-none ${
+            className={`overflow-hidden rounded-2xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary motion-reduce:transition-none ${
               selectedImage === index
-                ? 'ring-2 ring-sage'
+                ? 'ring-2 ring-secondary'
                 : 'opacity-70 hover:opacity-100'
             }`}
           >
@@ -93,7 +93,7 @@ function PropertyView() {
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <Link
         to={moveInParam ? `/properties?moveIn=${moveInParam}` : '/properties'}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
       >
         <ArrowLeft size={18} />
         Back to all homes
@@ -148,12 +148,14 @@ function PropertyView() {
                 Up to {property.maxOccupants} occupants
               </span>
             </div>
-            <p className="mt-4 leading-relaxed text-primary/80">
-              {property.description}
-            </p>
+            {property.description && (
+              <p className="mt-4 leading-relaxed text-primary/80">
+                {property.description}
+              </p>
+            )}
           </section>
 
-          <section className={`${panelClass} p-6 sm:p-8`}>
+          <section className="rounded-[2.5rem] border-transparent bg-white shadow-panel p-6 sm:p-8">
             <h2 className="text-xl font-bold text-primary">Rental terms</h2>
             <dl className="mt-5 grid gap-4 sm:grid-cols-2">
               {rentalFacts.map((fact) => (
@@ -174,6 +176,7 @@ function PropertyView() {
             </p>
           </section>
 
+          {property.amenities.length > 0 && (
           <section className={`${panelClass} p-6 sm:p-8`}>
             <h2 className="text-xl font-bold text-primary">Amenities</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -182,14 +185,13 @@ function PropertyView() {
                   key={amenity}
                   className="flex items-center gap-2.5 text-sm text-primary/80"
                 >
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sage/40 text-primary">
-                    <Check size={15} />
-                  </span>
+                  <Check size={17} className="shrink-0 text-secondary" />
                   {amenity}
                 </li>
               ))}
             </ul>
           </section>
+          )}
         </div>
 
         <aside className="lg:col-span-1">

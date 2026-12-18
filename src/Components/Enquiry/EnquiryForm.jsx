@@ -40,8 +40,8 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
     <div>
       <h3 className='text-lg font-bold text-primary'>Send an enquiry</h3>
       <p className='mt-1 text-sm text-primary/80'>
-        The owner usually responds within a day. Advance payment follows once
-        they accept.
+        Send your details and move-in date. You can pay the advance once the
+        owner accepts.
       </p>
 
       <form onSubmit={handleSubmit} className='mt-5 space-y-4'>
@@ -143,12 +143,11 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
         </FormField>
 
         <Button type='submit' className='w-full'>
-          <Send size={17} />
+          <Send size={17} strokeWidth={2} absoluteStrokeWidth />
           Send enquiry
         </Button>
         <p className='text-center text-xs text-primary/80'>
-          Demo form. Enquiry submission will connect to the JSON Server
-          later.
+          Demo only. Submitting does not send an enquiry yet.
         </p>
       </form>
     </div>

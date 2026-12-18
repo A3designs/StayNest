@@ -98,7 +98,7 @@ function Modal({
         ref={panelRef}
         className={`relative flex max-h-[92vh] flex-col overflow-hidden bg-background shadow-xl ${
           isDrawer
-            ? 'h-full w-[88%] max-w-sm rounded-none'
+            ? 'h-[100dvh] w-[88%] max-w-sm rounded-none'
             : `w-full ${sizeClasses[size] ?? sizeClasses.md} rounded-3xl`
         }`}
       >
@@ -111,12 +111,12 @@ function Modal({
             type='button'
             aria-label='Close dialog'
             onClick={() => onCloseRef.current()}
-            className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-primary transition hover:bg-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+            className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-primary transition hover:bg-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
           >
             <X size={20} />
           </button>
         </div>
-        <div className='flex-1 overflow-y-auto px-5 py-5'>{children}</div>
+        <div className='flex-1 overflow-y-auto overscroll-contain px-5 py-5'>{children}</div>
         {footer && (
           <div className='border-t border-primary/10 px-5 py-4'>{footer}</div>
         )}

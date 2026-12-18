@@ -19,7 +19,7 @@ function Preloader() {
       >
         <div className='preloader-bar h-full w-16 rounded-full bg-sage' />
       </div>
-      <p className='text-sm text-white/70'>Finding your next home…</p>
+      <p className='text-sm text-white/70'>Loading homes…</p>
     </div>
   )
 }

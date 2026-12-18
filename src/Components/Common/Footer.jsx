@@ -119,9 +119,8 @@ function Footer() {
             ))}
           </ul>
           <p className='mt-6 rounded-2xl bg-white/10 p-4 text-sm leading-relaxed text-white/70'>
-            Most Kochi rentals here run on a standard{' '}
-            <span className='font-semibold text-white'>11-month agreement</span>{' '}
-            with the security deposit shown on every listing.
+            Listings here show the agreement period and security deposit
+            upfront, before you enquire.
           </p>
         </nav>
       </div>

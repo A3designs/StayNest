@@ -44,8 +44,8 @@ function Hero() {
           Find apartments, villas and rooms in Kochi
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-          Browse homes by city, property type and move-in date. Enquire on a
-          home you like and pay a small advance to lock it in.
+          Browse homes by locality, property type and move-in date. Enquire
+          on a home you like and pay an advance to lock it in.
         </p>
       </div>
 
@@ -121,7 +121,7 @@ function Hero() {
 
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-6 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-6 text-sm font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
         >
           <Search size={18} />
           Search

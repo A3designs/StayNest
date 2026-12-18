@@ -79,7 +79,7 @@ function Header() {
               Stay<span className='text-sage'>Nest</span>
             </span>
             <span className='hidden text-xs font-medium text-white/60 sm:block'>
-              Find your perfect stay
+              Homes for rent in Kochi
             </span>
           </span>
         </Link>

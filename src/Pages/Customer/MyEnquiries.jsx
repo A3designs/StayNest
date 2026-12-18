@@ -65,7 +65,7 @@ function MyEnquiries() {
               role='tab'
               aria-selected={isActive}
               to={buildStatusUrl(tab.value)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                 isActive
                   ? 'bg-primary text-white'
                   : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'

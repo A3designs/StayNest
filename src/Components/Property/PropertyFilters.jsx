@@ -145,7 +145,7 @@ function FilterSections({
           </div>
           <button
             type='submit'
-            className='min-h-11 shrink-0 rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+            className='min-h-11 shrink-0 rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
           >
             Apply
           </button>
@@ -201,7 +201,7 @@ function FilterSections({
           </div>
           <button
             type='submit'
-            className='mt-2 min-h-11 w-full rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+            className='mt-2 min-h-11 w-full rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
           >
             Apply rent
           </button>
@@ -216,7 +216,7 @@ function FilterSections({
                 type='button'
                 aria-pressed={isActive}
                 onClick={() => onRentPreset(preset)}
-                className={`inline-flex min-h-11 items-center rounded-full px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+                className={`inline-flex min-h-11 items-center rounded-full px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                   isActive
                     ? 'bg-primary text-white'
                     : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
@@ -228,7 +228,7 @@ function FilterSections({
           })}
         </div>
         {rentRangeInvalid && (
-          <p role='alert' className='mt-2 text-xs font-medium text-primary/70'>
+          <p role='alert' className='mt-2 text-xs font-medium text-primary/80'>
             Maximum rent should be greater than minimum rent.
           </p>
         )}
