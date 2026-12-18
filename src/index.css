@@ -13,3 +13,24 @@
     @apply bg-background font-sans text-primary antialiased;
   }
 }
+
+@keyframes preloader-bar {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(280%);
+  }
+}
+
+@layer utilities {
+  .preloader-bar {
+    animation: preloader-bar 0.9s ease-in-out forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-bar {
+    animation: none;
+  }
+}
