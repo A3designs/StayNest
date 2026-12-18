@@ -1,29 +1,15 @@
 import { useState } from 'react'
-import { formatINR, formatDate } from '../../utils/format'
+import { formatINR, formatDate, getToday } from '../../utils/format'
 import { Link, useSearchParams } from 'react-router-dom'
-import {
-  Bath,
-  BedDouble,
-  CalendarDays,
-  CalendarRange,
-  IndianRupee,
-  MapPin,
-  Search,
-  SearchX,
-  SlidersHorizontal,
-  Sofa,
-  Sparkles,
-  Star,
-  Users,
-  X,
-} from 'lucide-react'
+import { SearchX, SlidersHorizontal, X } from 'lucide-react'
 import PropertyCard from '../../Components/Property/PropertyCard'
+import PropertyFilters from '../../Components/Property/PropertyFilters'
+import Badge from '../../Components/UI/Badge'
 import Button from '../../Components/UI/Button'
 import EmptyState from '../../Components/UI/EmptyState'
 import Modal from '../../Components/UI/Modal'
 import Pagination from '../../Components/UI/Pagination'
 import Select from '../../Components/UI/Select'
-import { inputClass } from '../../Components/UI/FormField'
 import { dummyProperties } from '../../data/dummyProperties'
 
 const categories = ['All', 'Apartment', 'Villa', 'Room']
@@ -40,342 +26,13 @@ const sortOptions = [
   { value: 'area-desc', label: 'Largest Area First' },
 ]
 
-const bedroomOptions = [
-  { value: '', label: 'Any bedrooms' },
-  { value: '1', label: '1 bedroom' },
-  { value: '2', label: '2 bedrooms' },
-  { value: '3', label: '3 bedrooms' },
-  { value: '4+', label: '4+ bedrooms' },
-]
-
-const bathroomOptions = [
-  { value: '', label: 'Any bathrooms' },
-  { value: '1', label: '1 bathroom' },
-  { value: '2', label: '2 bathrooms' },
-  { value: '3+', label: '3+ bathrooms' },
-]
-
-const occupantOptions = [
-  { value: '', label: 'Any occupants' },
-  { value: '1', label: '1+ occupant' },
-  { value: '2', label: '2+ occupants' },
-  { value: '4', label: '4+ occupants' },
-  { value: '6', label: '6+ occupants' },
-]
-
-const agreementOptions = [
-  { value: '', label: 'Any agreement period' },
-  { value: '6', label: '6 months' },
-  { value: '11', label: '11 months' },
-  { value: '12', label: '12 months' },
-]
-
-const ratingOptions = [
-  { value: '', label: 'Any rating' },
-  { value: '4', label: '4.0 & above' },
-  { value: '4.5', label: '4.5 & above' },
-]
-
-const rentPresets = [
-  { label: 'Under ₹10k', min: '', max: '10000' },
-  { label: '₹10k–25k', min: '10000', max: '25000' },
-  { label: '₹25k–50k', min: '25000', max: '50000' },
-  { label: '₹50k+', min: '50000', max: '' },
-]
-
-const localityOptions = [...new Set(dummyProperties.map((property) => property.area))]
-const furnishingOptions = [
-  ...new Set(dummyProperties.map((property) => property.furnishing)),
-]
-const amenityOptions = [
-  ...new Set(dummyProperties.flatMap((property) => property.amenities)),
-].sort((a, b) => a.localeCompare(b))
-
 const parseListParam = (value) =>
   value ? value.split(',').filter(Boolean) : []
 
-const today = new Date().toISOString().split('T')[0]
-
-function FilterSection({ title, icon: Icon, children }) {
-  return (
-    <section>
-      <h3 className='flex items-center gap-2 text-sm font-bold text-primary'>
-        <Icon size={16} className='text-secondary' />
-        {title}
-      </h3>
-      <div className='mt-3'>{children}</div>
-    </section>
-  )
-}
-
-function CheckboxOption({ label, checked, onChange }) {
-  return (
-    <label className='flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl px-2 text-sm text-primary/80 transition hover:bg-sage/20'>
-      <input
-        type='checkbox'
-        checked={checked}
-        onChange={onChange}
-        className='h-4 w-4 shrink-0 accent-secondary'
-      />
-      <span>{label}</span>
-    </label>
-  )
-}
-
-function FilterSections({
-  idPrefix,
-  searchInput,
-  onSearchInputChange,
-  onSearchSubmit,
-  rentMinInput,
-  onRentMinInputChange,
-  rentMaxInput,
-  onRentMaxInputChange,
-  onRentSubmit,
-  onRentPreset,
-  rentRangeInvalid,
-  selectedAreas,
-  selectedFurnishings,
-  selectedAmenities,
-  bedrooms,
-  bathrooms,
-  occupants,
-  agreement,
-  rating,
-  moveIn,
-  availableNow,
-  onToggleMulti,
-  onFilterSelect,
-  onMoveInChange,
-  onAvailableNowChange,
-}) {
-  return (
-    <div className='space-y-7'>
-      <FilterSection title='Search' icon={Search}>
-        <form onSubmit={onSearchSubmit} className='flex gap-2'>
-          <div className='relative min-w-0 flex-1'>
-            <Search
-              size={16}
-              className='pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary'
-            />
-            <label htmlFor={`${idPrefix}-search`} className='sr-only'>
-              Search homes
-            </label>
-            <input
-              id={`${idPrefix}-search`}
-              type='search'
-              value={searchInput}
-              onChange={(event) => onSearchInputChange(event.target.value)}
-              placeholder='Area, project or type'
-              className={`${inputClass} pl-10`}
-            />
-          </div>
-          <button
-            type='submit'
-            className='min-h-11 shrink-0 rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
-          >
-            Apply
-          </button>
-        </form>
-      </FilterSection>
-
-      <FilterSection title='Locality' icon={MapPin}>
-        <div>
-          {localityOptions.map((area) => (
-            <CheckboxOption
-              key={area}
-              label={area}
-              checked={selectedAreas.includes(area)}
-              onChange={() => onToggleMulti('areas', area)}
-            />
-          ))}
-        </div>
-      </FilterSection>
-
-      <FilterSection title='Monthly rent' icon={IndianRupee}>
-        <form onSubmit={onRentSubmit}>
-          <div className='grid grid-cols-2 gap-2'>
-            <div>
-              <label htmlFor={`${idPrefix}-rent-min`} className='sr-only'>
-                Minimum rent
-              </label>
-              <input
-                id={`${idPrefix}-rent-min`}
-                type='number'
-                min='0'
-                inputMode='numeric'
-                placeholder='Min ₹'
-                value={rentMinInput}
-                onChange={(event) => onRentMinInputChange(event.target.value)}
-                className={`inputClass`}
-              />
-            </div>
-            <div>
-              <label htmlFor={`${idPrefix}-rent-max`} className='sr-only'>
-                Maximum rent
-              </label>
-              <input
-                id={`${idPrefix}-rent-max`}
-                type='number'
-                min='0'
-                inputMode='numeric'
-                placeholder='Max ₹'
-                value={rentMaxInput}
-                onChange={(event) => onRentMaxInputChange(event.target.value)}
-                className={`inputClass`}
-              />
-            </div>
-          </div>
-          <button
-            type='submit'
-            className='mt-2 min-h-11 w-full rounded-2xl bg-primary px-4 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
-          >
-            Apply rent
-          </button>
-        </form>
-        <div className='mt-3 flex flex-wrap gap-2'>
-          {rentPresets.map((preset) => {
-            const isActive =
-              rentMinInput === preset.min && rentMaxInput === preset.max
-            return (
-              <button
-                key={preset.label}
-                type='button'
-                aria-pressed={isActive}
-                onClick={() => onRentPreset(preset)}
-                className={`inline-flex min-h-9 items-center rounded-full px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
-                  isActive
-                    ? 'bg-primary text-white'
-                    : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
-                }`}
-              >
-                {preset.label}
-              </button>
-            )
-          })}
-        </div>
-        {rentRangeInvalid && (
-          <p role='alert' className='mt-2 text-xs font-medium text-primary/70'>
-            Maximum rent should be greater than minimum rent.
-          </p>
-        )}
-      </FilterSection>
-
-      <FilterSection title='Bedrooms' icon={BedDouble}>
-        <Select
-          ariaLabel='Bedrooms'
-          value={bedrooms}
-          options={bedroomOptions}
-          onChange={(event) => onFilterSelect('bedrooms', event.target.value)}
-        />
-      </FilterSection>
-
-      <FilterSection title='Bathrooms' icon={Bath}>
-        <Select
-          ariaLabel='Bathrooms'
-          value={bathrooms}
-          options={bathroomOptions}
-          onChange={(event) => onFilterSelect('bathrooms', event.target.value)}
-        />
-      </FilterSection>
-
-      <FilterSection title='Occupants' icon={Users}>
-        <Select
-          ariaLabel='Occupants'
-          value={occupants}
-          options={occupantOptions}
-          onChange={(event) => onFilterSelect('occupants', event.target.value)}
-        />
-      </FilterSection>
-
-      <FilterSection title='Furnishing' icon={Sofa}>
-        <div>
-          {furnishingOptions.map((furnishing) => (
-            <CheckboxOption
-              key={furnishing}
-              label={furnishing}
-              checked={selectedFurnishings.includes(furnishing)}
-              onChange={() => onToggleMulti('furnishing', furnishing)}
-            />
-          ))}
-        </div>
-      </FilterSection>
-
-      <FilterSection title='Agreement period' icon={CalendarRange}>
-        <Select
-          ariaLabel='Agreement period'
-          value={agreement}
-          options={agreementOptions}
-          onChange={(event) => onFilterSelect('agreement', event.target.value)}
-        />
-      </FilterSection>
-
-      <FilterSection title='Rating' icon={Star}>
-        <Select
-          ariaLabel='Rating'
-          value={rating}
-          options={ratingOptions}
-          onChange={(event) => onFilterSelect('rating', event.target.value)}
-        />
-      </FilterSection>
-
-      <FilterSection title='Amenities' icon={Sparkles}>
-        <div>
-          {amenityOptions.map((amenity) => (
-            <CheckboxOption
-              key={amenity}
-              label={amenity}
-              checked={selectedAmenities.includes(amenity)}
-              onChange={() => onToggleMulti('amenities', amenity)}
-            />
-          ))}
-        </div>
-      </FilterSection>
-
-      <FilterSection title='Availability' icon={CalendarDays}>
-        <label
-          htmlFor={`${idPrefix}-move-in`}
-          className='mb-1.5 block text-xs font-semibold text-primary'
-        >
-          Move-in date
-        </label>
-        <input
-          id={`${idPrefix}-move-in`}
-          type='date'
-          min={today}
-          value={moveIn}
-          onChange={(event) => onMoveInChange(event.target.value)}
-          className={`inputClass`}
-        />
-        <div className='mt-2'>
-          <CheckboxOption
-            label='Available now'
-            checked={availableNow}
-            onChange={(event) => onAvailableNowChange(event.target.checked)}
-          />
-        </div>
-      </FilterSection>
-    </div>
-  )
-}
-
-function AllProperties() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [isFilterOpen, setIsFilterOpen] = useState(false)
-
-  const search = searchParams.get('search') ?? ''
-  const category = searchParams.get('category') ?? 'All'
-  const moveIn = searchParams.get('moveIn') ?? ''
-  const selectedAreas = parseListParam(searchParams.get('areas'))
-  const selectedFurnishings = parseListParam(searchParams.get('furnishing'))
-  const selectedAmenities = parseListParam(searchParams.get('amenities'))
-  const bedrooms = searchParams.get('bedrooms') ?? ''
-  const bathrooms = searchParams.get('bathrooms') ?? ''
-  const occupants = searchParams.get('occupants') ?? ''
-  const agreement = searchParams.get('agreement') ?? ''
-  const rating = searchParams.get('rating') ?? ''
-  const availableNow = searchParams.get('availableNow') === 'true'
-
+// --- Read filter values from the URL ---
+// All filter/sort state lives in the URL so links are shareable
+// and the back button restores the previous filter set.
+function getFilters(searchParams) {
   const rentMinParam = searchParams.get('rentMin') ?? ''
   const rentMaxParam = searchParams.get('rentMax') ?? ''
   const parsedRentMin = rentMinParam ? Number(rentMinParam) : undefined
@@ -388,30 +45,157 @@ function AllProperties() {
     Number.isFinite(parsedRentMax) && parsedRentMax >= 0
       ? parsedRentMax
       : undefined
-  const rentRangeInvalid =
-    rentMin !== undefined && rentMax !== undefined && rentMin > rentMax
-
   const requestedSort = searchParams.get('sort') ?? 'recommended'
-  const sort = sortOptions.some((option) => option.value === requestedSort)
-    ? requestedSort
-    : 'recommended'
 
-  const [searchInput, setSearchInput] = useState(search)
-  const [prevSearch, setPrevSearch] = useState(search)
-  if (search !== prevSearch) {
-    setPrevSearch(search)
-    setSearchInput(search)
+  return {
+    search: searchParams.get('search') ?? '',
+    category: searchParams.get('category') ?? 'All',
+    moveIn: searchParams.get('moveIn') ?? '',
+    selectedAreas: parseListParam(searchParams.get('areas')),
+    selectedFurnishings: parseListParam(searchParams.get('furnishing')),
+    selectedAmenities: parseListParam(searchParams.get('amenities')),
+    bedrooms: searchParams.get('bedrooms') ?? '',
+    bathrooms: searchParams.get('bathrooms') ?? '',
+    occupants: searchParams.get('occupants') ?? '',
+    agreement: searchParams.get('agreement') ?? '',
+    rating: searchParams.get('rating') ?? '',
+    availableNow: searchParams.get('availableNow') === 'true',
+    rentMinParam,
+    rentMaxParam,
+    rentMin,
+    rentMax,
+    rentRangeInvalid:
+      rentMin !== undefined && rentMax !== undefined && rentMin > rentMax,
+    sort: sortOptions.some((option) => option.value === requestedSort)
+      ? requestedSort
+      : 'recommended',
   }
+}
 
+// --- Apply filters ---
+function applyFilters(properties, filters) {
+  const {
+    search,
+    category,
+    moveIn,
+    selectedAreas,
+    selectedFurnishings,
+    selectedAmenities,
+    bedrooms,
+    bathrooms,
+    occupants,
+    agreement,
+    rating,
+    availableNow,
+    rentMin,
+    rentMax,
+    rentRangeInvalid,
+  } = filters
+  const today = getToday()
+
+  return properties.filter((property) => {
+    if (category !== 'All' && property.category !== category) return false
+    if (moveIn && property.availableFrom > moveIn) return false
+    if (availableNow && property.availableFrom > today) return false
+    if (selectedAreas.length && !selectedAreas.includes(property.area)) {
+      return false
+    }
+    if (rentRangeInvalid) return false
+    if (rentMin !== undefined && property.rent < rentMin) return false
+    if (rentMax !== undefined && property.rent > rentMax) return false
+    if (bedrooms === '4+') {
+      if (property.bedrooms < 4) return false
+    } else if (bedrooms && property.bedrooms !== Number(bedrooms)) {
+      return false
+    }
+    if (bathrooms === '3+') {
+      if (property.bathrooms < 3) return false
+    } else if (bathrooms && property.bathrooms !== Number(bathrooms)) {
+      return false
+    }
+    if (occupants && property.maxOccupants < Number(occupants)) return false
+    if (
+      selectedFurnishings.length &&
+      !selectedFurnishings.includes(property.furnishing)
+    ) {
+      return false
+    }
+    if (agreement && property.agreementMonths !== Number(agreement)) {
+      return false
+    }
+    if (rating && property.rating < Number(rating)) return false
+    if (
+      selectedAmenities.length &&
+      !selectedAmenities.every((amenity) =>
+        property.amenities.includes(amenity),
+      )
+    ) {
+      return false
+    }
+    if (search) {
+      const haystack =
+        `${property.title} ${property.city} ${property.area} ${property.category} ${property.configuration}`.toLowerCase()
+      if (!haystack.includes(search.trim().toLowerCase())) return false
+    }
+    return true
+  })
+}
+
+// --- Sort (always on a copy, never mutating the source list) ---
+function sortProperties(properties, sort) {
+  return [...properties].sort((a, b) => {
+    switch (sort) {
+      case 'rent-asc':
+        return a.rent - b.rent
+      case 'rent-desc':
+        return b.rent - a.rent
+      case 'rating-desc':
+        return b.rating - a.rating || b.reviewCount - a.reviewCount
+      case 'reviews-desc':
+        return b.reviewCount - a.reviewCount
+      case 'available-asc':
+        return a.availableFrom.localeCompare(b.availableFrom)
+      case 'area-desc':
+        return b.areaSqft - a.areaSqft
+      default:
+        return 0
+    }
+  })
+}
+
+function AllProperties() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
+
+  const filters = getFilters(searchParams)
+  const {
+    search,
+    category,
+    moveIn,
+    selectedAreas,
+    selectedFurnishings,
+    selectedAmenities,
+    bedrooms,
+    bathrooms,
+    occupants,
+    agreement,
+    rating,
+    availableNow,
+    rentMinParam,
+    rentMaxParam,
+    rentMin,
+    rentMax,
+    rentRangeInvalid,
+    sort,
+  } = filters
+
+  // Draft inputs start from the URL. The key on PropertyFilters (below)
+  // remounts the panel whenever the URL values change, so the drafts
+  // stay in sync without any sync effect.
+  const [searchInput, setSearchInput] = useState(search)
   const [rentMinInput, setRentMinInput] = useState(rentMinParam)
   const [rentMaxInput, setRentMaxInput] = useState(rentMaxParam)
-  const rentParamKey = `${rentMinParam}|${rentMaxParam}`
-  const [prevRentParamKey, setPrevRentParamKey] = useState(rentParamKey)
-  if (rentParamKey !== prevRentParamKey) {
-    setPrevRentParamKey(rentParamKey)
-    setRentMinInput(rentMinParam)
-    setRentMaxInput(rentMaxParam)
-  }
+  const filterPanelKey = `filters-${search}-${rentMinParam}-${rentMaxParam}`
 
   const updateParams = (updates) => {
     const params = new URLSearchParams(searchParams)
@@ -464,71 +248,8 @@ function AllProperties() {
     return query ? `/properties?${query}` : '/properties'
   }
 
-  const filteredProperties = dummyProperties.filter((property) => {
-    if (category !== 'All' && property.category !== category) return false
-    if (moveIn && property.availableFrom > moveIn) return false
-    if (availableNow && property.availableFrom > today) return false
-    if (selectedAreas.length && !selectedAreas.includes(property.area)) {
-      return false
-    }
-    if (rentRangeInvalid) return false
-    if (rentMin !== undefined && property.rent < rentMin) return false
-    if (rentMax !== undefined && property.rent > rentMax) return false
-    if (bedrooms === '4+') {
-      if (property.bedrooms < 4) return false
-    } else if (bedrooms && property.bedrooms !== Number(bedrooms)) {
-      return false
-    }
-    if (bathrooms === '3+') {
-      if (property.bathrooms < 3) return false
-    } else if (bathrooms && property.bathrooms !== Number(bathrooms)) {
-      return false
-    }
-    if (occupants && property.maxOccupants < Number(occupants)) return false
-    if (
-      selectedFurnishings.length &&
-      !selectedFurnishings.includes(property.furnishing)
-    ) {
-      return false
-    }
-    if (agreement && property.agreementMonths !== Number(agreement)) {
-      return false
-    }
-    if (rating && property.rating < Number(rating)) return false
-    if (
-      selectedAmenities.length &&
-      !selectedAmenities.every((amenity) =>
-        property.amenities.includes(amenity),
-      )
-    ) {
-      return false
-    }
-    if (search) {
-      const haystack =
-        `${property.title} ${property.city} ${property.area} ${property.category} ${property.configuration}`.toLowerCase()
-      if (!haystack.includes(search.trim().toLowerCase())) return false
-    }
-    return true
-  })
-
-  const sortedProperties = [...filteredProperties].sort((a, b) => {
-    switch (sort) {
-      case 'rent-asc':
-        return a.rent - b.rent
-      case 'rent-desc':
-        return b.rent - a.rent
-      case 'rating-desc':
-        return b.rating - a.rating || b.reviewCount - a.reviewCount
-      case 'reviews-desc':
-        return b.reviewCount - a.reviewCount
-      case 'available-asc':
-        return a.availableFrom.localeCompare(b.availableFrom)
-      case 'area-desc':
-        return b.areaSqft - a.areaSqft
-      default:
-        return 0
-    }
-  })
+  const filteredProperties = applyFilters(dummyProperties, filters)
+  const sortedProperties = sortProperties(filteredProperties, sort)
 
   const totalPages = Math.max(
     1,
@@ -696,8 +417,11 @@ function AllProperties() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-primary">All homes</h1>
-      <p className="mt-2 text-primary/70">
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-3xl font-bold text-primary">All homes</h1>
+        <Badge variant="outline">Demo listings</Badge>
+      </div>
+      <p aria-live="polite" className="mt-2 text-primary/80">
         {sortedProperties.length}{' '}
         {sortedProperties.length === 1 ? 'home' : 'homes'} found
         {search && (
@@ -763,14 +487,14 @@ function AllProperties() {
           {activeChips.map((chip) => (
             <span
               key={chip.key}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-sage py-1 pl-3.5 pr-1.5 text-xs font-semibold text-primary"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-sage py-1 pl-3.5 pr-1.5 text-xs font-semibold text-primary"
             >
               {chip.label}
               <button
                 type="button"
                 aria-label={`Remove ${chip.label} filter`}
                 onClick={chip.onRemove}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <X size={13} />
               </button>
@@ -802,7 +526,11 @@ function AllProperties() {
             )}
           </div>
           <div className="mt-5">
-            <FilterSections {...filterSectionsProps} idPrefix="desktop-filters" />
+            <PropertyFilters
+              key={filterPanelKey}
+              {...filterSectionsProps}
+              idPrefix="desktop-filters"
+            />
           </div>
         </aside>
 
@@ -875,7 +603,11 @@ function AllProperties() {
           </div>
         }
       >
-        <FilterSections {...filterSectionsProps} idPrefix="mobile-filters" />
+        <PropertyFilters
+          key={filterPanelKey}
+          {...filterSectionsProps}
+          idPrefix="mobile-filters"
+        />
       </Modal>
     </main>
   )

@@ -2,6 +2,7 @@ import { ArrowRight, CalendarDays, KeyRound, Search } from 'lucide-react'
 import Hero from '../../Components/Home/Hero'
 import PropertyCard from '../../Components/Property/PropertyCard'
 import Button from '../../Components/UI/Button'
+import Badge from '../../Components/UI/Badge'
 import { dummyProperties } from '../../data/dummyProperties'
 
 const steps = [
@@ -30,9 +31,12 @@ function Home() {
       <section className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-primary sm:text-3xl">
-              Featured homes
-            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-2xl font-bold text-primary sm:text-3xl">
+                Featured homes
+              </h2>
+              <Badge variant="outline">Demo listings</Badge>
+            </div>
             <p className="mt-2 text-primary/70">
               Apartments, villas and rooms picked for your next move.
             </p>
@@ -54,16 +58,11 @@ function Home() {
         <h2 className="text-center text-2xl font-bold text-primary sm:text-3xl">
           How StayNest works
         </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
           {steps.map((step) => (
-            <article
-              key={step.title}
-              className="rounded-3xl border border-primary/10 bg-white p-6 shadow-sm"
-            >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sage/40 text-primary">
-                <step.icon size={22} />
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-primary">{step.title}</h3>
+            <article key={step.title}>
+              <step.icon size={22} className="text-secondary" />
+              <h3 className="mt-3 text-lg font-bold text-primary">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-primary/70">{step.text}</p>
             </article>
           ))}

@@ -2,24 +2,28 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CalendarDays, MapPin, Search, Tag } from 'lucide-react'
 import { inputClass, labelClass } from '../UI/FormField'
+import { getToday } from '../../utils/format'
 
-const today = new Date().toISOString().split('T')[0]
+const today = getToday()
 const popularCities = ['Kakkanad', 'Edappally', 'Marine Drive', 'Tripunithura']
 
 const heroInputClass = `${inputClass} pl-11`
 
 function Hero() {
   const navigate = useNavigate()
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('All')
-  const [moveIn, setMoveIn] = useState('')
+  const [form, setForm] = useState({ search: '', category: 'All', moveIn: '' })
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setForm((previous) => ({ ...previous, [name]: value }))
+  }
 
   const handleSubmit = (event) => {
     event.preventDefault()
     const params = new URLSearchParams()
-    if (search.trim()) params.set('search', search.trim())
-    if (category !== 'All') params.set('category', category)
-    if (moveIn) params.set('moveIn', moveIn)
+    if (form.search.trim()) params.set('search', form.search.trim())
+    if (form.category !== 'All') params.set('category', form.category)
+    if (form.moveIn) params.set('moveIn', form.moveIn)
     const query = params.toString()
     navigate(query ? `/properties?${query}` : '/properties')
   }
@@ -36,10 +40,7 @@ function Hero() {
       />
 
       <div className="relative mx-auto max-w-3xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-sage">
-          StayNest Rentals
-        </p>
-        <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-5xl">
+        <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
           Find apartments, villas and rooms in Kochi
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
@@ -63,9 +64,10 @@ function Hero() {
             />
             <input
               id="hero-location"
+              name="search"
               type="text"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              value={form.search}
+              onChange={handleChange}
               placeholder="City or area"
               className={heroInputClass}
             />
@@ -83,8 +85,9 @@ function Hero() {
             />
             <select
               id="hero-category"
-              value={category}
-              onChange={(event) => setCategory(event.target.value)}
+              name="category"
+              value={form.category}
+              onChange={handleChange}
               className={heroInputClass}
             >
               <option value="All">Any type</option>
@@ -106,10 +109,11 @@ function Hero() {
             />
             <input
               id="hero-move-in"
+              name="moveIn"
               type="date"
               min={today}
-              value={moveIn}
-              onChange={(event) => setMoveIn(event.target.value)}
+              value={form.moveIn}
+              onChange={handleChange}
               className={heroInputClass}
             />
           </div>

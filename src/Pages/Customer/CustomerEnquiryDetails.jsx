@@ -16,6 +16,7 @@ import Badge from '../../Components/UI/Badge'
 import Button from '../../Components/UI/Button'
 import ConfirmationModal from '../../Components/UI/ConfirmationModal'
 import StatusBadge from '../../Components/UI/StatusBadge'
+import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
 import NotFound from './NotFound'
 import { dummyProperties } from '../../data/dummyProperties'
 import {
@@ -114,17 +115,17 @@ function CustomerEnquiryDetails() {
             </section>
           )}
 
-          <section className='rounded-3xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8'>
+          <section className={`${panelClass} p-6 sm:p-8`}>
             <h2 className='text-xl font-bold text-primary'>Your enquiry</h2>
             <dl className='mt-5 grid gap-4 sm:grid-cols-2'>
-              <div className='rounded-2xl bg-background px-4 py-3'>
-                <dt className='text-xs font-semibold uppercase tracking-wide text-primary/80'>
+              <div className={factTileClass}>
+                <dt className='text-xs font-semibold text-primary/80'>
                   Name
                 </dt>
                 <dd className='mt-1 font-semibold text-primary'>{enquiry.name}</dd>
               </div>
-              <div className='rounded-2xl bg-background px-4 py-3'>
-                <dt className='text-xs font-semibold uppercase tracking-wide text-primary/80'>
+              <div className={factTileClass}>
+                <dt className='text-xs font-semibold text-primary/80'>
                   Phone
                 </dt>
                 <dd className='mt-1 font-semibold text-primary'>
@@ -137,8 +138,8 @@ function CustomerEnquiryDetails() {
                   </a>
                 </dd>
               </div>
-              <div className='rounded-2xl bg-background px-4 py-3'>
-                <dt className='text-xs font-semibold uppercase tracking-wide text-primary/80'>
+              <div className={factTileClass}>
+                <dt className='text-xs font-semibold text-primary/80'>
                   Email
                 </dt>
                 <dd className='mt-1 break-all font-semibold text-primary'>
@@ -151,8 +152,8 @@ function CustomerEnquiryDetails() {
                   </a>
                 </dd>
               </div>
-              <div className='rounded-2xl bg-background px-4 py-3'>
-                <dt className='text-xs font-semibold uppercase tracking-wide text-primary/80'>
+              <div className={factTileClass}>
+                <dt className='text-xs font-semibold text-primary/80'>
                   Move-in · Occupants
                 </dt>
                 <dd className='mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold text-primary'>
@@ -167,8 +168,8 @@ function CustomerEnquiryDetails() {
                   </span>
                 </dd>
               </div>
-              <div className='rounded-2xl bg-background px-4 py-3 sm:col-span-2'>
-                <dt className='text-xs font-semibold uppercase tracking-wide text-primary/80'>
+              <div className={`${factTileClass} sm:col-span-2`}>
+                <dt className='text-xs font-semibold text-primary/80'>
                   Message to owner
                 </dt>
                 <dd className='mt-1 text-primary/80'>
@@ -178,15 +179,15 @@ function CustomerEnquiryDetails() {
             </dl>
           </section>
 
-          <section className='rounded-3xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8'>
+          <section className={`${panelClass} p-6 sm:p-8`}>
             <h2 className='text-xl font-bold text-primary'>Rental snapshot</h2>
             <dl className='mt-5 grid gap-4 sm:grid-cols-3'>
               {rentalFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className='rounded-2xl bg-background px-4 py-3'
+                  className={factTileClass}
                 >
-                  <dt className='text-xs font-semibold uppercase tracking-wide text-primary/80'>
+                  <dt className='text-xs font-semibold text-primary/80'>
                     {fact.label}
                   </dt>
                   <dd className='mt-1 font-semibold text-primary'>{fact.value}</dd>
@@ -197,7 +198,7 @@ function CustomerEnquiryDetails() {
         </div>
 
         <aside className='lg:col-span-1'>
-          <div className='rounded-3xl border border-primary/10 bg-white p-6 shadow-sm lg:sticky lg:top-28'>
+          <div className={`${panelClass} p-6 lg:sticky lg:top-28`}>
             <div className='flex items-center justify-between gap-3'>
               <h2 className='text-base font-bold text-primary'>Enquiry status</h2>
               <StatusBadge status={enquiry.status} />

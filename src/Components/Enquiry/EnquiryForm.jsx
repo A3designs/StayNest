@@ -1,22 +1,33 @@
 import { useState } from 'react'
-import { formatDate } from '../../utils/format'
+import { formatDate, getToday } from '../../utils/format'
 import { useNavigate } from 'react-router-dom'
 import { Send } from 'lucide-react'
 import Button from '../UI/Button'
 import FormField, { inputClass } from '../UI/FormField'
 import { demoUser } from '../../data/demoUser'
 
-const today = new Date().toISOString().split('T')[0]
+const today = getToday()
 
 function EnquiryForm({ property, initialMoveIn = '' }) {
   const navigate = useNavigate()
 
-  const [name, setName] = useState(demoUser.name)
-  const [phone, setPhone] = useState(demoUser.phone)
-  const [email, setEmail] = useState(demoUser.email)
-  const [moveIn, setMoveIn] = useState(initialMoveIn)
-  const [occupants, setOccupants] = useState(1)
-  const [message, setMessage] = useState('')
+  // One state object for the whole form; inputs share handleChange.
+  const [form, setForm] = useState({
+    name: demoUser.name,
+    phone: demoUser.phone,
+    email: demoUser.email,
+    moveIn: initialMoveIn,
+    occupants: 1,
+    message: '',
+  })
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setForm((previous) => ({
+      ...previous,
+      [name]: name === 'occupants' ? Number(value) : value,
+    }))
+  }
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -37,11 +48,12 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
         <FormField id='enquiry-name' label='Full name'>
           <input
             id='enquiry-name'
+            name='name'
             type='text'
             autoComplete='name'
             required
-            value={name}
-            onChange={(event) => setName(event.target.value)}
+            value={form.name}
+            onChange={handleChange}
             placeholder='Your full name'
             className={inputClass}
           />
@@ -51,14 +63,15 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
           <FormField id='enquiry-phone' label='Phone'>
             <input
               id='enquiry-phone'
+              name='phone'
               type='tel'
               autoComplete='tel'
               inputMode='tel'
               required
               pattern='[0-9+ ]{10,15}'
               title='Enter a valid 10-digit mobile number'
-              value={phone}
-              onChange={(event) => setPhone(event.target.value)}
+              value={form.phone}
+              onChange={handleChange}
               placeholder='10-digit mobile number'
               className={inputClass}
             />
@@ -67,11 +80,12 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
           <FormField id='enquiry-email' label='Email'>
             <input
               id='enquiry-email'
+              name='email'
               type='email'
               autoComplete='email'
               required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              value={form.email}
+              onChange={handleChange}
               placeholder='you@example.com'
               className={inputClass}
             />
@@ -86,11 +100,12 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
           >
             <input
               id='enquiry-move-in'
+              name='moveIn'
               type='date'
               min={today}
               required
-              value={moveIn}
-              onChange={(event) => setMoveIn(event.target.value)}
+              value={form.moveIn}
+              onChange={handleChange}
               aria-describedby='enquiry-move-in-hint'
               className={inputClass}
             />
@@ -99,8 +114,9 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
           <FormField id='enquiry-occupants' label='Occupants'>
             <select
               id='enquiry-occupants'
-              value={occupants}
-              onChange={(event) => setOccupants(Number(event.target.value))}
+              name='occupants'
+              value={form.occupants}
+              onChange={handleChange}
               className={inputClass}
             >
               {Array.from({ length: property.maxOccupants }, (_, i) => i + 1).map(
@@ -117,9 +133,10 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
         <FormField id='enquiry-message' label='Message (optional)'>
           <textarea
             id='enquiry-message'
+            name='message'
             rows='3'
-            value={message}
-            onChange={(event) => setMessage(event.target.value)}
+            value={form.message}
+            onChange={handleChange}
             placeholder='Anything the owner should know — move-in flexibility, pets, parking…'
             className={`${inputClass} resize-none`}
           />
@@ -130,7 +147,7 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
           Send enquiry
         </Button>
         <p className='text-center text-xs text-primary/80'>
-          Demo form — enquiry submission will connect to the JSON Server
+          Demo form. Enquiry submission will connect to the JSON Server
           later.
         </p>
       </form>

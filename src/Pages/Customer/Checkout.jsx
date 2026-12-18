@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import Button from '../../Components/UI/Button'
 import FormField, { inputClass } from '../../Components/UI/FormField'
+import { panelClass } from '../../Components/UI/uiClasses'
 import { demoEnquiry } from '../../data/demoEnquiry'
 
 // Advance due today = 1 month rent to lock the home.
@@ -23,11 +24,14 @@ function Checkout() {
   const navigate = useNavigate()
 
   const [paymentMethod, setPaymentMethod] = useState('upi')
-  const [upiId, setUpiId] = useState('')
-  const [cardName, setCardName] = useState('')
-  const [cardNumber, setCardNumber] = useState('')
-  const [expiry, setExpiry] = useState('')
-  const [cvv, setCvv] = useState('')
+  // One state object for all payment inputs; inputs share handleChange.
+  const [form, setForm] = useState({
+    upiId: '',
+    cardName: '',
+    cardNumber: '',
+    expiry: '',
+    cvv: '',
+  })
   const [isProcessing, setIsProcessing] = useState(false)
 
   // TODO(team): Load the enquiry from JSON Server (/enquiries/:enquiryId)
@@ -35,14 +39,22 @@ function Checkout() {
   const enquiry = demoEnquiry
   const advanceAmount = calculateAdvanceAmount(enquiry)
 
-  const handleCardNumberChange = (event) => {
-    const digits = event.target.value.replace(/\D/g, '').slice(0, 16)
-    setCardNumber(digits.replace(/(\d{4})(?=\d)/g, '$1 '))
-  }
-
-  const handleExpiryChange = (event) => {
-    const digits = event.target.value.replace(/\D/g, '').slice(0, 4)
-    setExpiry(digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits)
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    let nextValue = value
+    if (name === 'cardNumber') {
+      const digits = value.replace(/\D/g, '').slice(0, 16)
+      nextValue = digits.replace(/(\d{4})(?=\d)/g, '$1 ')
+    }
+    if (name === 'expiry') {
+      const digits = value.replace(/\D/g, '').slice(0, 4)
+      nextValue =
+        digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits
+    }
+    if (name === 'cvv') {
+      nextValue = value.replace(/\D/g, '').slice(0, 4)
+    }
+    setForm((previous) => ({ ...previous, [name]: nextValue }))
   }
 
   const handleSubmit = (event) => {
@@ -73,7 +85,7 @@ function Checkout() {
       </Link>
 
       <h1 className='mt-4 text-3xl font-bold text-primary'>
-        Checkout — advance payment
+        Checkout: advance payment
       </h1>
       <p className='mt-2 max-w-2xl text-primary/80'>
         Pay the advance to lock in {enquiry.propertyTitle}. The security
@@ -81,7 +93,7 @@ function Checkout() {
       </p>
 
       <div className='mt-8 grid items-start gap-8 lg:grid-cols-3'>
-        <section className='rounded-3xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8 lg:col-span-2'>
+        <section className={`${panelClass} p-6 sm:p-8 lg:col-span-2`}>
           <form onSubmit={handleSubmit}>
             <fieldset>
               <legend className='text-base font-bold text-primary'>
@@ -112,12 +124,13 @@ function Checkout() {
                 <FormField id='checkout-upi' label='UPI ID'>
                   <input
                     id='checkout-upi'
+                    name='upiId'
                     type='text'
                     inputMode='text'
                     autoComplete='off'
                     required
-                    value={upiId}
-                    onChange={(event) => setUpiId(event.target.value)}
+                    value={form.upiId}
+                    onChange={handleChange}
                     placeholder='yourname@okbank'
                     className={inputClass}
                   />
@@ -128,11 +141,12 @@ function Checkout() {
                 <FormField id='checkout-card-name' label='Name on card'>
                   <input
                     id='checkout-card-name'
+                    name='cardName'
                     type='text'
                     autoComplete='cc-name'
                     required
-                    value={cardName}
-                    onChange={(event) => setCardName(event.target.value)}
+                    value={form.cardName}
+                    onChange={handleChange}
                     placeholder='Full name on card'
                     className={inputClass}
                   />
@@ -140,14 +154,15 @@ function Checkout() {
                 <FormField id='checkout-card-number' label='Card number'>
                   <input
                     id='checkout-card-number'
+                    name='cardNumber'
                     type='text'
                     inputMode='numeric'
                     autoComplete='cc-number'
                     required
                     pattern='[0-9 ]{19}'
                     title='Enter the 16-digit card number'
-                    value={cardNumber}
-                    onChange={handleCardNumberChange}
+                    value={form.cardNumber}
+                    onChange={handleChange}
                     placeholder='1234 5678 9012 3456'
                     className={inputClass}
                   />
@@ -156,14 +171,15 @@ function Checkout() {
                   <FormField id='checkout-expiry' label='Expiry (MM/YY)'>
                     <input
                       id='checkout-expiry'
+                      name='expiry'
                       type='text'
                       inputMode='numeric'
                       autoComplete='cc-exp'
                       required
                       pattern='(0[1-9]|1[0-2])/[0-9]{2}'
                       title='Enter a future expiry as MM/YY'
-                      value={expiry}
-                      onChange={handleExpiryChange}
+                      value={form.expiry}
+                      onChange={handleChange}
                       placeholder='MM/YY'
                       className={inputClass}
                     />
@@ -171,6 +187,7 @@ function Checkout() {
                   <FormField id='checkout-cvv' label='CVV'>
                     <input
                       id='checkout-cvv'
+                      name='cvv'
                       type='password'
                       inputMode='numeric'
                       autoComplete='cc-csc'
@@ -178,10 +195,8 @@ function Checkout() {
                       pattern='[0-9]{3,4}'
                       title='Enter the 3-digit CVV'
                       maxLength='4'
-                      value={cvv}
-                      onChange={(event) =>
-                        setCvv(event.target.value.replace(/\D/g, '').slice(0, 4))
-                      }
+                      value={form.cvv}
+                      onChange={handleChange}
                       placeholder='CVV'
                       className={inputClass}
                     />
@@ -210,7 +225,7 @@ function Checkout() {
 
             <p className='mt-4 flex items-start gap-2 text-xs leading-relaxed text-primary/80'>
               <ShieldCheck size={15} className='mt-0.5 shrink-0 text-secondary' />
-              Demo checkout — no real money moves and your payment details
+              Demo checkout. No real money moves and your payment details
               are never stored or sent anywhere.
             </p>
           </form>

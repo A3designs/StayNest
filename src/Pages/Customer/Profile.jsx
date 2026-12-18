@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Heart, MailSearch, Wallet } from 'lucide-react'
 import Button from '../../Components/UI/Button'
 import FormField, { inputClass } from '../../Components/UI/FormField'
+import { panelClass } from '../../Components/UI/uiClasses'
 import { dummyProperties } from '../../data/dummyProperties'
 import { demoUser } from '../../data/demoUser'
 import { ENQUIRY_STATUS, demoEnquiries } from '../../data/demoEnquiry'
@@ -21,11 +22,21 @@ function getInitials(name) {
 }
 
 function Profile() {
-  const [name, setName] = useState(demoUser.name)
-  const [email, setEmail] = useState(demoUser.email)
-  const [phone, setPhone] = useState(demoUser.phone)
+  // One state object for the text fields; locality chips stay separate
+  // because they toggle an array.
+  const [form, setForm] = useState({
+    name: demoUser.name,
+    email: demoUser.email,
+    phone: demoUser.phone,
+  })
   const [preferredLocalities, setPreferredLocalities] = useState([])
   const [isSaved, setIsSaved] = useState(false)
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setForm((previous) => ({ ...previous, [name]: value }))
+    setIsSaved(false)
+  }
 
   const paidCount = demoEnquiries.filter(
     (enquiry) => enquiry.status === ENQUIRY_STATUS.ADVANCE_PAID,
@@ -76,7 +87,7 @@ function Profile() {
 
       <div className='mt-8 grid items-start gap-8 lg:grid-cols-3'>
         <div className='space-y-6 lg:col-span-1'>
-          <section className='rounded-3xl border border-primary/10 bg-white p-6 text-center shadow-sm'>
+          <section className={`${panelClass} p-6 text-center`}>
             <span className='mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full bg-sage text-2xl font-bold text-primary'>
               {getInitials(demoUser.name)}
             </span>
@@ -111,21 +122,19 @@ function Profile() {
           </section>
         </div>
 
-        <section className='rounded-3xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8 lg:col-span-2'>
+        <section className={`${panelClass} p-6 sm:p-8 lg:col-span-2`}>
           <h2 className='text-xl font-bold text-primary'>Personal details</h2>
           <form onSubmit={handleSubmit} className='mt-6 space-y-5'>
             <div className='grid gap-5 sm:grid-cols-2'>
               <FormField id='profile-name' label='Full name'>
                 <input
                   id='profile-name'
+                  name='name'
                   type='text'
                   autoComplete='name'
                   required
-                  value={name}
-                  onChange={(event) => {
-                    setName(event.target.value)
-                    setIsSaved(false)
-                  }}
+                  value={form.name}
+                  onChange={handleChange}
                   placeholder='Your full name'
                   className={inputClass}
                 />
@@ -134,17 +143,15 @@ function Profile() {
               <FormField id='profile-phone' label='Phone'>
                 <input
                   id='profile-phone'
+                  name='phone'
                   type='tel'
                   autoComplete='tel'
                   inputMode='tel'
                   required
                   pattern='[0-9+ ]{10,15}'
                   title='Enter a valid 10-digit mobile number'
-                  value={phone}
-                  onChange={(event) => {
-                    setPhone(event.target.value)
-                    setIsSaved(false)
-                  }}
+                  value={form.phone}
+                  onChange={handleChange}
                   placeholder='10-digit mobile number'
                   className={inputClass}
                 />
@@ -154,14 +161,12 @@ function Profile() {
             <FormField id='profile-email' label='Email'>
               <input
                 id='profile-email'
+                name='email'
                 type='email'
                 autoComplete='email'
                 required
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value)
-                  setIsSaved(false)
-                }}
+                value={form.email}
+                onChange={handleChange}
                 placeholder='you@example.com'
                 className={inputClass}
               />

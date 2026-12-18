@@ -25,22 +25,7 @@ function getInitials(name) {
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const location = useLocation()
-  const routeKey = `${location.pathname}${location.search}`
-  const [prevRouteKey, setPrevRouteKey] = useState(routeKey)
-  if (routeKey !== prevRouteKey) {
-    setPrevRouteKey(routeKey)
-    setIsMenuOpen(false)
-  }
-
-  useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px)')
-    const handleChange = (event) => {
-      if (event.matches) setIsMenuOpen(false)
-    }
-    desktopQuery.addEventListener('change', handleChange)
-    return () => desktopQuery.removeEventListener('change', handleChange)
-  }, [])
-
+  // Mobile menu closes via onClick on its links; Escape is handled here.
   useEffect(() => {
     if (!isMenuOpen) return undefined
     const handleKeyDown = (event) => {
@@ -216,7 +201,7 @@ function Header() {
               Profile
             </Link>
 
-            <p className='px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-widest text-white/70'>
+            <p className='px-4 pb-1 pt-3 text-xs font-semibold text-white/70'>
               Browse by type
             </p>
             <div className='grid grid-cols-3 gap-2 px-1 pb-2'>

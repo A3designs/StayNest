@@ -50,7 +50,7 @@ function Footer() {
             </span>
           </Link>
           <p className='mt-4 max-w-xs text-sm leading-relaxed text-white/70'>
-            Find apartments, villas and rooms for rent in Kochi, Kerala — with
+            Find apartments, villas and rooms for rent in Kochi, Kerala, with
             rent, agreement period and deposit shown upfront on every home.
           </p>
           <p className='mt-5 flex items-center gap-2 text-sm text-white/70'>
@@ -67,7 +67,7 @@ function Footer() {
         </div>
 
         <nav aria-label='Explore homes'>
-          <h2 className='text-sm font-bold uppercase tracking-widest text-sage'>
+          <h2 className='text-base font-bold text-white'>
             Explore
           </h2>
           <ul className='mt-4 space-y-1'>
@@ -85,7 +85,7 @@ function Footer() {
         </nav>
 
         <nav aria-label='Popular localities in Kochi'>
-          <h2 className='text-sm font-bold uppercase tracking-widest text-sage'>
+          <h2 className='text-base font-bold text-white'>
             Kochi localities
           </h2>
           <ul className='mt-4 space-y-1'>
@@ -103,7 +103,7 @@ function Footer() {
         </nav>
 
         <nav aria-label='Account'>
-          <h2 className='text-sm font-bold uppercase tracking-widest text-sage'>
+          <h2 className='text-base font-bold text-white'>
             Get started
           </h2>
           <ul className='mt-4 space-y-1'>
@@ -129,7 +129,7 @@ function Footer() {
       <div className='border-t border-white/10'>
         <div className='mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-white/70 sm:flex-row sm:px-6 sm:text-left lg:px-8'>
           <p>© {year} StayNest. All rights reserved.</p>
-          <p>Apartments · Villas · Rooms — now in Kochi, Kerala</p>
+          <p>Apartments, villas and rooms in Kochi, Kerala</p>
         </div>
       </div>
     </footer>

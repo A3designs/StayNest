@@ -15,20 +15,50 @@ import PropertyCard from '../../Components/Property/PropertyCard'
 import EnquiryForm from '../../Components/Enquiry/EnquiryForm'
 import Badge from '../../Components/UI/Badge'
 import RatingStars from '../../Components/UI/RatingStars'
+import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
 import NotFound from './NotFound'
 import { dummyProperties } from '../../data/dummyProperties'
+
+function PropertyGallery({ images, title }) {
+  const [selectedImage, setSelectedImage] = useState(0)
+
+  return (
+    <div className="mt-8">
+      <img
+        src={images[selectedImage]}
+        alt={title}
+        className="h-80 w-full rounded-3xl object-cover shadow-sm sm:h-[420px]"
+      />
+      <div className="mt-3 grid grid-cols-3 gap-3">
+        {images.map((image, index) => (
+          <button
+            key={image}
+            type="button"
+            onClick={() => setSelectedImage(index)}
+            aria-label={`View photo ${index + 1} of ${title}`}
+            aria-pressed={selectedImage === index}
+            className={`overflow-hidden rounded-2xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage motion-reduce:transition-none ${
+              selectedImage === index
+                ? 'ring-2 ring-sage'
+                : 'opacity-70 hover:opacity-100'
+            }`}
+          >
+            <img
+              src={image}
+              alt=""
+              className="h-20 w-full object-cover sm:h-28"
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function PropertyView() {
   const { id } = useParams()
   const [searchParams] = useSearchParams()
   const moveInParam = searchParams.get('moveIn') ?? ''
-  const [selectedImage, setSelectedImage] = useState(0)
-
-  const [prevId, setPrevId] = useState(id)
-  if (id !== prevId) {
-    setPrevId(id)
-    setSelectedImage(0)
-  }
 
   const property = dummyProperties.find((item) => String(item.id) === id)
 
@@ -92,39 +122,17 @@ function PropertyView() {
         </p>
       </div>
 
-      <div className="mt-8">
-        <img
-          src={property.images[selectedImage]}
-          alt={property.title}
-          className="h-80 w-full rounded-3xl object-cover shadow-sm sm:h-[420px]"
-        />
-        <div className="mt-3 grid grid-cols-3 gap-3">
-          {property.images.map((image, index) => (
-            <button
-              key={image}
-              type="button"
-              onClick={() => setSelectedImage(index)}
-              aria-label={`View photo ${index + 1} of ${property.title}`}
-              aria-pressed={selectedImage === index}
-              className={`overflow-hidden rounded-2xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
-                selectedImage === index
-                  ? 'ring-2 ring-sage'
-                  : 'opacity-70 hover:opacity-100'
-              }`}
-            >
-              <img
-                src={image}
-                alt=""
-                className="h-20 w-full object-cover sm:h-28"
-              />
-            </button>
-          ))}
-        </div>
-      </div>
+      {/* key remounts the gallery, resetting the selected image,
+          when navigating to another property */}
+      <PropertyGallery
+        key={property.id}
+        images={property.images}
+        title={property.title}
+      />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
-          <section className="rounded-3xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8">
+          <section className={`${panelClass} p-6 sm:p-8`}>
             <h2 className="text-xl font-bold text-primary">About this home</h2>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary/80">
               <span className="inline-flex items-center gap-1.5">
@@ -145,15 +153,15 @@ function PropertyView() {
             </p>
           </section>
 
-          <section className="rounded-3xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8">
+          <section className={`${panelClass} p-6 sm:p-8`}>
             <h2 className="text-xl font-bold text-primary">Rental terms</h2>
             <dl className="mt-5 grid gap-4 sm:grid-cols-2">
               {rentalFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="rounded-2xl bg-background px-4 py-3"
+                  className={factTileClass}
                 >
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-primary/80">
+                  <dt className="text-xs font-semibold text-primary/80">
                     {fact.label}
                   </dt>
                   <dd className="mt-1 font-semibold text-primary">{fact.value}</dd>
@@ -166,7 +174,7 @@ function PropertyView() {
             </p>
           </section>
 
-          <section className="rounded-3xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8">
+          <section className={`${panelClass} p-6 sm:p-8`}>
             <h2 className="text-xl font-bold text-primary">Amenities</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {property.amenities.map((amenity) => (
@@ -185,7 +193,7 @@ function PropertyView() {
         </div>
 
         <aside className="lg:col-span-1">
-          <div className="rounded-3xl border border-primary/10 bg-white p-6 shadow-sm lg:sticky lg:top-28">
+          <div className={`${panelClass} p-6 lg:sticky lg:top-28`}>
             <p>
               <span className="text-2xl font-bold text-primary">
                 {formatINR(property.rent)}

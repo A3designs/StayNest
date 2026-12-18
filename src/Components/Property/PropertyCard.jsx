@@ -29,7 +29,9 @@ function PropertyCard({ property, linkSuffix = '' }) {
         <img
           src={property.images[0]}
           alt={property.title}
-          className="h-56 w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          loading="lazy"
+          decoding="async"
+          className="h-56 w-full object-cover"
         />
         <Badge className="absolute left-4 top-4 shadow-sm">
           {property.category}
@@ -53,7 +55,7 @@ function PropertyCard({ property, linkSuffix = '' }) {
         </div>
 
         <p className="text-sm text-primary/80">
-          {property.configuration} · {property.furnishing} · {property.areaSqft} sq.ft
+          {property.configuration}, {property.furnishing}, {property.areaSqft} sq.ft
         </p>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-primary/80">

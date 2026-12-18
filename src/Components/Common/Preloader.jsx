@@ -7,7 +7,7 @@ function Preloader() {
       aria-label='Loading StayNest'
       className='fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-primary px-4 text-center'
     >
-      <span className='inline-flex h-16 w-16 animate-pulse items-center justify-center rounded-full bg-sage text-primary motion-reduce:animate-none'>
+      <span className='inline-flex h-16 w-16 items-center justify-center rounded-full bg-sage text-primary'>
         <House size={32} />
       </span>
       <p className='text-2xl font-bold text-white'>

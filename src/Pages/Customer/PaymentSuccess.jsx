@@ -1,6 +1,7 @@
 import { formatINR, formatDate, formatDateTime } from '../../utils/format'
 import { ArrowRight, CalendarDays, Check } from 'lucide-react'
 import Button from '../../Components/UI/Button'
+import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
 import { demoEnquiry, demoPayment } from '../../data/demoEnquiry'
 
 function PaymentSuccess() {
@@ -56,6 +57,9 @@ function PaymentSuccess() {
           </span>
           .
         </p>
+        <p className='mt-3 text-sm font-semibold text-secondary'>
+          Demo payment. No money moved.
+        </p>
       </div>
 
       <section className='mt-10 overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-sm'>
@@ -75,8 +79,8 @@ function PaymentSuccess() {
         </div>
         <dl className='grid gap-4 p-5 sm:grid-cols-2'>
           {paymentFacts.map((fact) => (
-            <div key={fact.label} className='rounded-2xl bg-background px-4 py-3'>
-              <dt className='text-xs font-semibold uppercase tracking-wide text-primary/80'>
+            <div key={fact.label} className={factTileClass}>
+              <dt className='text-xs font-semibold text-primary/80'>
                 {fact.label}
               </dt>
               <dd className='mt-1 break-all font-semibold text-primary'>
@@ -94,7 +98,7 @@ function PaymentSuccess() {
         </p>
       </section>
 
-      <section className='mt-8 rounded-3xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8'>
+      <section className={`mt-8 ${panelClass} p-6 sm:p-8`}>
         <h2 className='text-xl font-bold text-primary'>What happens next</h2>
         <ol className='mt-5 space-y-5'>
           {nextSteps.map((step, index) => (
