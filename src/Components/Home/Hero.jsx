@@ -29,7 +29,7 @@ function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden rounded-[2.5rem] bg-primary px-5 py-12 text-white shadow-xl sm:px-10 sm:py-16">
+    <section className="relative overflow-hidden rounded-[2.5rem] bg-primary px-5 py-10 text-white shadow-xl sm:px-10 sm:py-14">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sage/10"
@@ -40,7 +40,7 @@ function Hero() {
       />
 
       <div className="relative mx-auto max-w-3xl text-center">
-        <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
+        <h1 className="text-3xl font-bold leading-tight tracking-tight text-balance sm:text-5xl">
           Find apartments, villas and rooms in Kochi
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
@@ -121,7 +121,7 @@ function Hero() {
 
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-6 text-sm font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-6 text-sm font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out-strong active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
         >
           <Search size={18} />
           Search

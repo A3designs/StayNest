@@ -1,7 +1,7 @@
 import { AlertCircle } from 'lucide-react'
 
 export const inputClass =
-  'min-h-11 w-full rounded-2xl border border-primary/15 bg-white px-4 py-2.5 text-sm text-primary placeholder:text-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+  'min-h-11 w-full rounded-2xl border border-primary/15 bg-white px-4 py-2.5 text-base sm:text-sm text-primary placeholder:text-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
 
 export const labelClass = 'mb-1.5 block text-xs font-semibold text-primary'
 

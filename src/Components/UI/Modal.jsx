@@ -100,7 +100,7 @@ function Modal({
           isDrawer
             ? 'h-[100dvh] w-[88%] max-w-sm rounded-none'
             : `w-full ${sizeClasses[size] ?? sizeClasses.md} rounded-3xl`
-        }`}
+        } ${isDrawer ? 'drawer-in' : 'modal-in'}`}
       >
         <div className='flex items-center justify-between border-b border-primary/10 px-5 py-4'>
           <h2 id={titleId} className='text-base font-bold text-primary'>

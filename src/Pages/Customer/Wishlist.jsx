@@ -20,10 +20,10 @@ function Wishlist() {
   }
 
   return (
-    <main className='mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8'>
+    <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
       <div className='flex flex-wrap items-end justify-between gap-4'>
         <div>
-          <h1 className='text-3xl font-bold text-primary'>Wishlist</h1>
+          <h1 className='page-title'>Wishlist</h1>
           <p className='mt-2 text-primary/80'>
             {savedProperties.length}{' '}
             {savedProperties.length === 1 ? 'home' : 'homes'} you saved while

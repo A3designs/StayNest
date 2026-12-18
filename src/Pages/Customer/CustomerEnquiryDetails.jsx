@@ -70,7 +70,7 @@ function CustomerEnquiryDetails() {
   ]
 
   return (
-    <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8'>
+    <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
       <Link
         to='/my-enquiries'
         className='inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'

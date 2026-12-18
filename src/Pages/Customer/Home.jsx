@@ -25,14 +25,14 @@ const steps = [
 
 function Home() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <Hero />
 
       <section className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-2xl font-bold text-primary sm:text-3xl">
+              <h2 className="section-title">
                 Featured homes
               </h2>
               <Badge variant="outline">Demo listings</Badge>
@@ -55,7 +55,7 @@ function Home() {
       </section>
 
       <section className="mt-16">
-        <h2 className="text-center text-2xl font-bold text-primary sm:text-3xl">
+        <h2 className="section-title text-center">
           How StayNest works
         </h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">

@@ -27,7 +27,7 @@ function PropertyGallery({ images, title }) {
       <img
         src={images[selectedImage]}
         alt={title}
-        className="h-80 w-full rounded-3xl object-cover shadow-sm outline outline-1 -outline-offset-1 outline-black/10 sm:h-[420px]"
+        className="h-80 w-full rounded-2xl object-cover shadow-sm outline outline-1 -outline-offset-1 outline-black/10 sm:h-[420px]"
       />
       <div className="mt-3 grid grid-cols-3 gap-3">
         {images.map((image, index) => (
@@ -37,7 +37,7 @@ function PropertyGallery({ images, title }) {
             onClick={() => setSelectedImage(index)}
             aria-label={`View photo ${index + 1} of ${title}`}
             aria-pressed={selectedImage === index}
-            className={`overflow-hidden rounded-2xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary motion-reduce:transition-none ${
+            className={`overflow-hidden rounded-xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary motion-reduce:transition-none ${
               selectedImage === index
                 ? 'ring-2 ring-secondary'
                 : 'opacity-70 hover:opacity-100'
@@ -90,7 +90,7 @@ function PropertyView() {
   ]
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <Link
         to={moveInParam ? `/properties?moveIn=${moveInParam}` : '/properties'}
         className="inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
@@ -155,7 +155,7 @@ function PropertyView() {
             )}
           </section>
 
-          <section className="rounded-[2.5rem] border-transparent bg-white shadow-panel p-6 sm:p-8">
+          <section className="rounded-[2rem] border-transparent bg-white shadow-panel p-6 sm:p-8">
             <h2 className="text-xl font-bold text-primary">Rental terms</h2>
             <dl className="mt-5 grid gap-4 sm:grid-cols-2">
               {rentalFacts.map((fact) => (

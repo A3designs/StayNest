@@ -1,16 +1,4 @@
-import {
-  Bath,
-  BedDouble,
-  CalendarDays,
-  CalendarRange,
-  IndianRupee,
-  MapPin,
-  Search,
-  Sofa,
-  ListChecks,
-  Star,
-  Users,
-} from 'lucide-react'
+import { Search } from 'lucide-react'
 import Select from '../UI/Select'
 import { inputClass } from '../UI/FormField'
 import { dummyProperties } from '../../data/dummyProperties'
@@ -69,13 +57,10 @@ const amenityOptions = [
   ...new Set(dummyProperties.flatMap((property) => property.amenities)),
 ].sort((a, b) => a.localeCompare(b))
 
-function FilterSection({ title, icon: Icon, children }) {
+function FilterSection({ title, children }) {
   return (
     <section>
-      <h3 className='flex items-center gap-2 text-sm font-bold text-primary'>
-        <Icon size={16} className='text-secondary' />
-        {title}
-      </h3>
+      <h3 className='text-sm font-bold text-primary'>{title}</h3>
       <div className='mt-3'>{children}</div>
     </section>
   )
@@ -124,7 +109,7 @@ function FilterSections({
 }) {
   return (
     <div className='space-y-7'>
-      <FilterSection title='Search' icon={Search}>
+      <FilterSection title='Search'>
         <form onSubmit={onSearchSubmit} className='flex gap-2'>
           <div className='relative min-w-0 flex-1'>
             <Search
@@ -152,7 +137,7 @@ function FilterSections({
         </form>
       </FilterSection>
 
-      <FilterSection title='Locality' icon={MapPin}>
+      <FilterSection title='Locality'>
         <div>
           {localityOptions.map((area) => (
             <CheckboxOption
@@ -165,7 +150,7 @@ function FilterSections({
         </div>
       </FilterSection>
 
-      <FilterSection title='Monthly rent' icon={IndianRupee}>
+      <FilterSection title='Monthly rent'>
         <form onSubmit={onRentSubmit}>
           <div className='grid grid-cols-2 gap-2'>
             <div>
@@ -234,7 +219,7 @@ function FilterSections({
         )}
       </FilterSection>
 
-      <FilterSection title='Bedrooms' icon={BedDouble}>
+      <FilterSection title='Bedrooms'>
         <Select
           ariaLabel='Bedrooms'
           value={bedrooms}
@@ -243,7 +228,7 @@ function FilterSections({
         />
       </FilterSection>
 
-      <FilterSection title='Bathrooms' icon={Bath}>
+      <FilterSection title='Bathrooms'>
         <Select
           ariaLabel='Bathrooms'
           value={bathrooms}
@@ -252,7 +237,7 @@ function FilterSections({
         />
       </FilterSection>
 
-      <FilterSection title='Occupants' icon={Users}>
+      <FilterSection title='Occupants'>
         <Select
           ariaLabel='Occupants'
           value={occupants}
@@ -261,7 +246,7 @@ function FilterSections({
         />
       </FilterSection>
 
-      <FilterSection title='Furnishing' icon={Sofa}>
+      <FilterSection title='Furnishing'>
         <div>
           {furnishingOptions.map((furnishing) => (
             <CheckboxOption
@@ -274,7 +259,7 @@ function FilterSections({
         </div>
       </FilterSection>
 
-      <FilterSection title='Agreement period' icon={CalendarRange}>
+      <FilterSection title='Agreement period'>
         <Select
           ariaLabel='Agreement period'
           value={agreement}
@@ -283,7 +268,7 @@ function FilterSections({
         />
       </FilterSection>
 
-      <FilterSection title='Rating' icon={Star}>
+      <FilterSection title='Rating'>
         <Select
           ariaLabel='Rating'
           value={rating}
@@ -292,7 +277,7 @@ function FilterSections({
         />
       </FilterSection>
 
-      <FilterSection title='Amenities' icon={ListChecks}>
+      <FilterSection title='Amenities'>
         <div>
           {amenityOptions.map((amenity) => (
             <CheckboxOption
@@ -305,7 +290,7 @@ function FilterSections({
         </div>
       </FilterSection>
 
-      <FilterSection title='Availability' icon={CalendarDays}>
+      <FilterSection title='Availability'>
         <label
           htmlFor={`${idPrefix}-move-in`}
           className='mb-1.5 block text-xs font-semibold text-primary'

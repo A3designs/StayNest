@@ -75,7 +75,7 @@ function Checkout() {
     }`
 
   return (
-    <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8'>
+    <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
       <Link
         to={`/my-enquiries/${enquiry.id}`}
         className='inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
@@ -84,7 +84,7 @@ function Checkout() {
         Back to enquiry
       </Link>
 
-      <h1 className='mt-4 text-3xl font-bold text-primary'>
+      <h1 className='page-title mt-4'>
         Checkout: advance payment
       </h1>
       <p className='mt-2 max-w-2xl text-primary/80'>

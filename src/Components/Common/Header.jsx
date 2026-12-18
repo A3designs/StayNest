@@ -49,7 +49,7 @@ function Header() {
   const isProfileActive = location.pathname === '/profile'
 
   const navClass = (isActive) =>
-    `inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage xl:px-4 xl:text-sm ${
+    `inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage xl:px-4 ${
       isActive
         ? 'bg-white/10 font-semibold text-white'
         : 'font-medium text-white/70 hover:bg-white/10 hover:text-white'
