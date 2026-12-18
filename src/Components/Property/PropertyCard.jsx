@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { formatINR, formatDate } from '../../utils/format'
 import {
   Bath,
   BedDouble,
@@ -9,15 +10,8 @@ import {
   Users,
   Wallet,
 } from 'lucide-react'
-
-const formatINR = (amount) => `₹${amount.toLocaleString('en-IN')}`
-
-const formatDate = (value) =>
-  new Date(`${value}T00:00:00`).toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
+import WishlistButton from './WishlistButton'
+import Badge from '../UI/Badge'
 
 function PropertyCard({ property, linkSuffix = '' }) {
   const today = new Date()
@@ -25,26 +19,29 @@ function PropertyCard({ property, linkSuffix = '' }) {
   const isReadyToMove = new Date(`${property.availableFrom}T00:00:00`) <= today
 
   return (
-    <Link
-      to={`/properties/${property.id}${linkSuffix}`}
-      className="group block overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-sm transition hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
-    >
-      <div className="relative overflow-hidden">
+    <div className="group relative overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-sm transition hover:shadow-lg focus-within:ring-2 focus-within:ring-sage">
+      <Link
+        to={`/properties/${property.id}${linkSuffix}`}
+        aria-label={`View ${property.title} in ${property.area}, ${property.city}`}
+        className="absolute inset-0 z-0 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+      />
+      <div className="pointer-events-none relative overflow-hidden">
         <img
           src={property.images[0]}
           alt={property.title}
           className="h-56 w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-sage px-3 py-1 text-xs font-bold text-primary">
+        <Badge className="absolute left-4 top-4 shadow-sm">
           {property.category}
-        </span>
+        </Badge>
         <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-primary/90 px-2.5 py-1 text-xs font-semibold text-white">
           <Star size={14} className="fill-sage text-sage" />
           {property.rating}
         </span>
+        <WishlistButton propertyId={property.id} propertyTitle={property.title} />
       </div>
 
-      <div className="space-y-3 p-5">
+      <div className="pointer-events-none relative space-y-3 p-5">
         <div>
           <h3 className="line-clamp-1 text-lg font-bold text-primary transition group-hover:text-secondary">
             {property.title}
@@ -102,7 +99,7 @@ function PropertyCard({ property, linkSuffix = '' }) {
           <p className="text-xs text-primary/80">{property.reviewCount} reviews</p>
         </div>
       </div>
-    </Link>
+    </div>
   )
 }
 

@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CalendarDays, MapPin, Search, Tag } from 'lucide-react'
+import { inputClass, labelClass } from '../UI/FormField'
 
 const today = new Date().toISOString().split('T')[0]
 const popularCities = ['Kakkanad', 'Edappally', 'Marine Drive', 'Tripunithura']
 
-const inputClass =
-  'w-full rounded-2xl border border-primary/15 bg-white px-4 py-3 pl-11 text-sm text-primary placeholder:text-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
-
-const labelClass = 'mb-1.5 block text-xs font-semibold text-primary'
+const heroInputClass = `${inputClass} pl-11`
 
 function Hero() {
   const navigate = useNavigate()
@@ -69,7 +67,7 @@ function Hero() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="City or area"
-              className={inputClass}
+              className={heroInputClass}
             />
           </div>
         </div>
@@ -87,7 +85,7 @@ function Hero() {
               id="hero-category"
               value={category}
               onChange={(event) => setCategory(event.target.value)}
-              className={inputClass}
+              className={heroInputClass}
             >
               <option value="All">Any type</option>
               <option value="Apartment">Apartment</option>
@@ -112,7 +110,7 @@ function Hero() {
               min={today}
               value={moveIn}
               onChange={(event) => setMoveIn(event.target.value)}
-              className={inputClass}
+              className={heroInputClass}
             />
           </div>
         </div>

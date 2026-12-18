@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
 import { Home, Search } from 'lucide-react'
+import Button from '../../Components/UI/Button'
 
 function NotFound() {
   return (
@@ -11,20 +11,14 @@ function NotFound() {
         heading back home or browse all homes instead.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Link
-          to="/"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
-        >
+        <Button href="/">
           <Home size={18} />
           Back to Home
-        </Link>
-        <Link
-          to="/properties"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sage px-6 text-sm font-semibold text-primary transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
-        >
+        </Button>
+        <Button variant="sage" href="/properties">
           <Search size={18} />
           Browse Homes
-        </Link>
+        </Button>
       </div>
     </main>
   )

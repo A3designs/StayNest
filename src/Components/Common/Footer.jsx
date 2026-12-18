@@ -24,6 +24,9 @@ const localityLinks = [
 const accountLinks = [
   { label: 'Log in', to: '/login' },
   { label: 'Sign up', to: '/register' },
+  { label: 'Wishlist', to: '/wishlist' },
+  { label: 'My enquiries', to: '/my-enquiries' },
+  { label: 'Profile', to: '/profile' },
   { label: 'Browse all homes', to: '/properties' },
 ]
 

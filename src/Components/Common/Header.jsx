@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { House, Menu, X } from 'lucide-react'
+import { Heart, House, Menu, X } from 'lucide-react'
+// TODO(team): Replace demoUser with the logged-in user from the auth flow.
+import { demoUser } from '../../data/demoUser'
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
@@ -11,10 +13,18 @@ const categories = [
   { label: 'Rooms', value: 'Room' },
 ]
 
+function getInitials(name) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('')
+}
+
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const location = useLocation()
-
   const routeKey = `${location.pathname}${location.search}`
   const [prevRouteKey, setPrevRouteKey] = useState(routeKey)
   if (routeKey !== prevRouteKey) {
@@ -49,6 +59,9 @@ function Header() {
   const isHomeActive = location.pathname === '/'
   const isAllHomesActive =
     location.pathname.startsWith('/properties') && !activeCategory
+  const isWishlistActive = location.pathname === '/wishlist'
+  const isMyEnquiriesActive = location.pathname.startsWith('/my-enquiries')
+  const isProfileActive = location.pathname === '/profile'
 
   const navClass = (isActive) =>
     `inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage xl:px-4 xl:text-sm ${
@@ -118,18 +131,31 @@ function Header() {
 
         <div className='hidden shrink-0 items-center gap-2 lg:flex'>
           <Link
-            to='/login'
-            className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10 ${focusRing}`}
+            to='/wishlist'
+            aria-label='Wishlist'
+            aria-current={isWishlistActive ? 'page' : undefined}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white ${focusRing}`}
           >
-            Log in
+            <Heart size={20} />
           </Link>
           <Link
-            to='/register'
-            className={`inline-flex min-h-11 items-center rounded-full bg-sage px-5 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-white ${focusRing}`}
+            to='/profile'
+            aria-label='Your profile'
+            aria-current={isProfileActive ? 'page' : undefined}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full bg-sage text-sm font-bold text-primary transition-colors hover:bg-white ${focusRing}`}
           >
-            Sign up
+            {getInitials(demoUser.name)}
           </Link>
         </div>
+
+        <Link
+          to='/wishlist'
+          aria-label='Wishlist'
+          aria-current={isWishlistActive ? 'page' : undefined}
+          className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white lg:hidden ${focusRing}`}
+        >
+          <Heart size={20} />
+        </Link>
 
         <button
           type='button'
@@ -165,6 +191,30 @@ function Header() {
             >
               All homes
             </Link>
+            <Link
+              to='/wishlist'
+              onClick={closeMenu}
+              aria-current={isWishlistActive ? 'page' : undefined}
+              className={mobileLinkClass(isWishlistActive)}
+            >
+              Wishlist
+            </Link>
+            <Link
+              to='/my-enquiries'
+              onClick={closeMenu}
+              aria-current={isMyEnquiriesActive ? 'page' : undefined}
+              className={mobileLinkClass(isMyEnquiriesActive)}
+            >
+              My enquiries
+            </Link>
+            <Link
+              to='/profile'
+              onClick={closeMenu}
+              aria-current={isProfileActive ? 'page' : undefined}
+              className={mobileLinkClass(isProfileActive)}
+            >
+              Profile
+            </Link>
 
             <p className='px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-widest text-white/70'>
               Browse by type
@@ -192,18 +242,18 @@ function Header() {
 
             <div className='mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-3'>
               <Link
-                to='/login'
+                to='/my-enquiries'
                 onClick={closeMenu}
                 className='flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
               >
-                Log in
+                My enquiries
               </Link>
               <Link
-                to='/register'
+                to='/profile'
                 onClick={closeMenu}
                 className='flex min-h-11 items-center justify-center rounded-full bg-sage px-4 text-sm font-semibold text-primary transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
               >
-                Sign up
+                Profile
               </Link>
             </div>
           </nav>

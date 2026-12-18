@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
 
-function EquiryDetails() {
+function EnquiryDetails() {
   const { id } = useParams()
 
   return (
@@ -11,4 +11,4 @@ function EquiryDetails() {
   )
 }
 
-export default EquiryDetails
+export default EnquiryDetails
