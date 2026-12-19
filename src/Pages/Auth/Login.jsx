@@ -1,41 +1,85 @@
-
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { House, Mail, LockKeyhole, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import Button from '../../Components/UI/Button'
+import FormField, { inputClass } from '../../Components/UI/FormField'
+import PasswordField from './PasswordField'
+import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
+import { dummyProperties } from '../../data/dummyProperties'
 
 function Login() {
-  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate()
+  const [form, setForm] = useState({ email: '', password: '' })
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setForm((previous) => ({ ...previous, [name]: value }))
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    // TODO(team): Authenticate against the auth API here,
+    // then navigate to the user's home/profile.
+    navigate('/')
+  }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4 sm:p-6">
+    <main className='grid w-full lg:min-h-dvh lg:grid-cols-2'>
+      <AuthShowcase
+        headline='Homes for rent in Kochi, with rent and deposit upfront.'
+        property={dummyProperties[0]}
+      />
 
-      <div className="w-full max-w-3xl min-h-[500px] bg-white rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2">
+      <div className='flex items-center justify-center px-4 py-10 sm:px-10 sm:py-16'>
+        <div className='w-full max-w-md'>
+          <AuthMobileBrand />
 
-        {/* LEFT SIDE */}
-        <div
-          className="relative bg-primary text-white flex flex-col justify-between p-8 sm:p-12 overflow-hidden min-h-[280px] md:min-h-full"
-          
-        >
+          <h1 className='page-title'>Log in</h1>
+          <p className='mt-2 text-primary/80'>
+            Welcome back. Log in to manage your enquiries and wishlist.
+          </p>
 
+          <form onSubmit={handleSubmit} className='mt-8 space-y-4'>
+            <FormField id='login-email' label='Email'>
+              <input
+                id='login-email'
+                name='email'
+                type='email'
+                autoComplete='email'
+                required
+                value={form.email}
+                onChange={handleChange}
+                placeholder='you@example.com'
+                className={inputClass}
+              />
+            </FormField>
 
+            <PasswordField
+              id='login-password'
+              label='Password'
+              name='password'
+              value={form.password}
+              onChange={handleChange}
+              autoComplete='current-password'
+            />
 
+            <Button type='submit' className='w-full'>
+              Log in
+            </Button>
+          </form>
+
+          <p className='mt-6 text-center text-sm text-primary/80'>
+            New to StayNest?{' '}
+            <Link
+              to='/register'
+              className='font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+            >
+              Create an account
+            </Link>
+          </p>
         </div>
-
-        {/* RIGHT SIDE */}
-        <div className="bg-white-600 flex items-center justify-center p-6 sm:p-10 md:p-12">
-
-          <div className="w-full max-w-md" >
-
-
-
-          </div>
-
-        </div>
-
       </div>
-
-    </div>
-  );
+    </main>
+  )
 }
 
-export default Login;
+export default Login
