@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Heart } from 'lucide-react'
 import PropertyCard from '../../Components/Property/PropertyCard'
 import Button from '../../Components/UI/Button'
 import ConfirmationModal from '../../Components/UI/ConfirmationModal'
 import EmptyState from '../../Components/UI/EmptyState'
-import { LOADING_DELAY_MS, SkeletonCard } from '../../Components/UI/Skeleton'
+import { SkeletonCard } from '../../Components/UI/Skeleton'
+import { useSimulatedLoading } from '../../hooks/useSimulatedLoading'
 import { dummyProperties } from '../../data/dummyProperties'
 
 function Wishlist() {
@@ -15,16 +16,7 @@ function Wishlist() {
   )
   const [isConfirmingClear, setIsConfirmingClear] = useState(false)
 
-  // TODO(team): Replace this simulated delay with the JSON Server
-  // fetch loading state (show SkeletonCards while fetching).
-  const [isLoading, setIsLoading] = useState(true)
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () => setIsLoading(false),
-      LOADING_DELAY_MS,
-    )
-    return () => window.clearTimeout(timer)
-  }, [])
+  const isLoading = useSimulatedLoading()
 
   const handleClearWishlist = () => {
     setSavedProperties([])

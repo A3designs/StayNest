@@ -31,11 +31,13 @@ function Profile() {
   })
   const [preferredLocalities, setPreferredLocalities] = useState([])
   const [isSaved, setIsSaved] = useState(false)
+  const [isDirty, setIsDirty] = useState(false)
 
   const handleChange = (event) => {
     const { name, value } = event.target
     setForm((previous) => ({ ...previous, [name]: value }))
     setIsSaved(false)
+    setIsDirty(true)
   }
 
   const paidCount = demoEnquiries.filter(
@@ -65,6 +67,7 @@ function Profile() {
 
   const toggleLocality = (locality) => {
     setIsSaved(false)
+    setIsDirty(true)
     setPreferredLocalities((previous) =>
       previous.includes(locality)
         ? previous.filter((item) => item !== locality)
@@ -75,6 +78,7 @@ function Profile() {
   const handleSubmit = (event) => {
     event.preventDefault()
     // TODO(team): Save profile changes via the auth user API.
+    setIsDirty(false)
     setIsSaved(true)
   }
 
@@ -119,7 +123,7 @@ function Profile() {
 
         <section className={`${panelClass} p-6 sm:p-8 lg:col-span-2`}>
           <h2 className='text-xl font-bold text-primary'>Personal details</h2>
-          <form onSubmit={handleSubmit} className='mt-6 space-y-5'>
+          <form id='profile-form' onSubmit={handleSubmit} className='mt-6 space-y-5'>
             <div className='grid gap-5 sm:grid-cols-2'>
               <FormField id='profile-name' label='Full name'>
                 <input
@@ -198,10 +202,20 @@ function Profile() {
                 Profile saved.
               </p>
             )}
-            <Button type='submit'>Save changes</Button>
           </form>
         </section>
       </div>
+
+      {isDirty && (
+        <div className='fixed inset-x-0 bottom-0 z-40 border-t border-primary/10 bg-white px-4 py-3 print:hidden'>
+          <div className='mx-auto flex w-full max-w-7xl items-center justify-between gap-3'>
+            <p className='text-sm font-medium text-primary'>Unsaved changes</p>
+            <Button type='submit' form='profile-form'>
+              Save changes
+            </Button>
+          </div>
+        </div>
+      )}
     </main>
   )
 }

@@ -36,6 +36,20 @@ const STATUS_MESSAGES = {
     'This enquiry is closed. Browse other homes in Kochi.',
 }
 
+function FactTile({
+  label,
+  className = '',
+  ddClassName = 'mt-1 font-semibold tabular-nums text-primary',
+  children,
+}) {
+  return (
+    <div className={`${factTileClass} ${className}`}>
+      <dt className='text-xs font-semibold text-primary/80'>{label}</dt>
+      <dd className={ddClassName}>{children}</dd>
+    </div>
+  )
+}
+
 function CustomerEnquiryDetails() {
   const { id } = useParams()
   const [isConfirmingWithdraw, setIsConfirmingWithdraw] = useState(false)
@@ -118,43 +132,31 @@ function CustomerEnquiryDetails() {
           <section className={`rounded-[2.5rem] border-transparent bg-white shadow-panel p-6 sm:p-8`}>
             <h2 className='text-xl font-bold text-primary'>Enquiry details</h2>
             <dl className='mt-5 grid gap-4 sm:grid-cols-2'>
+              <FactTile label='Name'>{enquiry.name}</FactTile>
+              <FactTile label='Phone'>
+                <a
+                  href={`tel:${enquiry.phone.replace(/\s/g, '')}`}
+                  className='inline-flex items-center gap-1.5 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+                >
+                  <Phone size={14} className='text-secondary' />
+                  {enquiry.phone}
+                </a>
+              </FactTile>
+              <FactTile
+                label='Email'
+                ddClassName='mt-1 break-all font-semibold tabular-nums text-primary'
+              >
+                <a
+                  href={`mailto:${enquiry.email}`}
+                  className='inline-flex items-center gap-1.5 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+                >
+                  <Mail size={14} className='shrink-0 text-secondary' />
+                  {enquiry.email}
+                </a>
+              </FactTile>
               <div className={factTileClass}>
                 <dt className='text-xs font-semibold tabular-nums text-primary/80'>
-                  Name
-                </dt>
-                <dd className='mt-1 font-semibold tabular-nums text-primary'>{enquiry.name}</dd>
-              </div>
-              <div className={factTileClass}>
-                <dt className='text-xs font-semibold tabular-nums text-primary/80'>
-                  Phone
-                </dt>
-                <dd className='mt-1 font-semibold tabular-nums text-primary'>
-                  <a
-                    href={`tel:${enquiry.phone.replace(/\s/g, '')}`}
-                    className='inline-flex items-center gap-1.5 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
-                  >
-                    <Phone size={14} className='text-secondary' />
-                    {enquiry.phone}
-                  </a>
-                </dd>
-              </div>
-              <div className={factTileClass}>
-                <dt className='text-xs font-semibold tabular-nums text-primary/80'>
-                  Email
-                </dt>
-                <dd className='mt-1 break-all font-semibold tabular-nums text-primary'>
-                  <a
-                    href={`mailto:${enquiry.email}`}
-                    className='inline-flex items-center gap-1.5 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
-                  >
-                    <Mail size={14} className='shrink-0 text-secondary' />
-                    {enquiry.email}
-                  </a>
-                </dd>
-              </div>
-              <div className={factTileClass}>
-                <dt className='text-xs font-semibold tabular-nums text-primary/80'>
-                  Move-in · Occupants
+                  Move-in and occupants
                 </dt>
                 <dd className='mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold tabular-nums text-primary'>
                   <span className='inline-flex items-center gap-1.5'>
@@ -168,14 +170,13 @@ function CustomerEnquiryDetails() {
                   </span>
                 </dd>
               </div>
-              <div className={`${factTileClass} sm:col-span-2`}>
-                <dt className='text-xs font-semibold tabular-nums text-primary/80'>
-                  Message to owner
-                </dt>
-                <dd className='mt-1 text-primary/80'>
-                  {enquiry.message || 'No message added.'}
-                </dd>
-              </div>
+              <FactTile
+                label='Message to owner'
+                className='sm:col-span-2'
+                ddClassName='mt-1 text-primary/80'
+              >
+                {enquiry.message || 'No message added.'}
+              </FactTile>
             </dl>
           </section>
 
@@ -183,15 +184,9 @@ function CustomerEnquiryDetails() {
             <h2 className='text-xl font-bold text-primary'>Rental snapshot</h2>
             <dl className='mt-5 grid gap-4 sm:grid-cols-3'>
               {rentalFacts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className={factTileClass}
-                >
-                  <dt className='text-xs font-semibold tabular-nums text-primary/80'>
-                    {fact.label}
-                  </dt>
-                  <dd className='mt-1 font-semibold tabular-nums text-primary'>{fact.value}</dd>
-                </div>
+                <FactTile key={fact.label} label={fact.label}>
+                  {fact.value}
+                </FactTile>
               ))}
             </dl>
           </section>
@@ -261,7 +256,7 @@ function CustomerEnquiryDetails() {
                 </p>
                 <p className='flex items-center justify-between gap-3'>
                   <span>Payment ID</span>
-                  <span className='font-semibold uppercase text-primary'>
+                  <span className='font-mono font-semibold uppercase text-primary'>
                     {enquiry.payment.id}
                   </span>
                 </p>

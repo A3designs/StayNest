@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { MailSearch } from 'lucide-react'
 import EnquiryCard from '../../Components/Enquiry/EnquiryCard'
 import EmptyState from '../../Components/UI/EmptyState'
-import { LOADING_DELAY_MS, SkeletonRow } from '../../Components/UI/Skeleton'
+import { SkeletonRow } from '../../Components/UI/Skeleton'
+import { useSimulatedLoading } from '../../hooks/useSimulatedLoading'
 import {
   ENQUIRY_STATUS,
   demoEnquiries,
@@ -21,16 +21,7 @@ function MyEnquiries() {
   const enquiries = demoEnquiries
   const [searchParams] = useSearchParams()
 
-  // TODO(team): Replace this simulated delay with the JSON Server
-  // fetch loading state (show SkeletonRows while fetching).
-  const [isLoading, setIsLoading] = useState(true)
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () => setIsLoading(false),
-      LOADING_DELAY_MS,
-    )
-    return () => window.clearTimeout(timer)
-  }, [])
+  const isLoading = useSimulatedLoading()
   const requestedStatus = searchParams.get('status') ?? 'all'
   const activeStatus = statusTabs.some((tab) => tab.value === requestedStatus)
     ? requestedStatus

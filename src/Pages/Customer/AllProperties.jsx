@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { formatINR, formatDate, getToday } from '../../utils/format'
 import { Link, useSearchParams } from 'react-router-dom'
 import { SearchX, SlidersHorizontal, X } from 'lucide-react'
@@ -9,7 +9,8 @@ import EmptyState from '../../Components/UI/EmptyState'
 import Modal from '../../Components/UI/Modal'
 import Pagination from '../../Components/UI/Pagination'
 import Select from '../../Components/UI/Select'
-import { LOADING_DELAY_MS, SkeletonCard } from '../../Components/UI/Skeleton'
+import { SkeletonCard } from '../../Components/UI/Skeleton'
+import { useSimulatedLoading } from '../../hooks/useSimulatedLoading'
 import { dummyProperties } from '../../data/dummyProperties'
 
 const categories = ['All', 'Apartment', 'Villa', 'Room']
@@ -163,138 +164,33 @@ function sortProperties(properties, sort) {
   })
 }
 
-function AllProperties() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [isFilterOpen, setIsFilterOpen] = useState(false)
+// --- Current page number (clamped to the pages that exist) ---
+function getCurrentPage(searchParams, totalPages) {
+  const requestedPage = Number(searchParams.get('page') ?? 1)
+  return Number.isInteger(requestedPage) && requestedPage >= 1
+    ? Math.min(requestedPage, totalPages)
+    : 1
+}
 
-  // TODO(team): Replace this simulated delay with the JSON Server
-  // fetch loading state (show SkeletonCard grid while fetching).
-  const [isLoading, setIsLoading] = useState(true)
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () => setIsLoading(false),
-      LOADING_DELAY_MS,
-    )
-    return () => window.clearTimeout(timer)
-  }, [])
-
-  const filters = getFilters(searchParams)
+// --- Active filter chips ---
+// One chip per active filter value; onRemove clears just that filter.
+function buildActiveChips(filters, { updateParams, toggleMultiParam }) {
   const {
     search,
     category,
-    moveIn,
     selectedAreas,
-    selectedFurnishings,
-    selectedAmenities,
+    rentMin,
+    rentMax,
     bedrooms,
     bathrooms,
     occupants,
+    selectedFurnishings,
     agreement,
     rating,
+    selectedAmenities,
     availableNow,
-    rentMinParam,
-    rentMaxParam,
-    rentMin,
-    rentMax,
-    rentRangeInvalid,
-    sort,
+    moveIn,
   } = filters
-
-  // Draft inputs start from the URL. The key on PropertyFilters (below)
-  // remounts the panel whenever the URL values change, so the drafts
-  // stay in sync without any sync effect.
-  const [searchInput, setSearchInput] = useState(search)
-  const [rentMinInput, setRentMinInput] = useState(rentMinParam)
-  const [rentMaxInput, setRentMaxInput] = useState(rentMaxParam)
-  const filterPanelKey = `filters-${search}-${rentMinParam}-${rentMaxParam}`
-
-  const updateParams = (updates) => {
-    const params = new URLSearchParams(searchParams)
-    if (!('page' in updates)) {
-      params.delete('page')
-    }
-    Object.entries(updates).forEach(([key, value]) => {
-      if (value) {
-        params.set(key, value)
-      } else {
-        params.delete(key)
-      }
-    })
-    setSearchParams(params)
-  }
-
-  const toggleMultiParam = (param, value) => {
-    const current = parseListParam(searchParams.get(param))
-    const next = current.includes(value)
-      ? current.filter((item) => item !== value)
-      : [...current, value]
-    updateParams({ [param]: next.join(',') })
-  }
-
-  const handleSearchSubmit = (event) => {
-    event.preventDefault()
-    updateParams({ search: searchInput.trim() })
-  }
-
-  const handleRentSubmit = (event) => {
-    event.preventDefault()
-    updateParams({ rentMin: rentMinInput.trim(), rentMax: rentMaxInput.trim() })
-  }
-
-  const handleRentPreset = (preset) => {
-    setRentMinInput(preset.min)
-    setRentMaxInput(preset.max)
-    updateParams({ rentMin: preset.min, rentMax: preset.max })
-  }
-
-  const buildCategoryUrl = (value) => {
-    const params = new URLSearchParams(searchParams)
-    params.delete('page')
-    if (value === 'All') {
-      params.delete('category')
-    } else {
-      params.set('category', value)
-    }
-    const query = params.toString()
-    return query ? `/properties?${query}` : '/properties'
-  }
-
-  const filteredProperties = applyFilters(dummyProperties, filters)
-  const sortedProperties = sortProperties(filteredProperties, sort)
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(sortedProperties.length / PAGE_SIZE),
-  )
-  const requestedPage = Number(searchParams.get('page') ?? 1)
-  const currentPage =
-    Number.isInteger(requestedPage) && requestedPage >= 1
-      ? Math.min(requestedPage, totalPages)
-      : 1
-  const paginatedProperties = sortedProperties.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE,
-  )
-
-  const buildPageHref = (page) => {
-    const params = new URLSearchParams(searchParams)
-    if (page <= 1) {
-      params.delete('page')
-    } else {
-      params.set('page', String(page))
-    }
-    const query = params.toString()
-    return query ? `/properties?${query}` : '/properties'
-  }
-
-  const handlePageNavigate = () => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-    document
-      .getElementById('properties-results')
-      ?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' })
-  }
 
   const activeChips = []
   if (search) {
@@ -395,20 +291,137 @@ function AllProperties() {
     })
   }
 
+  return activeChips
+}
+
+function AllProperties() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
+
+  const isLoading = useSimulatedLoading()
+
+  const filters = getFilters(searchParams)
+  const {
+    search,
+    category,
+    moveIn,
+    selectedAreas,
+    selectedFurnishings,
+    selectedAmenities,
+    bedrooms,
+    bathrooms,
+    occupants,
+    agreement,
+    rating,
+    availableNow,
+    rentMinParam,
+    rentMaxParam,
+    rentRangeInvalid,
+    sort,
+  } = filters
+
+  // Draft inputs start from the URL. The key on PropertyFilters (below)
+  // remounts the panel whenever the URL values change, so the drafts
+  // stay in sync without any sync effect.
+  const [searchInput, setSearchInput] = useState(search)
+  const [rentMinInput, setRentMinInput] = useState(rentMinParam)
+  const [rentMaxInput, setRentMaxInput] = useState(rentMaxParam)
+  const filterPanelKey = `filters-${search}-${rentMinParam}-${rentMaxParam}`
+
+  const updateParams = (updates) => {
+    const params = new URLSearchParams(searchParams)
+    if (!('page' in updates)) {
+      params.delete('page')
+    }
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value) {
+        params.set(key, value)
+      } else {
+        params.delete(key)
+      }
+    })
+    setSearchParams(params)
+  }
+
+  const toggleMultiParam = (param, value) => {
+    const current = parseListParam(searchParams.get(param))
+    const next = current.includes(value)
+      ? current.filter((item) => item !== value)
+      : [...current, value]
+    updateParams({ [param]: next.join(',') })
+  }
+
+  const handleSearchSubmit = (event) => {
+    event.preventDefault()
+    updateParams({ search: searchInput.trim() })
+  }
+
+  const handleRentSubmit = (event) => {
+    event.preventDefault()
+    updateParams({ rentMin: rentMinInput.trim(), rentMax: rentMaxInput.trim() })
+  }
+
+  const handleRentPreset = (preset) => {
+    setRentMinInput(preset.min)
+    setRentMaxInput(preset.max)
+    updateParams({ rentMin: preset.min, rentMax: preset.max })
+  }
+
+  const buildCategoryUrl = (value) => {
+    const params = new URLSearchParams(searchParams)
+    params.delete('page')
+    if (value === 'All') {
+      params.delete('category')
+    } else {
+      params.set('category', value)
+    }
+    const query = params.toString()
+    return query ? `/properties?${query}` : '/properties'
+  }
+
+  const filteredProperties = applyFilters(dummyProperties, filters)
+  const sortedProperties = sortProperties(filteredProperties, sort)
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(sortedProperties.length / PAGE_SIZE),
+  )
+  const currentPage = getCurrentPage(searchParams, totalPages)
+  const paginatedProperties = sortedProperties.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  )
+
+  const buildPageHref = (page) => {
+    const params = new URLSearchParams(searchParams)
+    if (page <= 1) {
+      params.delete('page')
+    } else {
+      params.set('page', String(page))
+    }
+    const query = params.toString()
+    return query ? `/properties?${query}` : '/properties'
+  }
+
+  const handlePageNavigate = () => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    document
+      .getElementById('properties-results')
+      ?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' })
+  }
+
+  const activeChips = buildActiveChips(filters, {
+    updateParams,
+    toggleMultiParam,
+  })
   const linkSuffix = moveIn ? `?moveIn=${moveIn}` : ''
   const hasActiveFilters = activeChips.length > 0
 
-  const filterSectionsProps = {
-    searchInput,
-    onSearchInputChange: setSearchInput,
-    onSearchSubmit: handleSearchSubmit,
-    rentMinInput,
-    onRentMinInputChange: setRentMinInput,
-    rentMaxInput,
-    onRentMaxInputChange: setRentMaxInput,
-    onRentSubmit: handleRentSubmit,
-    onRentPreset: handleRentPreset,
-    rentRangeInvalid,
+  // Filter panel props, grouped by job: current URL values,
+  // text-input drafts (applied on submit), and update actions.
+  const filterValues = {
     selectedAreas,
     selectedFurnishings,
     selectedAmenities,
@@ -419,6 +432,20 @@ function AllProperties() {
     rating,
     moveIn,
     availableNow,
+  }
+  const filterDrafts = {
+    searchInput,
+    onSearchInputChange: setSearchInput,
+    onSearchSubmit: handleSearchSubmit,
+    rentMinInput,
+    onRentMinInputChange: setRentMinInput,
+    rentMaxInput,
+    onRentMaxInputChange: setRentMaxInput,
+    onRentSubmit: handleRentSubmit,
+    onRentPreset: handleRentPreset,
+    rentRangeInvalid,
+  }
+  const filterActions = {
     onToggleMulti: toggleMultiParam,
     onFilterSelect: (key, value) => updateParams({ [key]: value }),
     onMoveInChange: (value) => updateParams({ moveIn: value }),
@@ -536,7 +563,9 @@ function AllProperties() {
           <div className="mt-5">
             <PropertyFilters
               key={filterPanelKey}
-              {...filterSectionsProps}
+              values={filterValues}
+              drafts={filterDrafts}
+              actions={filterActions}
               idPrefix="desktop-filters"
             />
           </div>
@@ -623,7 +652,9 @@ function AllProperties() {
       >
         <PropertyFilters
           key={filterPanelKey}
-          {...filterSectionsProps}
+          values={filterValues}
+          drafts={filterDrafts}
+          actions={filterActions}
           idPrefix="mobile-filters"
         />
       </Modal>

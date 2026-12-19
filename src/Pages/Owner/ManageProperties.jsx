@@ -8,11 +8,24 @@ import { panelClass } from '../../Components/UI/uiClasses'
 import { formatINR, formatDate } from '../../utils/format'
 import { dummyProperties } from '../../data/dummyProperties'
 
+const categoryTabs = [
+  { value: 'All', label: 'All properties' },
+  { value: 'Apartment', label: 'Apartments' },
+  { value: 'Villa', label: 'Villas' },
+  { value: 'Room', label: 'Rooms' },
+]
+
 function ManageProperties() {
   // TODO(team): Load the owner's properties from JSON Server
   // (/properties) and delete via DELETE /properties/:id.
   const [properties, setProperties] = useState(dummyProperties)
   const [propertyToDelete, setPropertyToDelete] = useState(null)
+  const [activeCategory, setActiveCategory] = useState('All')
+
+  const filteredProperties =
+    activeCategory === 'All'
+      ? properties
+      : properties.filter((property) => property.category === activeCategory)
 
   const handleConfirmDelete = () => {
     if (!propertyToDelete) return
@@ -38,9 +51,66 @@ function ManageProperties() {
         </Button>
       </div>
 
-      {properties.length > 0 ? (
+      <div
+        className='mt-6 flex flex-wrap gap-2'
+        role='group'
+        aria-label='Filter by property type'
+      >
+        {categoryTabs.map((tab) => {
+          const isActive = activeCategory === tab.value
+          const count =
+            tab.value === 'All'
+              ? properties.length
+              : properties.filter((property) => property.category === tab.value)
+                  .length
+          return (
+            <button
+              key={tab.value}
+              type='button'
+              aria-pressed={isActive}
+              onClick={() => setActiveCategory(tab.value)}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                isActive
+                  ? 'bg-primary text-white'
+                  : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
+              }`}
+            >
+              {tab.label}
+              <span
+                className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                  isActive ? 'bg-sage text-primary' : 'bg-sage/40 text-primary'
+                }`}
+              >
+                {count}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      {properties.length === 0 ? (
+        <div className='mt-8'>
+          <EmptyState
+            icon={Building2}
+            title='No properties yet'
+            text='Add your first apartment, villa or room so tenants can enquire about it.'
+            actionLabel='Add property'
+            actionTo='/owner/properties/new'
+          />
+        </div>
+      ) : filteredProperties.length === 0 ? (
+        <div className='mt-8'>
+          <EmptyState
+            icon={Building2}
+            title={`No ${activeCategory.toLowerCase()} properties`}
+            text='Try another property type, or add a new listing.'
+            actionLabel='Clear filter'
+            onActionClick={() => setActiveCategory('All')}
+          />
+        </div>
+      ) : (
         <div className='mt-8 space-y-4'>
-          {properties.map((property) => (
+          {filteredProperties.map((property) => (
             <article
               key={property.id}
               className={`${panelClass} flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5`}
@@ -81,16 +151,6 @@ function ManageProperties() {
               </div>
             </article>
           ))}
-        </div>
-      ) : (
-        <div className='mt-8'>
-          <EmptyState
-            icon={Building2}
-            title='No properties yet'
-            text='Add your first apartment, villa or room so tenants can enquire about it.'
-            actionLabel='Add property'
-            actionTo='/owner/properties/new'
-          />
         </div>
       )}
 

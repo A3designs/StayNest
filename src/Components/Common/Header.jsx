@@ -63,7 +63,7 @@ function Header() {
     }`
 
   return (
-    <div className='sticky top-0 z-50 sm:px-4 sm:pt-3'>
+    <div className='sticky top-0 z-50 print:hidden sm:px-4 sm:pt-3'>
       <header className='mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-2 border-b border-sage/20 bg-primary px-3 shadow-panel sm:min-h-[76px] sm:gap-3 sm:rounded-full sm:border sm:px-5 sm:shadow-panel'>
         <Link
           to='/'

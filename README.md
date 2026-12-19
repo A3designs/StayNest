@@ -83,3 +83,26 @@ Stack: React 19 + Vite + React Router + Tailwind CSS 4 + Lucide icons.
 enquiries by `GET/POST /enquiries`, etc. Keep new page code reading
 from `src/data/` so the swap touches one layer, and keep comments to
 `TODO(team)` handoff points only — no narration comments elsewhere.
+
+## Hooks we use
+
+- `useState` — local UI only (form values, gallery index, toggles, open/closed)
+- `useEffect` — timers and listeners only (preloader, Escape key,
+  scroll-to-top, modal focus trap, simulated loading). Never use it to
+  copy props/URL params into state; use a `key` to remount a component
+  instead (see the gallery in `PropertyView.jsx` and the filter panel
+  in `AllProperties.jsx`)
+- `useSearchParams` — list/filter state on All Properties and My
+  Enquiries (the URL is the source of truth, so links are shareable)
+- `useSimulatedLoading` (`src/hooks/`) — the demo loading delay shared
+  by list/detail pages; its internals are the single swap point for
+  real fetch state
+
+## Future logic boundaries (for the logic team)
+
+Shared/server state does not exist yet, by design. When auth, the
+wishlist/enquiry store, and JSON Server fetching land, keep them in
+one data/store layer consumed through hooks at the existing
+`TODO(team)` points (`src/data/`, form submits, checkout) — don't
+scatter fetch calls or storage keys across pages. List filter and
+pagination state stays in the URL regardless.

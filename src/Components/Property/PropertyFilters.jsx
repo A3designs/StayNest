@@ -80,33 +80,48 @@ function CheckboxOption({ label, checked, onChange }) {
   )
 }
 
-function FilterSections({
-  idPrefix,
-  searchInput,
-  onSearchInputChange,
-  onSearchSubmit,
-  rentMinInput,
-  onRentMinInputChange,
-  rentMaxInput,
-  onRentMaxInputChange,
-  onRentSubmit,
-  onRentPreset,
-  rentRangeInvalid,
-  selectedAreas,
-  selectedFurnishings,
-  selectedAmenities,
-  bedrooms,
-  bathrooms,
-  occupants,
-  agreement,
-  rating,
-  moveIn,
-  availableNow,
-  onToggleMulti,
-  onFilterSelect,
-  onMoveInChange,
-  onAvailableNowChange,
-}) {
+function CheckboxGroup({ options, selected, onToggle }) {
+  return (
+    <div>
+      {options.map((option) => (
+        <CheckboxOption
+          key={option}
+          label={option}
+          checked={selected.includes(option)}
+          onChange={() => onToggle(option)}
+        />
+      ))}
+    </div>
+  )
+}
+
+function FilterSections({ idPrefix, values, drafts, actions }) {
+  const {
+    selectedAreas,
+    selectedFurnishings,
+    selectedAmenities,
+    bedrooms,
+    bathrooms,
+    occupants,
+    agreement,
+    rating,
+    moveIn,
+    availableNow,
+  } = values
+  const {
+    searchInput,
+    onSearchInputChange,
+    onSearchSubmit,
+    rentMinInput,
+    onRentMinInputChange,
+    rentMaxInput,
+    onRentMaxInputChange,
+    onRentSubmit,
+    onRentPreset,
+    rentRangeInvalid,
+  } = drafts
+  const { onToggleMulti, onFilterSelect, onMoveInChange, onAvailableNowChange } =
+    actions
   return (
     <div className='space-y-7'>
       <FilterSection title='Search'>
@@ -138,16 +153,11 @@ function FilterSections({
       </FilterSection>
 
       <FilterSection title='Locality'>
-        <div>
-          {localityOptions.map((area) => (
-            <CheckboxOption
-              key={area}
-              label={area}
-              checked={selectedAreas.includes(area)}
-              onChange={() => onToggleMulti('areas', area)}
-            />
-          ))}
-        </div>
+        <CheckboxGroup
+          options={localityOptions}
+          selected={selectedAreas}
+          onToggle={(area) => onToggleMulti('areas', area)}
+        />
       </FilterSection>
 
       <FilterSection title='Monthly rent'>
@@ -165,7 +175,7 @@ function FilterSections({
                 placeholder='Min ₹'
                 value={rentMinInput}
                 onChange={(event) => onRentMinInputChange(event.target.value)}
-                className={`inputClass`}
+                className={inputClass}
               />
             </div>
             <div>
@@ -180,7 +190,7 @@ function FilterSections({
                 placeholder='Max ₹'
                 value={rentMaxInput}
                 onChange={(event) => onRentMaxInputChange(event.target.value)}
-                className={`inputClass`}
+                className={inputClass}
               />
             </div>
           </div>
@@ -247,16 +257,11 @@ function FilterSections({
       </FilterSection>
 
       <FilterSection title='Furnishing'>
-        <div>
-          {furnishingOptions.map((furnishing) => (
-            <CheckboxOption
-              key={furnishing}
-              label={furnishing}
-              checked={selectedFurnishings.includes(furnishing)}
-              onChange={() => onToggleMulti('furnishing', furnishing)}
-            />
-          ))}
-        </div>
+        <CheckboxGroup
+          options={furnishingOptions}
+          selected={selectedFurnishings}
+          onToggle={(value) => onToggleMulti('furnishing', value)}
+        />
       </FilterSection>
 
       <FilterSection title='Agreement period'>
@@ -278,16 +283,11 @@ function FilterSections({
       </FilterSection>
 
       <FilterSection title='Amenities'>
-        <div>
-          {amenityOptions.map((amenity) => (
-            <CheckboxOption
-              key={amenity}
-              label={amenity}
-              checked={selectedAmenities.includes(amenity)}
-              onChange={() => onToggleMulti('amenities', amenity)}
-            />
-          ))}
-        </div>
+        <CheckboxGroup
+          options={amenityOptions}
+          selected={selectedAmenities}
+          onToggle={(value) => onToggleMulti('amenities', value)}
+        />
       </FilterSection>
 
       <FilterSection title='Availability'>
@@ -303,7 +303,7 @@ function FilterSections({
           min={today}
           value={moveIn}
           onChange={(event) => onMoveInChange(event.target.value)}
-          className={`inputClass`}
+          className={inputClass}
         />
         <div className='mt-2'>
           <CheckboxOption

@@ -101,3 +101,13 @@
     outline-offset: 2px;
   }
 }
+
+@page {
+  margin: 16mm;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+}

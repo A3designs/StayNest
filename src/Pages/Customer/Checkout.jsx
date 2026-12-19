@@ -19,6 +19,15 @@ function calculateAdvanceAmount(enquiry) {
   return enquiry.rent
 }
 
+function SummaryRow({ label, value }) {
+  return (
+    <div className='flex items-center justify-between gap-3'>
+      <dt className='inline-flex items-center gap-1.5'>{label}</dt>
+      <dd className='font-semibold tabular-nums text-primary'>{value}</dd>
+    </div>
+  )
+}
+
 function Checkout() {
   const navigate = useNavigate()
 
@@ -244,27 +253,23 @@ function Checkout() {
               </p>
 
               <dl className='mt-5 space-y-2 rounded-2xl bg-background p-4 text-sm text-primary/80'>
-                <div className='flex items-center justify-between gap-3'>
-                  <dt>Monthly rent</dt>
-                  <dd className='font-semibold tabular-nums text-primary'>
-                    {formatINR(enquiry.rent)}
-                  </dd>
-                </div>
-                <div className='flex items-center justify-between gap-3'>
-                  <dt className='inline-flex items-center gap-1.5'>
-                    <CalendarRange size={15} className='text-secondary' />
-                    Agreement
-                  </dt>
-                  <dd className='font-semibold tabular-nums text-primary'>
-                    {enquiry.agreementMonths} months
-                  </dd>
-                </div>
-                <div className='flex items-center justify-between gap-3'>
-                  <dt>Security deposit</dt>
-                  <dd className='font-semibold tabular-nums text-primary'>
-                    {formatINR(enquiry.depositAmount)}
-                  </dd>
-                </div>
+                <SummaryRow
+                  label='Monthly rent'
+                  value={formatINR(enquiry.rent)}
+                />
+                <SummaryRow
+                  label={
+                    <>
+                      <CalendarRange size={15} className='text-secondary' />
+                      Agreement
+                    </>
+                  }
+                  value={`${enquiry.agreementMonths} months`}
+                />
+                <SummaryRow
+                  label='Security deposit'
+                  value={formatINR(enquiry.depositAmount)}
+                />
                 <p className='text-xs'>
                   Deposit shown is due at move-in handover, not today.
                 </p>

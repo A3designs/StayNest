@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { formatINR, formatDate } from '../../utils/format'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
@@ -17,10 +17,8 @@ import Badge from '../../Components/UI/Badge'
 import Button from '../../Components/UI/Button'
 import RatingStars from '../../Components/UI/RatingStars'
 import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
-import {
-  LOADING_DELAY_MS,
-  SkeletonLine,
-} from '../../Components/UI/Skeleton'
+import { SkeletonLine } from '../../Components/UI/Skeleton'
+import { useSimulatedLoading } from '../../hooks/useSimulatedLoading'
 import NotFound from './NotFound'
 import { dummyProperties } from '../../data/dummyProperties'
 
@@ -65,16 +63,7 @@ function PropertyView() {
   const [searchParams] = useSearchParams()
   const moveInParam = searchParams.get('moveIn') ?? ''
 
-  // TODO(team): Replace this simulated delay with the JSON Server
-  // fetch loading state (show the skeleton below while fetching).
-  const [isLoading, setIsLoading] = useState(true)
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () => setIsLoading(false),
-      LOADING_DELAY_MS,
-    )
-    return () => window.clearTimeout(timer)
-  }, [id])
+  const isLoading = useSimulatedLoading()
 
   const property = dummyProperties.find((item) => String(item.id) === id)
 

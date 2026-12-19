@@ -34,7 +34,7 @@ function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className='mt-20 border-t-4 border-sage bg-primary text-white'>
+    <footer className='mt-20 border-t-4 border-sage bg-primary text-white print:hidden'>
       <div className='mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8'>
         <div>
           <Link
