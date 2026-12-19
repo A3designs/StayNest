@@ -89,7 +89,7 @@ function OwnerDashboard() {
               <img
                 src={property.images[0]}
                 alt={property.title}
-                className='h-14 w-20 shrink-0 rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10'
+                className='h-14 w-20 shrink-0 rounded-xl object-cover outline -outline-offset-1 outline-black/10'
               />
               <div className='min-w-0 flex-1'>
                 <p className='truncate font-semibold text-primary group-hover:text-secondary'>

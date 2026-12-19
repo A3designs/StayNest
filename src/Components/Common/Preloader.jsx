@@ -5,9 +5,9 @@ function Preloader() {
     <div
       role='status'
       aria-label='Loading StayNest'
-      className='fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-primary px-4 text-center print:hidden'
+      className='fixed inset-0 z-100 flex flex-col items-center justify-center gap-5 bg-primary px-4 text-center print:hidden'
     >
-      <span className='inline-flex h-16 w-16 items-center justify-center rounded-full bg-sage text-primary'>
+      <span className='inline-flex size-16 items-center justify-center rounded-full bg-sage text-primary'>
         <House size={32} />
       </span>
       <p className='text-2xl font-bold text-white'>

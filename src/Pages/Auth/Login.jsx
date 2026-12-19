@@ -23,7 +23,7 @@ function Login() {
   }
 
   return (
-    <main className='grid w-full lg:min-h-[100dvh] lg:grid-cols-2'>
+    <main className='grid w-full lg:min-h-dvh lg:grid-cols-2'>
       <AuthShowcase
         headline='Homes for rent in Kochi, with rent and deposit upfront.'
         property={dummyProperties[0]}

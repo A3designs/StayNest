@@ -16,7 +16,7 @@ and pay an advance to lock in a home.
 npm install
 npm run dev      # start the app
 npm run build    # production build check
-npm run lint     # ESLint (known pre-existing warnings in Login.jsx)
+npm run lint     # ESLint
 ```
 
 Stack: React 19 + Vite + React Router + Tailwind CSS 4 + Lucide icons.
@@ -42,7 +42,7 @@ Stack: React 19 + Vite + React Router + Tailwind CSS 4 + Lucide icons.
 
 - `src/Pages/` — one file per route/screen (`Customer/`, `Auth/`, `Owner/`)
 - `src/Components/UI/` — shared building blocks (Button, Modal, Select,
-  FormField, Badge, StatusBadge, EmptyState, Skeleton, Pagination,
+  FormField, Badge, StatusBadge, EmptyState, Pagination,
   RatingStars, ConfirmationModal). **New shared patterns go here**, not
   copied into pages.
 - `src/Components/{Common,Home,Property,Enquiry}/` — feature components
@@ -76,6 +76,9 @@ Stack: React 19 + Vite + React Router + Tailwind CSS 4 + Lucide icons.
   `src/index.css`. Don't add new hex colours or libraries without
   team discussion. Every interactive element needs a visible
   `focus-visible:ring-sage` and a 44px (`min-h-11`) touch target.
+  Use canonical Tailwind v4 class forms — if the editor suggests one
+  (e.g. `min-h-17` instead of `min-h-[68px]`, `rounded-4xl` instead of
+  `rounded-[2rem]`, `z-70`, `transition-shadow`), take the suggestion.
 
 **Demo data → JSON Server later**
 
@@ -88,15 +91,17 @@ from `src/data/` so the swap touches one layer, and keep comments to
 
 - `useState` — local UI only (form values, gallery index, toggles, open/closed)
 - `useEffect` — timers and listeners only (preloader, Escape key,
-  scroll-to-top, modal focus trap, simulated loading). Never use it to
+  scroll-to-top, modal focus trap). Never use it to
   copy props/URL params into state; use a `key` to remount a component
   instead (see the gallery in `PropertyView.jsx` and the filter panel
   in `AllProperties.jsx`)
 - `useSearchParams` — list/filter state on All Properties and My
   Enquiries (the URL is the source of truth, so links are shareable)
-- `useSimulatedLoading` (`src/hooks/`) — the demo loading delay shared
-  by list/detail pages; its internals are the single swap point for
-  real fetch state
+- **Loading:** there are no per-page loading/skeleton states. The only
+  loading UI is the app-start `Preloader` in `App.jsx`; pages render
+  demo data immediately. When JSON Server fetching lands, add its
+  loading state in the data layer at the existing `TODO(team)` points
+  — don't reintroduce fake timers or skeleton components.
 
 ## Future logic boundaries (for the logic team)
 

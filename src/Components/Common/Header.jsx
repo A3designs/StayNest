@@ -4,10 +4,10 @@ import { Heart, House, Menu, X } from 'lucide-react'
 // TODO(team): Replace demoUser with the logged-in user from the auth flow.
 import { demoUser } from '../../data/demoUser'
 
-const focusRing =
+const focusRingClass =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
 
-const categories = [
+const categoryLinks = [
   { label: 'Apartments', value: 'Apartment' },
   { label: 'Villas', value: 'Villa' },
   { label: 'Rooms', value: 'Room' },
@@ -64,14 +64,14 @@ function Header() {
 
   return (
     <div className='sticky top-0 z-50 print:hidden sm:px-4 sm:pt-3'>
-      <header className='mx-auto flex min-h-[68px] max-w-7xl items-center justify-between gap-2 border-b border-sage/20 bg-primary px-3 shadow-panel sm:min-h-[76px] sm:gap-3 sm:rounded-full sm:border sm:px-5 sm:shadow-panel'>
+      <header className='mx-auto flex min-h-17 max-w-7xl items-center justify-between gap-2 border-b border-sage/20 bg-primary px-3 shadow-panel sm:min-h-19 sm:gap-3 sm:rounded-full sm:border sm:px-5 sm:shadow-panel'>
         <Link
           to='/'
           aria-label='StayNest home'
           onClick={closeMenu}
-          className={`flex shrink-0 items-center gap-2.5 rounded-full ${focusRing}`}
+          className={`flex shrink-0 items-center gap-2.5 rounded-full ${focusRingClass}`}
         >
-          <span className='inline-flex h-11 w-11 items-center justify-center rounded-full bg-sage text-primary'>
+          <span className='inline-flex size-11 items-center justify-center rounded-full bg-sage text-primary'>
             <House size={22} />
           </span>
           <span className='leading-tight'>
@@ -99,7 +99,7 @@ function Header() {
           >
             All homes
           </Link>
-          {categories.map((category) => {
+          {categoryLinks.map((category) => {
             const isActive = activeCategory === category.value
             return (
               <Link
@@ -119,7 +119,7 @@ function Header() {
             to='/wishlist'
             aria-label='Wishlist'
             aria-current={isWishlistActive ? 'page' : undefined}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white ${focusRing}`}
+            className={`inline-flex size-11 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white ${focusRingClass}`}
           >
             <Heart size={20} />
           </Link>
@@ -127,7 +127,7 @@ function Header() {
             to='/profile'
             aria-label='Your profile'
             aria-current={isProfileActive ? 'page' : undefined}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full bg-sage text-sm font-bold text-primary transition-colors hover:bg-white ${focusRing}`}
+            className={`inline-flex size-11 items-center justify-center rounded-full bg-sage text-sm font-bold text-primary transition-colors hover:bg-white ${focusRingClass}`}
           >
             {getInitials(demoUser.name)}
           </Link>
@@ -137,7 +137,7 @@ function Header() {
           to='/wishlist'
           aria-label='Wishlist'
           aria-current={isWishlistActive ? 'page' : undefined}
-          className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white lg:hidden ${focusRing}`}
+          className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white lg:hidden ${focusRingClass}`}
         >
           <Heart size={20} />
         </Link>
@@ -148,7 +148,7 @@ function Header() {
           aria-expanded={isMenuOpen}
           aria-controls='mobile-navigation'
           onClick={() => setIsMenuOpen((open) => !open)}
-          className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden ${focusRing}`}
+          className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden ${focusRingClass}`}
         >
           {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -157,7 +157,7 @@ function Header() {
       {isMenuOpen && (
         <div
           id='mobile-navigation'
-          className='absolute left-1/2 top-full mt-2 w-[calc(100%-24px)] max-w-7xl -translate-x-1/2 rounded-[2rem] border border-white/10 bg-primary p-3 shadow-xl sm:w-[calc(100%-32px)] lg:hidden'
+          className='absolute left-1/2 top-full mt-2 w-[calc(100%-24px)] max-w-7xl -translate-x-1/2 rounded-4xl border border-white/10 bg-primary p-3 shadow-xl sm:w-[calc(100%-32px)] lg:hidden'
         >
           <nav aria-label='Mobile navigation' className='flex flex-col gap-1'>
             <Link
@@ -205,7 +205,7 @@ function Header() {
               Browse by type
             </p>
             <div className='grid grid-cols-3 gap-2 px-1 pb-2'>
-              {categories.map((category) => {
+              {categoryLinks.map((category) => {
                 const isActive = activeCategory === category.value
                 return (
                   <Link

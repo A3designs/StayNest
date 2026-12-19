@@ -32,11 +32,11 @@ function Hero() {
     <section className="relative overflow-hidden rounded-[2.5rem] bg-primary px-5 py-10 text-white shadow-xl sm:px-10 sm:py-14">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sage/10"
+        className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-sage/10"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sage/10"
+        className="pointer-events-none absolute -bottom-24 -left-16 size-64 rounded-full bg-sage/10"
       />
 
       <div className="relative mx-auto max-w-3xl text-center">
@@ -121,7 +121,7 @@ function Hero() {
 
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-6 text-sm font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out-strong active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-6 text-sm font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out-strong active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
         >
           <Search size={18} />
           Search

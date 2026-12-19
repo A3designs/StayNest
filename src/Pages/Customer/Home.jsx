@@ -65,7 +65,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="mt-16 rounded-[2rem] bg-secondary px-5 py-10 text-center text-white sm:px-10">
+      <section className="mt-16 rounded-4xl bg-secondary px-5 py-10 text-center text-white sm:px-10">
         <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Find your next home in Kochi</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm text-white/80 sm:text-base">
           Browse every apartment, villa and room with rent, agreement period

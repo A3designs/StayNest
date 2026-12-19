@@ -118,7 +118,7 @@ function ManageProperties() {
               <img
                 src={property.images[0]}
                 alt={property.title}
-                className='h-36 w-full shrink-0 rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 sm:h-24 sm:w-36'
+                className='h-36 w-full shrink-0 rounded-xl object-cover outline -outline-offset-1 outline-black/10 sm:h-24 sm:w-36'
               />
               <div className='min-w-0 flex-1'>
                 <div className='flex flex-wrap items-center gap-2'>

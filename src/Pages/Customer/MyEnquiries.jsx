@@ -2,8 +2,6 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { MailSearch } from 'lucide-react'
 import EnquiryCard from '../../Components/Enquiry/EnquiryCard'
 import EmptyState from '../../Components/UI/EmptyState'
-import { SkeletonRow } from '../../Components/UI/Skeleton'
-import { useSimulatedLoading } from '../../hooks/useSimulatedLoading'
 import {
   ENQUIRY_STATUS,
   demoEnquiries,
@@ -21,14 +19,14 @@ function MyEnquiries() {
   const enquiries = demoEnquiries
   const [searchParams] = useSearchParams()
 
-  const isLoading = useSimulatedLoading()
   const requestedStatus = searchParams.get('status') ?? 'all'
   const activeStatus = statusTabs.some((tab) => tab.value === requestedStatus)
     ? requestedStatus
     : 'all'
 
   const sortedEnquiries = [...enquiries].sort(
-    (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
+    (firstEnquiry, secondEnquiry) =>
+      new Date(secondEnquiry.createdAt) - new Date(firstEnquiry.createdAt),
   )
   const filteredEnquiries =
     activeStatus === 'all'
@@ -89,13 +87,7 @@ function MyEnquiries() {
       </div>
 
       <div className='mt-8 space-y-4'>
-        {isLoading ? (
-          <div aria-busy='true' aria-label='Loading enquiries' className='space-y-4'>
-            {[1, 2, 3].map((index) => (
-              <SkeletonRow key={index} />
-            ))}
-          </div>
-        ) : filteredEnquiries.length > 0 ? (
+        {filteredEnquiries.length > 0 ? (
           filteredEnquiries.map((enquiry) => (
             <EnquiryCard key={enquiry.id} enquiry={enquiry} />
           ))

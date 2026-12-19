@@ -27,15 +27,15 @@ function EnquiryDetails() {
   // instead of the demo enquiries.
   const [enquiries, setEnquiries] = useState(demoEnquiries)
   const enquiry =
-    enquiries.find((item) => item.id === id) ?? demoEnquiry
+    enquiries.find((listedEnquiry) => listedEnquiry.id === id) ?? demoEnquiry
 
   const handleAcceptEnquiry = () => {
     // TODO(team): PATCH the enquiry status in JSON Server here.
-    setEnquiries((previous) =>
-      previous.map((item) =>
-        item.id === enquiry.id
-          ? { ...item, status: ENQUIRY_STATUS.ACCEPTED }
-          : item,
+    setEnquiries((previousEnquiries) =>
+      previousEnquiries.map((currentEnquiry) =>
+        currentEnquiry.id === enquiry.id
+          ? { ...currentEnquiry, status: ENQUIRY_STATUS.ACCEPTED }
+          : currentEnquiry,
       ),
     )
   }
@@ -51,41 +51,41 @@ function EnquiryDetails() {
         </p>
 
         <div className='mt-8 space-y-4'>
-          {enquiries.map((item) => (
+          {enquiries.map((listedEnquiry) => (
             <article
-              key={item.id}
+              key={listedEnquiry.id}
               className={`${panelClass} flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5`}
             >
               <img
-                src={item.propertyImage}
-                alt={item.propertyTitle}
-                className='h-36 w-full shrink-0 rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 sm:h-24 sm:w-36'
+                src={listedEnquiry.propertyImage}
+                alt={listedEnquiry.propertyTitle}
+                className='h-36 w-full shrink-0 rounded-xl object-cover outline -outline-offset-1 outline-black/10 sm:h-24 sm:w-36'
               />
               <div className='min-w-0 flex-1'>
                 <div className='flex flex-wrap items-center gap-2'>
                   <h2 className='font-bold text-primary'>
                     <Link
-                      to={`/owner/enquiries/${item.id}`}
+                      to={`/owner/enquiries/${listedEnquiry.id}`}
                       className='transition hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
                     >
-                      {item.propertyTitle}
+                      {listedEnquiry.propertyTitle}
                     </Link>
                   </h2>
-                  <StatusBadge status={item.status} />
+                  <StatusBadge status={listedEnquiry.status} />
                 </div>
                 <p className='mt-1 text-sm text-primary/80'>
-                  {item.name}, move-in {formatDate(item.moveInDate)},{' '}
-                  {item.occupants} {item.occupants === 1 ? 'occupant' : 'occupants'}
+                  {listedEnquiry.name}, move-in {formatDate(listedEnquiry.moveInDate)},{' '}
+                  {listedEnquiry.occupants} {listedEnquiry.occupants === 1 ? 'occupant' : 'occupants'}
                 </p>
                 <p className='mt-2 text-sm tabular-nums text-primary/80'>
-                  Rent {formatINR(item.rent)}/month, deposit{' '}
-                  {formatINR(item.depositAmount)}
+                  Rent {formatINR(listedEnquiry.rent)}/month, deposit{' '}
+                  {formatINR(listedEnquiry.depositAmount)}
                 </p>
               </div>
               <Button
                 variant='outline'
-                href={`/owner/enquiries/${item.id}`}
-                aria-label={`View enquiry from ${item.name} for ${item.propertyTitle}`}
+                href={`/owner/enquiries/${listedEnquiry.id}`}
+                aria-label={`View enquiry from ${listedEnquiry.name} for ${listedEnquiry.propertyTitle}`}
                 className='shrink-0'
               >
                 View details
@@ -124,7 +124,7 @@ function EnquiryDetails() {
             <img
               src={enquiry.propertyImage}
               alt={enquiry.propertyTitle}
-              className='h-44 w-full shrink-0 rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 sm:h-36 sm:w-56'
+              className='h-44 w-full shrink-0 rounded-xl object-cover outline -outline-offset-1 outline-black/10 sm:h-36 sm:w-56'
             />
             <div className='min-w-0'>
               <h1 className='text-2xl font-bold tracking-tight text-primary'>
@@ -201,7 +201,7 @@ function EnquiryDetails() {
             </dl>
           </section>
 
-          <section className='rounded-[2rem] border-transparent bg-white p-6 shadow-panel sm:p-8'>
+          <section className='rounded-4xl border-transparent bg-white p-6 shadow-panel sm:p-8'>
             <h2 className='text-xl font-bold text-primary'>Rental snapshot</h2>
             <dl className='mt-5 grid gap-4 sm:grid-cols-3'>
               {rentalFacts.map((fact) => (

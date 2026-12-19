@@ -12,13 +12,13 @@ import {
 import WishlistButton from './WishlistButton'
 import Badge from '../UI/Badge'
 
-function PropertyCard({ property, linkSuffix = '' }) {
+function PropertyCard({ property, moveInQueryString = '' }) {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
   const isReadyToMove = new Date(`${property.availableFrom}T00:00:00`) <= today
   const [hasImageError, setHasImageError] = useState(false)
 
-  const specItems = [
+  const propertySpecs = [
     {
       icon: BedDouble,
       label: `${property.bedrooms} ${property.bedrooms === 1 ? 'bed' : 'beds'}`,
@@ -34,9 +34,9 @@ function PropertyCard({ property, linkSuffix = '' }) {
   ]
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-transparent bg-white shadow-panel transition-[box-shadow] duration-150 ease-out-strong motion-reduce:transition-none hover:shadow-panel-hover focus-within:ring-2 focus-within:ring-secondary">
+    <div className="group relative overflow-hidden rounded-2xl border border-transparent bg-white shadow-panel transition-shadow duration-150 ease-out-strong motion-reduce:transition-none hover:shadow-panel-hover focus-within:ring-2 focus-within:ring-secondary">
       <Link
-        to={`/properties/${property.id}${linkSuffix}`}
+        to={`/properties/${property.id}${moveInQueryString}`}
         aria-label={`View ${property.title} in ${property.area}, ${property.city}`}
         className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
       />
@@ -55,7 +55,7 @@ function PropertyCard({ property, linkSuffix = '' }) {
             loading="lazy"
             decoding="async"
             onError={() => setHasImageError(true)}
-            className="h-52 w-full object-cover outline outline-1 -outline-offset-1 outline-black/10"
+            className="h-52 w-full object-cover outline -outline-offset-1 outline-black/10"
           />
         )}
         <Badge className="absolute left-4 top-4 shadow-sm">
@@ -70,16 +70,16 @@ function PropertyCard({ property, linkSuffix = '' }) {
         </h3>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-primary/80">
           <MapPin size={15} className="shrink-0 text-secondary" />
-          <span className="min-w-0 break-anywhere">
+          <span className="min-w-0 wrap-anywhere">
             {property.area}, {property.city}
           </span>
         </p>
 
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-primary/80">
-          {specItems.map((item) => (
-            <span key={item.label} className="inline-flex items-center gap-1.5">
-              <item.icon size={16} className="shrink-0 text-secondary" />
-              <span className="tabular-nums">{item.label}</span>
+          {propertySpecs.map((spec) => (
+            <span key={spec.label} className="inline-flex items-center gap-1.5">
+              <spec.icon size={16} className="shrink-0 text-secondary" />
+              <span className="tabular-nums">{spec.label}</span>
             </span>
           ))}
         </div>

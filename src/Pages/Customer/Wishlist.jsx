@@ -4,8 +4,6 @@ import PropertyCard from '../../Components/Property/PropertyCard'
 import Button from '../../Components/UI/Button'
 import ConfirmationModal from '../../Components/UI/ConfirmationModal'
 import EmptyState from '../../Components/UI/EmptyState'
-import { SkeletonCard } from '../../Components/UI/Skeleton'
-import { useSimulatedLoading } from '../../hooks/useSimulatedLoading'
 import { dummyProperties } from '../../data/dummyProperties'
 
 function Wishlist() {
@@ -15,8 +13,6 @@ function Wishlist() {
     dummyProperties.slice(0, 3),
   )
   const [isConfirmingClear, setIsConfirmingClear] = useState(false)
-
-  const isLoading = useSimulatedLoading()
 
   const handleClearWishlist = () => {
     setSavedProperties([])
@@ -44,17 +40,7 @@ function Wishlist() {
         )}
       </div>
 
-      {isLoading ? (
-        <div
-          aria-busy='true'
-          aria-label='Loading wishlist'
-          className='mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3'
-        >
-          {[1, 2, 3].map((index) => (
-            <SkeletonCard key={index} />
-          ))}
-        </div>
-      ) : savedProperties.length > 0 ? (
+      {savedProperties.length > 0 ? (
         <div className='mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
           {savedProperties.map((property) => (
             <PropertyCard key={property.id} property={property} />

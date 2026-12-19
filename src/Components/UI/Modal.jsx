@@ -4,7 +4,7 @@ import { X } from 'lucide-react'
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-const sizeClasses = {
+const modalWidthClasses = {
   sm: 'max-w-md',
   md: 'max-w-lg',
   lg: 'max-w-2xl',
@@ -84,7 +84,7 @@ function Modal({
       role='dialog'
       aria-modal='true'
       aria-labelledby={titleId}
-      className={`fixed inset-0 z-[70] flex ${
+      className={`fixed inset-0 z-70 flex ${
         isDrawer ? 'justify-end' : 'items-center justify-center p-4'
       }`}
     >
@@ -98,8 +98,8 @@ function Modal({
         ref={panelRef}
         className={`relative flex max-h-[92vh] flex-col overflow-hidden bg-background shadow-xl ${
           isDrawer
-            ? 'h-[100dvh] w-[88%] max-w-sm rounded-none'
-            : `w-full ${sizeClasses[size] ?? sizeClasses.md} rounded-2xl`
+            ? 'h-dvh w-[88%] max-w-sm rounded-none'
+            : `w-full ${modalWidthClasses[size] ?? modalWidthClasses.md} rounded-2xl`
         } ${isDrawer ? 'drawer-in' : 'modal-in'}`}
       >
         <div className='flex items-center justify-between border-b border-primary/10 px-5 py-4'>
@@ -111,12 +111,12 @@ function Modal({
             type='button'
             aria-label='Close dialog'
             onClick={() => onCloseRef.current()}
-            className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-primary transition hover:bg-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+            className='inline-flex size-11 shrink-0 items-center justify-center rounded-full text-primary transition hover:bg-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
           >
             <X size={20} />
           </button>
         </div>
-        <div className='flex-1 overflow-y-auto overscroll-contain px-5 py-5'>{children}</div>
+        <div className='flex-1 overflow-y-auto overscroll-contain p-5'>{children}</div>
         {footer && (
           <div className='border-t border-primary/10 px-5 py-4'>{footer}</div>
         )}

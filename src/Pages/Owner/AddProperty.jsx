@@ -104,7 +104,7 @@ function AddProperty() {
   const toggleAmenity = (amenity) => {
     setSelectedAmenities((previous) =>
       previous.includes(amenity)
-        ? previous.filter((item) => item !== amenity)
+        ? previous.filter((selectedAmenity) => selectedAmenity !== amenity)
         : [...previous, amenity],
     )
   }

@@ -29,15 +29,15 @@ function OwnerLayout() {
       <aside className='sticky top-28 hidden w-64 shrink-0 lg:block'>
         <nav aria-label='Owner' className={`${panelClass} p-3`}>
           <div className='flex flex-col gap-1'>
-            {navItems.map((item) => (
+            {navItems.map((navItem) => (
               <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/owner/properties'}
+                key={navItem.to}
+                to={navItem.to}
+                end={navItem.to === '/owner/properties'}
                 className={sidebarLinkClass}
               >
-                <item.icon size={18} className='shrink-0' />
-                {item.label}
+                <navItem.icon size={18} className='shrink-0' />
+                {navItem.label}
               </NavLink>
             ))}
           </div>
@@ -49,11 +49,11 @@ function OwnerLayout() {
           aria-label='Owner'
           className='mb-6 flex gap-2 overflow-x-auto overscroll-contain pb-1 lg:hidden'
         >
-          {navItems.map((item) => (
+          {navItems.map((navItem) => (
             <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/owner/properties'}
+              key={navItem.to}
+              to={navItem.to}
+              end={navItem.to === '/owner/properties'}
               className={({ isActive }) =>
                 `inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
                   isActive
@@ -62,8 +62,8 @@ function OwnerLayout() {
                 }`
               }
             >
-              <item.icon size={16} className='shrink-0' />
-              {item.label}
+              <navItem.icon size={16} className='shrink-0' />
+              {navItem.label}
             </NavLink>
           ))}
         </nav>

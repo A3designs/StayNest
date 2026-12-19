@@ -55,7 +55,9 @@ const furnishingOptions = [
 ]
 const amenityOptions = [
   ...new Set(dummyProperties.flatMap((property) => property.amenities)),
-].sort((a, b) => a.localeCompare(b))
+].sort((firstOption, secondOption) =>
+  firstOption.localeCompare(secondOption),
+)
 
 function FilterSection({ title, children }) {
   return (
@@ -73,7 +75,7 @@ function CheckboxOption({ label, checked, onChange }) {
         type='checkbox'
         checked={checked}
         onChange={onChange}
-        className='h-4 w-4 shrink-0 accent-secondary'
+        className='size-4 shrink-0 accent-secondary'
       />
       <span>{label}</span>
     </label>

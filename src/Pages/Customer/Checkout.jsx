@@ -239,7 +239,7 @@ function Checkout() {
             <img
               src={enquiry.propertyImage}
               alt={enquiry.propertyTitle}
-              className='h-40 w-full object-cover outline outline-1 -outline-offset-1 outline-black/10'
+              className='h-40 w-full object-cover outline -outline-offset-1 outline-black/10'
             />
             <div className='p-5'>
               <h2 className='font-bold text-primary'>{enquiry.propertyTitle}</h2>

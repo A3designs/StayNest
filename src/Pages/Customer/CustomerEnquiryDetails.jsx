@@ -55,10 +55,13 @@ function CustomerEnquiryDetails() {
   const [isConfirmingWithdraw, setIsConfirmingWithdraw] = useState(false)
   // TODO(team): Fetch this enquiry from JSON Server (/enquiries/:id).
   const [enquiry, setEnquiry] = useState(
-    () => demoEnquiries.find((item) => item.id === id) ?? demoEnquiry,
+    () =>
+      demoEnquiries.find((enquiry) => enquiry.id === id) ?? demoEnquiry,
   )
   const property = enquiry
-    ? dummyProperties.find((item) => item.id === enquiry.propertyId)
+    ? dummyProperties.find(
+        (listedProperty) => listedProperty.id === enquiry.propertyId,
+      )
     : undefined
 
   if (!enquiry) {
@@ -100,7 +103,7 @@ function CustomerEnquiryDetails() {
               <img
                 src={property.images[0]}
                 alt={property.title}
-                className='h-44 w-full shrink-0 rounded-2xl object-cover outline outline-1 -outline-offset-1 outline-black/10 sm:h-36 sm:w-56'
+                className='h-44 w-full shrink-0 rounded-2xl object-cover outline -outline-offset-1 outline-black/10 sm:h-36 sm:w-56'
               />
               <div className='min-w-0'>
                 <Badge>{property.category}</Badge>

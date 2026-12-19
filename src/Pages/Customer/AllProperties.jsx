@@ -9,8 +9,6 @@ import EmptyState from '../../Components/UI/EmptyState'
 import Modal from '../../Components/UI/Modal'
 import Pagination from '../../Components/UI/Pagination'
 import Select from '../../Components/UI/Select'
-import { SkeletonCard } from '../../Components/UI/Skeleton'
-import { useSimulatedLoading } from '../../hooks/useSimulatedLoading'
 import { dummyProperties } from '../../data/dummyProperties'
 
 const categories = ['All', 'Apartment', 'Villa', 'Room']
@@ -143,21 +141,26 @@ function applyFilters(properties, filters) {
 }
 
 // --- Sort (always on a copy, never mutating the source list) ---
-function sortProperties(properties, sort) {
-  return [...properties].sort((a, b) => {
-    switch (sort) {
+function sortProperties(properties, sortOption) {
+  return [...properties].sort((firstProperty, secondProperty) => {
+    switch (sortOption) {
       case 'rent-asc':
-        return a.rent - b.rent
+        return firstProperty.rent - secondProperty.rent
       case 'rent-desc':
-        return b.rent - a.rent
+        return secondProperty.rent - firstProperty.rent
       case 'rating-desc':
-        return b.rating - a.rating || b.reviewCount - a.reviewCount
+        return (
+          secondProperty.rating - firstProperty.rating ||
+          secondProperty.reviewCount - firstProperty.reviewCount
+        )
       case 'reviews-desc':
-        return b.reviewCount - a.reviewCount
+        return secondProperty.reviewCount - firstProperty.reviewCount
       case 'available-asc':
-        return a.availableFrom.localeCompare(b.availableFrom)
+        return firstProperty.availableFrom.localeCompare(
+          secondProperty.availableFrom,
+        )
       case 'area-desc':
-        return b.areaSqft - a.areaSqft
+        return secondProperty.areaSqft - firstProperty.areaSqft
       default:
         return 0
     }
@@ -298,8 +301,6 @@ function AllProperties() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
-  const isLoading = useSimulatedLoading()
-
   const filters = getFilters(searchParams)
   const {
     search,
@@ -317,7 +318,7 @@ function AllProperties() {
     rentMinParam,
     rentMaxParam,
     rentRangeInvalid,
-    sort,
+    sort: sortOption,
   } = filters
 
   // Draft inputs start from the URL. The key on PropertyFilters (below)
@@ -344,11 +345,11 @@ function AllProperties() {
   }
 
   const toggleMultiParam = (param, value) => {
-    const current = parseListParam(searchParams.get(param))
-    const next = current.includes(value)
-      ? current.filter((item) => item !== value)
-      : [...current, value]
-    updateParams({ [param]: next.join(',') })
+    const currentValues = parseListParam(searchParams.get(param))
+    const nextValues = currentValues.includes(value)
+      ? currentValues.filter((selectedValue) => selectedValue !== value)
+      : [...currentValues, value]
+    updateParams({ [param]: nextValues.join(',') })
   }
 
   const handleSearchSubmit = (event) => {
@@ -380,7 +381,7 @@ function AllProperties() {
   }
 
   const filteredProperties = applyFilters(dummyProperties, filters)
-  const sortedProperties = sortProperties(filteredProperties, sort)
+  const sortedProperties = sortProperties(filteredProperties, sortOption)
 
   const totalPages = Math.max(
     1,
@@ -416,7 +417,7 @@ function AllProperties() {
     updateParams,
     toggleMultiParam,
   })
-  const linkSuffix = moveIn ? `?moveIn=${moveIn}` : ''
+  const moveInQueryString = moveIn ? `?moveIn=${moveIn}` : ''
   const hasActiveFilters = activeChips.length > 0
 
   // Filter panel props, grouped by job: current URL values,
@@ -505,7 +506,7 @@ function AllProperties() {
           <Select
             id="sort-by"
             ariaLabel="Sort by"
-            value={sort}
+            value={sortOption}
             options={sortOptions}
             onChange={(event) =>
               updateParams({
@@ -529,7 +530,7 @@ function AllProperties() {
                 type="button"
                 aria-label={`Remove ${chip.label} filter`}
                 onClick={chip.onRemove}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex size-8 shrink-0 items-center justify-center rounded-full transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <X size={13} />
               </button>
@@ -572,24 +573,14 @@ function AllProperties() {
         </aside>
 
         <section id="properties-results" className="min-w-0 flex-1 scroll-mt-32">
-          {isLoading ? (
-            <div
-              aria-busy="true"
-              aria-label="Loading homes"
-              className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
-            >
-              {[1, 2, 3, 4, 5, 6].map((index) => (
-                <SkeletonCard key={index} />
-              ))}
-            </div>
-          ) : sortedProperties.length > 0 ? (
+          {sortedProperties.length > 0 ? (
             <>
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {paginatedProperties.map((property) => (
                   <PropertyCard
                     key={property.id}
                     property={property}
-                    linkSuffix={linkSuffix}
+                    moveInQueryString={moveInQueryString}
                   />
                 ))}
               </div>
@@ -597,7 +588,7 @@ function AllProperties() {
                 <Pagination
                   currentPage={currentPage}
                   totalPages={totalPages}
-                  buildHref={buildPageHref}
+                  buildPageHref={buildPageHref}
                   onNavigate={handlePageNavigate}
                 />
               </div>

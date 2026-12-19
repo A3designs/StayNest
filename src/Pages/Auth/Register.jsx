@@ -35,7 +35,7 @@ function Register() {
   }
 
   return (
-    <main className='grid w-full lg:min-h-[100dvh] lg:grid-cols-2'>
+    <main className='grid w-full lg:min-h-dvh lg:grid-cols-2'>
       <AuthShowcase
         headline='List your home in Kochi, or find the one that fits.'
         property={dummyProperties[1]}

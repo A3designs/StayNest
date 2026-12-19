@@ -8,27 +8,29 @@ function getPageItems(currentPage, totalPages) {
     return Array.from({ length: totalPages }, (_, index) => index + 1)
   }
 
-  const pages = new Set(
+  const visiblePages = new Set(
     [1, totalPages, currentPage - 1, currentPage, currentPage + 1].filter(
       (page) => page >= 1 && page <= totalPages,
     ),
   )
-  const sortedPages = [...pages].sort((a, b) => a - b)
-  const items = []
+  const sortedPages = [...visiblePages].sort(
+    (firstPage, secondPage) => firstPage - secondPage,
+  )
+  const pageItems = []
   let previousPage = 0
 
   sortedPages.forEach((page) => {
     if (previousPage && page - previousPage > 1) {
-      items.push(`ellipsis-${page}`)
+      pageItems.push(`ellipsis-${page}`)
     }
-    items.push(page)
+    pageItems.push(page)
     previousPage = page
   })
 
-  return items
+  return pageItems
 }
 
-function Pagination({ currentPage, totalPages, buildHref, onNavigate }) {
+function Pagination({ currentPage, totalPages, buildPageHref, onNavigate }) {
   if (totalPages <= 1) return null
 
   const pageLinkClass = (isActive) =>
@@ -56,7 +58,7 @@ function Pagination({ currentPage, totalPages, buildHref, onNavigate }) {
         </span>
       ) : (
         <Link
-          to={buildHref(currentPage - 1)}
+          to={buildPageHref(currentPage - 1)}
           aria-label='Previous page'
           onClick={onNavigate}
           className={edgeButtonClass}
@@ -66,10 +68,10 @@ function Pagination({ currentPage, totalPages, buildHref, onNavigate }) {
         </Link>
       )}
 
-      {getPageItems(currentPage, totalPages).map((item) =>
-        typeof item === 'string' ? (
+      {getPageItems(currentPage, totalPages).map((pageItem) =>
+        typeof pageItem === 'string' ? (
           <span
-            key={item}
+            key={pageItem}
             aria-hidden='true'
             className='px-1 text-primary/80'
           >
@@ -77,14 +79,14 @@ function Pagination({ currentPage, totalPages, buildHref, onNavigate }) {
           </span>
         ) : (
           <Link
-            key={item}
-            to={buildHref(item)}
-            aria-label={`Page ${item}`}
-            aria-current={item === currentPage ? 'page' : undefined}
+            key={pageItem}
+            to={buildPageHref(pageItem)}
+            aria-label={`Page ${pageItem}`}
+            aria-current={pageItem === currentPage ? 'page' : undefined}
             onClick={onNavigate}
-            className={pageLinkClass(item === currentPage)}
+            className={pageLinkClass(pageItem === currentPage)}
           >
-            {item}
+            {pageItem}
           </Link>
         ),
       )}
@@ -96,7 +98,7 @@ function Pagination({ currentPage, totalPages, buildHref, onNavigate }) {
         </span>
       ) : (
         <Link
-          to={buildHref(currentPage + 1)}
+          to={buildPageHref(currentPage + 1)}
           aria-label='Next page'
           onClick={onNavigate}
           className={edgeButtonClass}

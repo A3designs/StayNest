@@ -14,7 +14,7 @@ function EnquiryCard({ enquiry }) {
       <img
         src={enquiry.propertyImage}
         alt={enquiry.propertyTitle}
-        className='h-40 w-full shrink-0 rounded-2xl object-cover outline outline-1 -outline-offset-1 outline-black/10 sm:h-32 sm:w-44'
+        className='h-40 w-full shrink-0 rounded-2xl object-cover outline -outline-offset-1 outline-black/10 sm:h-32 sm:w-44'
       />
 
       <div className='min-w-0 flex-1'>

@@ -2,15 +2,15 @@ export const formatINR = (amount) => `₹${amount.toLocaleString('en-IN')}`
 
 export const getToday = () => new Date().toISOString().split('T')[0]
 
-export const formatDate = (value) =>
-  new Date(`${value}T00:00:00`).toLocaleDateString('en-IN', {
+export const formatDate = (dateValue) =>
+  new Date(`${dateValue}T00:00:00`).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
   })
 
-export const formatDateTime = (value) =>
-  new Date(value).toLocaleDateString('en-IN', {
+export const formatDateTime = (dateValue) =>
+  new Date(dateValue).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

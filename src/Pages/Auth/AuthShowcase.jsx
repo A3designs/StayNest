@@ -66,7 +66,7 @@ export function AuthMobileBrand() {
       aria-label='StayNest home'
       className='mb-8 flex w-fit items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary lg:hidden'
     >
-      <span className='inline-flex h-11 w-11 items-center justify-center rounded-full bg-sage text-primary'>
+      <span className='inline-flex size-11 items-center justify-center rounded-full bg-sage text-primary'>
         <House size={22} strokeWidth={2.5} absoluteStrokeWidth />
       </span>
       <span className='text-lg font-bold tracking-tight text-primary'>
@@ -78,13 +78,13 @@ export function AuthMobileBrand() {
 
 function AuthShowcase({ headline, property }) {
   return (
-    <div className='hidden flex-col bg-primary p-10 text-white lg:flex xl:p-14'>
+    <div className='hidden bg-primary p-10 text-white lg:flex lg:flex-col xl:p-14'>
       <Link
         to='/'
         aria-label='StayNest home'
         className='flex w-fit items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
       >
-        <span className='inline-flex h-11 w-11 items-center justify-center rounded-full bg-sage text-primary'>
+        <span className='inline-flex size-11 items-center justify-center rounded-full bg-sage text-primary'>
           <House size={22} strokeWidth={2.5} absoluteStrokeWidth />
         </span>
         <span className='text-xl font-bold tracking-tight'>

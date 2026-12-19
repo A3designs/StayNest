@@ -70,7 +70,7 @@ function Profile() {
     setIsDirty(true)
     setPreferredLocalities((previous) =>
       previous.includes(locality)
-        ? previous.filter((item) => item !== locality)
+        ? previous.filter((selectedLocality) => selectedLocality !== locality)
         : [...previous, locality],
     )
   }
@@ -92,7 +92,7 @@ function Profile() {
       <div className='mt-8 grid items-start gap-8 lg:grid-cols-3'>
         <div className='space-y-6 lg:col-span-1'>
           <section className={`${panelClass} p-6 text-center`}>
-            <span className='mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full bg-sage text-2xl font-bold text-primary'>
+            <span className='mx-auto inline-flex size-20 items-center justify-center rounded-full bg-sage text-2xl font-bold text-primary'>
               {getInitials(demoUser.name)}
             </span>
             <h2 className='mt-4 text-xl font-bold text-primary'>{demoUser.name}</h2>

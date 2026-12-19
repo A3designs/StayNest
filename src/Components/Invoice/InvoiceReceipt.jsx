@@ -14,7 +14,7 @@ function InvoiceReceipt({ enquiry, payment }) {
     <div id='invoice-receipt' className={`${panelClass} p-6 sm:p-8 print:shadow-none`}>
       <div className='flex flex-wrap items-start justify-between gap-4'>
         <div className='flex items-center gap-3'>
-          <span className='inline-flex h-11 w-11 items-center justify-center rounded-full bg-sage text-primary'>
+          <span className='inline-flex size-11 items-center justify-center rounded-full bg-sage text-primary'>
             <House size={22} strokeWidth={2.5} absoluteStrokeWidth />
           </span>
           <div>

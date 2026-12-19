@@ -39,7 +39,7 @@ function PaymentSuccess() {
   return (
     <main className='mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8'>
       <div className='flex items-center gap-4 print:hidden'>
-        <span className='inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sage text-primary'>
+        <span className='inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-sage text-primary'>
           <Check size={28} strokeWidth={2.5} absoluteStrokeWidth />
         </span>
         <div>

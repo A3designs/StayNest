@@ -17,8 +17,6 @@ import Badge from '../../Components/UI/Badge'
 import Button from '../../Components/UI/Button'
 import RatingStars from '../../Components/UI/RatingStars'
 import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
-import { SkeletonLine } from '../../Components/UI/Skeleton'
-import { useSimulatedLoading } from '../../hooks/useSimulatedLoading'
 import NotFound from './NotFound'
 import { dummyProperties } from '../../data/dummyProperties'
 
@@ -30,7 +28,7 @@ function PropertyGallery({ images, title }) {
       <img
         src={images[selectedImage]}
         alt={title}
-        className="h-80 w-full rounded-2xl object-cover shadow-sm outline outline-1 -outline-offset-1 outline-black/10 sm:h-[420px]"
+        className="h-80 w-full rounded-2xl object-cover shadow-sm outline -outline-offset-1 outline-black/10 sm:h-105"
       />
       <div className="mt-3 grid grid-cols-3 gap-3">
         {images.map((image, index) => (
@@ -63,70 +61,30 @@ function PropertyView() {
   const [searchParams] = useSearchParams()
   const moveInParam = searchParams.get('moveIn') ?? ''
 
-  const isLoading = useSimulatedLoading()
-
-  const property = dummyProperties.find((item) => String(item.id) === id)
+  const property = dummyProperties.find(
+    (listedProperty) => String(listedProperty.id) === id,
+  )
 
   if (!property) {
     return <NotFound />
   }
 
-  if (isLoading) {
-    return (
-      <main
-        aria-busy='true'
-        aria-label={`Loading ${property.title}`}
-        className='mx-auto w-full max-w-7xl px-4 py-8 pb-24 sm:px-6 sm:py-10 sm:pb-24 lg:px-8 lg:pb-10'
-      >
-        <SkeletonLine className='h-11 w-44 rounded-full' />
-        <div className='mt-4 flex flex-wrap items-start justify-between gap-4'>
-          <div className='space-y-3'>
-            <SkeletonLine className='h-6 w-32' />
-            <SkeletonLine className='h-10 w-72 max-w-full' />
-            <SkeletonLine className='w-56 max-w-full' />
-          </div>
-          <SkeletonLine className='h-11 w-36 rounded-full' />
-        </div>
-        <div
-          aria-hidden='true'
-          className='mt-8 h-80 animate-pulse rounded-2xl bg-sage/30 motion-reduce:animate-none sm:h-[420px]'
-        />
-        <div className='mt-3 grid grid-cols-3 gap-3' aria-hidden='true'>
-          {[1, 2, 3].map((index) => (
-            <div
-              key={index}
-              className='h-20 animate-pulse rounded-xl bg-sage/30 motion-reduce:animate-none sm:h-28'
-            />
-          ))}
-        </div>
-        <div className='mt-10 grid gap-8 lg:grid-cols-3'>
-          <div className='space-y-8 lg:col-span-2'>
-            {[1, 2, 3].map((index) => (
-              <div key={index} className={`${panelClass} space-y-3 p-6 sm:p-8`}>
-                <SkeletonLine className='h-6 w-1/3' />
-                <SkeletonLine className='w-full' />
-                <SkeletonLine className='w-5/6' />
-                <SkeletonLine className='w-2/3' />
-              </div>
-            ))}
-          </div>
-          <div aria-hidden='true' className={`${panelClass} h-96 p-6`} />
-        </div>
-      </main>
-    )
-  }
-
-  const sameCategory = dummyProperties.filter(
-    (item) => item.id !== property.id && item.category === property.category,
+  // Similar homes: other homes in the same category first, then the rest.
+  const otherProperties = dummyProperties.filter(
+    (otherProperty) => otherProperty.id !== property.id,
+  )
+  const sameCategoryProperties = otherProperties.filter(
+    (otherProperty) => otherProperty.category === property.category,
+  )
+  const otherCategoryProperties = otherProperties.filter(
+    (otherProperty) => otherProperty.category !== property.category,
   )
   const similarProperties = [
-    ...sameCategory,
-    ...dummyProperties.filter(
-      (item) => item.id !== property.id && !sameCategory.includes(item),
-    ),
+    ...sameCategoryProperties,
+    ...otherCategoryProperties,
   ].slice(0, 3)
 
-  const linkSuffix = moveInParam ? `?moveIn=${moveInParam}` : ''
+  const moveInQueryString = moveInParam ? `?moveIn=${moveInParam}` : ''
 
   const rentalFacts = [
     { label: 'Monthly rent', value: `${formatINR(property.rent)}/month` },
@@ -205,7 +163,7 @@ function PropertyView() {
             )}
           </section>
 
-          <section className="rounded-[2rem] border-transparent bg-white shadow-panel p-6 sm:p-8">
+          <section className="rounded-4xl border-transparent bg-white shadow-panel p-6 sm:p-8">
             <h2 className="text-xl font-bold text-primary">Rental terms</h2>
             <dl className="mt-5 grid gap-4 sm:grid-cols-2">
               {rentalFacts.map((fact) => (
@@ -292,8 +250,12 @@ function PropertyView() {
           Similar homes you may like
         </h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {similarProperties.map((item) => (
-            <PropertyCard key={item.id} property={item} linkSuffix={linkSuffix} />
+          {similarProperties.map((similarProperty) => (
+            <PropertyCard
+              key={similarProperty.id}
+              property={similarProperty}
+              moveInQueryString={moveInQueryString}
+            />
           ))}
         </div>
       </section>

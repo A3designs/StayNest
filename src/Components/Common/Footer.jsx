@@ -42,7 +42,7 @@ function Footer() {
             className={`inline-flex items-center gap-3 ${focusRing}`}
             aria-label='StayNest home'
           >
-            <span className='inline-flex h-11 w-11 items-center justify-center rounded-full bg-sage text-primary'>
+            <span className='inline-flex size-11 items-center justify-center rounded-full bg-sage text-primary'>
               <House size={22} />
             </span>
             <span className='text-xl font-bold'>
