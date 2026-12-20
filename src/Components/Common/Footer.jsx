@@ -24,6 +24,9 @@ const localityLinks = [
 const accountLinks = [
   { label: 'Log in', to: '/login' },
   { label: 'Sign up', to: '/register' },
+  { label: 'Wishlist', to: '/wishlist' },
+  { label: 'My enquiries', to: '/my-enquiries' },
+  { label: 'Profile', to: '/profile' },
   { label: 'Browse all homes', to: '/properties' },
 ]
 
@@ -31,15 +34,15 @@ function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className='mt-20 border-t-4 border-sage bg-primary text-white'>
-      <div className='mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8'>
+    <footer className='mt-20 border-t-4 border-sage bg-primary text-white print:hidden'>
+      <div className='mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8'>
         <div>
           <Link
             to='/'
             className={`inline-flex items-center gap-3 ${focusRing}`}
             aria-label='StayNest home'
           >
-            <span className='inline-flex h-11 w-11 items-center justify-center rounded-full bg-sage text-primary'>
+            <span className='inline-flex size-11 items-center justify-center rounded-full bg-sage text-primary'>
               <House size={22} />
             </span>
             <span className='text-xl font-bold'>
@@ -47,7 +50,7 @@ function Footer() {
             </span>
           </Link>
           <p className='mt-4 max-w-xs text-sm leading-relaxed text-white/70'>
-            Find apartments, villas and rooms for rent in Kochi, Kerala — with
+            Find apartments, villas and rooms for rent in Kochi, Kerala, with
             rent, agreement period and deposit shown upfront on every home.
           </p>
           <p className='mt-5 flex items-center gap-2 text-sm text-white/70'>
@@ -64,7 +67,7 @@ function Footer() {
         </div>
 
         <nav aria-label='Explore homes'>
-          <h2 className='text-sm font-bold uppercase tracking-widest text-sage'>
+          <h2 className='text-sm font-semibold text-white'>
             Explore
           </h2>
           <ul className='mt-4 space-y-1'>
@@ -82,7 +85,7 @@ function Footer() {
         </nav>
 
         <nav aria-label='Popular localities in Kochi'>
-          <h2 className='text-sm font-bold uppercase tracking-widest text-sage'>
+          <h2 className='text-sm font-semibold text-white'>
             Kochi localities
           </h2>
           <ul className='mt-4 space-y-1'>
@@ -100,7 +103,7 @@ function Footer() {
         </nav>
 
         <nav aria-label='Account'>
-          <h2 className='text-sm font-bold uppercase tracking-widest text-sage'>
+          <h2 className='text-sm font-semibold text-white'>
             Get started
           </h2>
           <ul className='mt-4 space-y-1'>
@@ -116,9 +119,8 @@ function Footer() {
             ))}
           </ul>
           <p className='mt-6 rounded-2xl bg-white/10 p-4 text-sm leading-relaxed text-white/70'>
-            Most Kochi rentals here run on a standard{' '}
-            <span className='font-semibold text-white'>11-month agreement</span>{' '}
-            with the security deposit shown on every listing.
+            Listings here show the agreement period and security deposit
+            upfront, before you enquire.
           </p>
         </nav>
       </div>
@@ -126,7 +128,7 @@ function Footer() {
       <div className='border-t border-white/10'>
         <div className='mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-white/70 sm:flex-row sm:px-6 sm:text-left lg:px-8'>
           <p>© {year} StayNest. All rights reserved.</p>
-          <p>Apartments · Villas · Rooms — now in Kochi, Kerala</p>
+          <p>Apartments, villas and rooms in Kochi, Kerala</p>
         </div>
       </div>
     </footer>
