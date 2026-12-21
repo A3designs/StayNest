@@ -8,8 +8,8 @@ import Select from '../../Components/UI/Select'
 import { dummyProperties } from '../../data/dummyProperties'
 
 const roleOptions = [
-  { value: 'tenant', label: 'I am looking for a home' },
-  { value: 'owner', label: 'I want to list a home' },
+  { value: 'tenant', label: 'Buyer' },
+  { value: 'owner', label: 'Seller' },
 ]
 
 function Register() {
@@ -31,6 +31,7 @@ function Register() {
     event.preventDefault()
     // TODO(team): Create the account via the auth API here,
     // then navigate to login or the new user's profile.
+    console.log(form);
     navigate('/login')
   }
 
@@ -99,6 +100,39 @@ function Register() {
               </FormField>
             </div>
 
+            <div className='grid gap-4 sm:grid-cols-2'>
+              <FormField id='register-email' label='Email'>
+                <input
+                  id='register-email'
+                  name='email'
+                  type='email'
+                  autoComplete='email'
+                  required
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder='you@example.com'
+                  className={inputClass}
+                />
+              </FormField>
+
+              <FormField id='register-phone' label='Phone'>
+                <input
+                  id='register-phone'
+                  name='phone'
+                  type='tel'
+                  autoComplete='tel'
+                  inputMode='tel'
+                  required
+                  pattern='[0-9+ ]{10,15}'
+                  title='Enter a valid 10-digit mobile number'
+                  value={form.phone}
+                  onChange={handleChange}
+                  placeholder='10-digit mobile number'
+                  className={inputClass}
+                />
+              </FormField>
+            </div>
+
             <PasswordField
               id='register-password'
               label='Password'
@@ -112,7 +146,6 @@ function Register() {
               <Select
                 id='register-role'
                 ariaLabel='Account type'
-                value={form.role}
                 options={roleOptions}
                 onChange={handleChange}
               />
