@@ -21,6 +21,7 @@ function Register() {
   const [form, setForm] = useState({
     name: '',
     email: '',
+    age: '',
     phone: '',
     loc: '',
     password: '',
@@ -43,29 +44,35 @@ function Register() {
   // take input value and store to resumeDetails
   const handleSubmit = async (e) => {
     e.preventDefault()
-    const { name, email, phone, loc, password, role } = form
-    if (name && email && phone && loc && password && role) {
+    const { name, email, age, phone, loc, password, role } = form
+    if (name && email && age && phone && loc && password && role) {
       if (role === 'user') {
-        const response = await regUser(form)
-        const userId = response.data.id
-        if (response.status == 201) {
-          toast.success("User Account created")
-          setTimeout(() => {
-            navigate('/login')
-          }, 2000)
+        if (Number(age) >= 18) {
+          const response = await regUser(form)
+          if (response.status === 201) {
+            toast.success("User Account created")
+            setTimeout(() => {
+              navigate('/login')
+            }, 2000)
+          } else {
+            toast.warning(response.error)
+          }
         } else {
-          toast.warning(response.error)
+          toast.warning("User must be at least 18 years old")
         }
       } else if (role === 'owner') {
-        const response = await regOwner(form)
-        const userId = response.data.id
-        if (response.status == 201) {
-          toast.success("Owner Account created")
-          setTimeout(() => {
-            navigate('/login')
-          }, 2000)
+        if (Number(age) >= 18) {
+          const response = await regOwner(form)
+          if (response.status === 201) {
+            toast.success("Owner Account created")
+            setTimeout(() => {
+              navigate('/login')
+            }, 2000)
+          } else {
+            toast.warning(response.error)
+          }
         } else {
-          toast.warning(response.error)
+          toast.warning("Owner must be at least 18 years old")
         }
       }
       else {
@@ -138,7 +145,22 @@ function Register() {
               </FormField>
             </div>
 
-            <div className='grid gap-4 sm:grid-cols-1'>
+            <div className='grid gap-4 sm:grid-cols-2'>
+
+              <FormField id='register-age' label='Age'>
+                <input
+                  id='register-age'
+                  name='age'
+                  type='number'
+                  autoComplete='age'
+                  required
+                  value={form.age}
+                  onChange={e => setForm({ ...form, age: e.target.value })}
+                  placeholder='Your age'
+                  className={inputClass}
+                />
+              </FormField>
+
               <FormField id='register-loc' label='Location'>
                 <input
                   id='register-loc'
