@@ -4,7 +4,7 @@ import { Heart, Menu, X } from 'lucide-react'
 import { useAppSelector } from '../../store/store'
 import { selectCurrentUser } from '../../store/user'
 import { selectSavedPropertyIds } from '../../store/wishlist'
-import { pageContainerClass } from '../UI/uiClasses'
+import { pageContainerClass } from './uiClasses'
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)

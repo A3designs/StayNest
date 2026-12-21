@@ -1,10 +1,10 @@
-import Hero from '../../Components/Home/Hero'
-import PropertyCard from '../../Components/Property/PropertyCard'
-import Button from '../../Components/UI/Button'
-import EmptyState from '../../Components/UI/EmptyState'
+import Hero from '../../Components/Customer/Hero'
+import PropertyCard from '../../Components/Customer/PropertyCard'
+import Button from '../../Components/Common/Button'
+import EmptyState from '../../Components/Common/EmptyState'
 import { useAppSelector } from '../../store/store'
 import { selectAllProperties } from '../../store/properties'
-import { pageContainerClass } from '../../Components/UI/uiClasses'
+import { pageContainerClass } from '../../Components/Common/uiClasses'
 
 function Home() {
   const properties = useAppSelector(selectAllProperties)

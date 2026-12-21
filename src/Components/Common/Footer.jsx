@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { pageContainerClass } from '../UI/uiClasses'
+import { pageContainerClass } from './uiClasses'
 
 const links = [
   { label: 'Home', to: '/' },

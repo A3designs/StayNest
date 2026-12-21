@@ -1,12 +1,12 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import EnquiryCard from '../../Components/Enquiry/EnquiryCard'
-import EmptyState from '../../Components/UI/EmptyState'
+import EnquiryCard from '../../Components/Customer/EnquiryCard'
+import EmptyState from '../../Components/Common/EmptyState'
 import { ENQUIRY_STATUS } from '../../utils/helpers'
 
 import { useAppSelector } from '../../store/store'
 import { selectAllEnquiries } from '../../store/enquiries'
 import { selectCurrentUser } from '../../store/user'
-import { pageContainerClass } from '../../Components/UI/uiClasses'
+import { pageContainerClass } from '../../Components/Common/uiClasses'
 
 const statusTabs = [
   { value: 'all', label: 'All' },

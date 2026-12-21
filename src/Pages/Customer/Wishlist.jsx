@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import PropertyCard from '../../Components/Property/PropertyCard'
-import Button from '../../Components/UI/Button'
-import ConfirmationModal from '../../Components/UI/ConfirmationModal'
-import EmptyState from '../../Components/UI/EmptyState'
+import PropertyCard from '../../Components/Customer/PropertyCard'
+import Button from '../../Components/Common/Button'
+import ConfirmationModal from '../../Components/Common/ConfirmationModal'
+import EmptyState from '../../Components/Common/EmptyState'
 import { useAppDispatch, useAppSelector } from '../../store/store'
 import { saveWishlist, selectWishlistedProperties } from '../../store/wishlist'
 import { selectCurrentUser } from '../../store/user'
-import { pageContainerClass } from '../../Components/UI/uiClasses'
+import { pageContainerClass } from '../../Components/Common/uiClasses'
 
 function Wishlist() {
   const dispatch = useAppDispatch()

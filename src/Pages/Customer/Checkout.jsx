@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { formatINR, formatDate, ENQUIRY_STATUS } from '../../utils/helpers'
 
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import Button from '../../Components/UI/Button'
-import FormField, { inputClass } from '../../Components/UI/FormField'
-import { panelClass, pageContainerClass } from '../../Components/UI/uiClasses'
+import Button from '../../Components/Common/Button'
+import FormField, { inputClass } from '../../Components/Common/FormField'
+import { panelClass, pageContainerClass } from '../../Components/Common/uiClasses'
 import NotFound from './NotFound'
 
 import { useAppDispatch, useAppSelector } from '../../store/store'

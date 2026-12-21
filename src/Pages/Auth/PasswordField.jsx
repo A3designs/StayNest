@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
-import FormField, { inputClass } from '../../Components/UI/FormField'
+import FormField, { inputClass } from '../../Components/Common/FormField'
 
 function PasswordField({ id, label, name, value, onChange, autoComplete }) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)

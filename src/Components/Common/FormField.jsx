@@ -1,4 +1,4 @@
-﻿
+
 export const inputClass =
   'min-h-11 w-full rounded-lg border border-primary/20 bg-white px-3.5 py-2.5 text-base sm:text-sm text-primary placeholder:text-primary/40'
 

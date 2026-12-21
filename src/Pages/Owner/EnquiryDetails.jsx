@@ -1,10 +1,10 @@
 import { Link, useParams } from 'react-router-dom'
 import { formatINR, formatDate, ENQUIRY_STATUS } from '../../utils/helpers'
 
-import Button from '../../Components/UI/Button'
-import EmptyState from '../../Components/UI/EmptyState'
-import StatusBadge from '../../Components/UI/StatusBadge'
-import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
+import Button from '../../Components/Common/Button'
+import EmptyState from '../../Components/Common/EmptyState'
+import StatusBadge from '../../Components/Common/StatusBadge'
+import { factTileClass, panelClass } from '../../Components/Common/uiClasses'
 import NotFound from '../Customer/NotFound'
 
 import { useAppDispatch, useAppSelector } from '../../store/store'

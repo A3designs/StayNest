@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatINR, formatDate } from '../../utils/helpers'
 import WishlistButton from './WishlistButton'
-import Badge from '../UI/Badge'
+import Badge from '../Common/Badge'
 
 function PropertyCard({ property, moveInQueryString = '' }) {
   const today = new Date()

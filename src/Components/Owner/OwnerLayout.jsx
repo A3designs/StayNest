@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { panelClass, pageContainerClass } from '../UI/uiClasses'
+import { panelClass, pageContainerClass } from '../Common/uiClasses'
 
 const navItems = [
   { label: 'Dashboard', to: '/owner/dashboard' },

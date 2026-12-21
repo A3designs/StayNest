@@ -1,6 +1,6 @@
-﻿import { formatINR, formatDate, formatDateTime } from '../../utils/helpers'
+import { formatINR, formatDate, formatDateTime } from '../../utils/helpers'
 
-import { panelClass } from '../UI/uiClasses'
+import { panelClass } from '../Common/uiClasses'
 
 function InvoiceReceipt({ enquiry, payment }) {
   const paymentMethodLabel =

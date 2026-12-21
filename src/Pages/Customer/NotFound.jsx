@@ -1,5 +1,5 @@
-import Button from '../../Components/UI/Button'
-import { pageContainerClass } from '../../Components/UI/uiClasses'
+import Button from '../../Components/Common/Button'
+import { pageContainerClass } from '../../Components/Common/uiClasses'
 
 function NotFound() {
   return (

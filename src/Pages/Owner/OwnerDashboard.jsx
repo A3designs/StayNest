@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { formatINR, formatDate, getToday, ENQUIRY_STATUS } from '../../utils/helpers'
 
-import Badge from '../../Components/UI/Badge'
-import StatusBadge from '../../Components/UI/StatusBadge'
-import { panelClass } from '../../Components/UI/uiClasses'
+import Badge from '../../Components/Common/Badge'
+import StatusBadge from '../../Components/Common/StatusBadge'
+import { panelClass } from '../../Components/Common/uiClasses'
 
 import { useAppSelector } from '../../store/store'
 import { selectAllProperties } from '../../store/properties'

@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import Button from '../../Components/UI/Button'
+import Button from '../../Components/Common/Button'
 import FormField, {
   TextAreaField,
   TextField,
-} from '../../Components/UI/FormField'
-import Select from '../../Components/UI/Select'
-import { panelClass, pillClass } from '../../Components/UI/uiClasses'
+} from '../../Components/Common/FormField'
+import Select from '../../Components/Common/Select'
+import { panelClass, pillClass } from '../../Components/Common/uiClasses'
 import { useAppDispatch, useAppSelector } from '../../store/store'
 import {
   createProperty,

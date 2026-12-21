@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { formatINR, formatDate } from '../../utils/helpers'
-import Button from '../UI/Button'
-import StatusBadge from '../UI/StatusBadge'
+import Button from '../Common/Button'
+import StatusBadge from '../Common/StatusBadge'
 
 function EnquiryCard({ enquiry, property }) {
   const imageUrl = property?.images?.[0]

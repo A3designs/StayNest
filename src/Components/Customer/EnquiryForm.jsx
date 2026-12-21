@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { formatDate, getToday, ENQUIRY_STATUS, buildPropertySnapshot } from '../../utils/helpers'
 
 import { useNavigate } from 'react-router-dom'
-import Button from '../UI/Button'
-import FormField, { inputClass } from '../UI/FormField'
+import Button from '../Common/Button'
+import FormField, { inputClass } from '../Common/FormField'
 
 import { useAppDispatch, useAppSelector } from '../../store/store'
 import { createEnquiry } from '../../store/enquiries'
