@@ -56,7 +56,7 @@ function Login() {
           <AuthMobileBrand />
 
           <h1 className='page-title'>Log in</h1>
-          <p className='mt-2 text-primary/80'>
+          <p className='mt-2 text-sm leading-relaxed text-primary/70'>
             Welcome back. Log in to manage your enquiries and wishlist.
           </p>
 
@@ -93,7 +93,7 @@ function Login() {
               </p>
             )}
 
-            <Button type='submit' className='w-full' disabled={isSubmitting}>
+            <Button type='submit' variant='accent' className='w-full' disabled={isSubmitting}>
               {isSubmitting ? 'Logging in…' : 'Log in'}
             </Button>
           </form>
@@ -102,7 +102,7 @@ function Login() {
             New to StayNest?{' '}
             <Link
               to='/register'
-              className='font-semibold text-secondary underline-offset-4 hover:underline'
+              className='font-semibold text-accent underline-offset-4 hover:text-accent-dark hover:underline'
             >
               Create an account
             </Link>

@@ -63,7 +63,7 @@ function Register() {
           <AuthMobileBrand />
 
           <h1 className='page-title'>Create an account</h1>
-          <p className='mt-2 text-primary/80'>
+          <p className='mt-2 text-sm leading-relaxed text-primary/70'>
             Tell us who you are so enquiries and listings reach the right
             person.
           </p>
@@ -145,7 +145,7 @@ function Register() {
               </p>
             )}
 
-            <Button type='submit' className='w-full' disabled={isSubmitting}>
+            <Button type='submit' variant='accent' className='w-full' disabled={isSubmitting}>
               {isSubmitting ? 'Creating account…' : 'Create account'}
             </Button>
           </form>
@@ -154,7 +154,7 @@ function Register() {
             Already have an account?{' '}
             <Link
               to='/login'
-              className='font-semibold text-secondary underline-offset-4 hover:underline'
+              className='font-semibold text-accent underline-offset-4 hover:text-accent-dark hover:underline'
             >
               Log in
             </Link>

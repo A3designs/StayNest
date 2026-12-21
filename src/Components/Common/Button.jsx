@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 const variantClasses = {
   primary: 'bg-secondary text-white hover:bg-primary',
   sage: 'bg-sage text-primary hover:bg-secondary hover:text-white',
+  accent: 'bg-accent text-white hover:bg-accent-dark',
   outline:
     'border border-primary/20 bg-white text-primary hover:bg-sage/50',
   danger: 'bg-danger text-white hover:bg-danger-dark',
