@@ -1,5 +1,5 @@
-// import the json-server 
-const jsonServer = require('json-server');
+// import the json-server
+import jsonServer from 'json-server';
 // create a server using json-server
 const server = jsonServer.create();
 // enable route to db.json file

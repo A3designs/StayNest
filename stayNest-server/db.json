@@ -1,5 +1,16 @@
 {
-  "users": [],
+  "users": [
+    {
+      "name": "Akshay I. S",
+      "email": "akshayis662@gmail.com",
+      "age": "21",
+      "phone": "7907469813",
+      "loc": "kakkanad",
+      "password": "akshay123",
+      "role": "user",
+      "id": 1
+    }
+  ],
   "owners": [],
   "properties": [],
   "bookings": []
