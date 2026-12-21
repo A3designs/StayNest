@@ -1,26 +1,26 @@
 import { useState } from 'react'
-import { Heart } from 'lucide-react'
 import PropertyCard from '../../Components/Property/PropertyCard'
 import Button from '../../Components/UI/Button'
 import ConfirmationModal from '../../Components/UI/ConfirmationModal'
 import EmptyState from '../../Components/UI/EmptyState'
-import { dummyProperties } from '../../data/dummyProperties'
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { saveWishlist, selectWishlistedProperties } from '../../store/wishlist'
+import { selectCurrentUser } from '../../store/user'
+import { pageContainerClass } from '../../Components/UI/uiClasses'
 
 function Wishlist() {
-  // TODO(team): Load wishlist items from JSON Server (/wishlist)
-  // instead of these demo properties.
-  const [savedProperties, setSavedProperties] = useState(() =>
-    dummyProperties.slice(0, 3),
-  )
+  const dispatch = useAppDispatch()
+  const currentUser = useAppSelector(selectCurrentUser)
+  const savedProperties = useAppSelector(selectWishlistedProperties)
   const [isConfirmingClear, setIsConfirmingClear] = useState(false)
 
   const handleClearWishlist = () => {
-    setSavedProperties([])
+    saveWishlist(dispatch, currentUser, [])
     setIsConfirmingClear(false)
   }
 
   return (
-    <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
+    <main className={`${pageContainerClass} py-8 sm:py-10`}>
       <div className='flex flex-wrap items-end justify-between gap-4'>
         <div>
           <h1 className='page-title'>Wishlist</h1>
@@ -49,7 +49,6 @@ function Wishlist() {
       ) : (
         <div className='mt-8'>
           <EmptyState
-            icon={Heart}
             title='No homes saved yet'
             text='Tap the heart on any apartment, villa or room to keep it here for later comparing.'
             actionLabel='Browse homes'

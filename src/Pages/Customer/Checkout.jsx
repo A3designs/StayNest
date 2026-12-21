@@ -1,23 +1,16 @@
 import { useState } from 'react'
-import { formatINR, formatDate } from '../../utils/format'
-import { Link, useNavigate } from 'react-router-dom'
-import {
-  ArrowLeft,
-  CalendarRange,
-  Loader2,
-  MapPin,
-  Wallet,
-} from 'lucide-react'
+import { formatINR, formatDate, ENQUIRY_STATUS } from '../../utils/helpers'
+
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import Button from '../../Components/UI/Button'
 import FormField, { inputClass } from '../../Components/UI/FormField'
-import { panelClass } from '../../Components/UI/uiClasses'
-import { demoEnquiry } from '../../data/demoEnquiry'
+import { panelClass, pageContainerClass } from '../../Components/UI/uiClasses'
+import NotFound from './NotFound'
 
-// Advance due today = 1 month rent to lock the home.
-// The security deposit is shown separately as due at move-in.
-function calculateAdvanceAmount(enquiry) {
-  return enquiry.rent
-}
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { selectEnquiryById } from '../../store/enquiries'
+import { payAdvance } from '../../store/payments'
+import { selectCurrentUser } from '../../store/user'
 
 function SummaryRow({ label, value }) {
   return (
@@ -30,9 +23,10 @@ function SummaryRow({ label, value }) {
 
 function Checkout() {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const { enquiryId } = useParams()
 
   const [paymentMethod, setPaymentMethod] = useState('upi')
-  // One state object for all payment inputs; inputs share handleChange.
   const [form, setForm] = useState({
     upiId: '',
     cardName: '',
@@ -42,10 +36,10 @@ function Checkout() {
   })
   const [isProcessing, setIsProcessing] = useState(false)
 
-  // TODO(team): Load the enquiry from JSON Server (/enquiries/:enquiryId)
-  // instead of the demo enquiry.
-  const enquiry = demoEnquiry
-  const advanceAmount = calculateAdvanceAmount(enquiry)
+  const currentUser = useAppSelector(selectCurrentUser)
+  const enquiry = useAppSelector((state) =>
+    selectEnquiryById(state, enquiryId),
+  )
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -69,26 +63,79 @@ function Checkout() {
     event.preventDefault()
     setIsProcessing(true)
     window.setTimeout(() => {
-      // TODO(team): Process the payment, then record it in JSON Server
-      // (PATCH /enquiries/:id) before navigating to Payment Success.
+      const payment = {
+        id: `pay-${Date.now()}`,
+        enquiryId: enquiry.id,
+        amount: advanceAmount,
+        method: paymentMethod,
+        paidAt: new Date().toISOString(),
+        ...(paymentMethod === 'upi'
+          ? { upiId: form.upiId }
+          : { last4: form.cardNumber.replace(/\D/g, '').slice(-4) }),
+      }
+      payAdvance(dispatch, payment)
       navigate(`/payment-success?enquiryId=${enquiry.id}`, { replace: true })
     }, 1200)
   }
 
   const methodButtonClass = (isActive) =>
-    `inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+    `inline-flex min-h-11 flex-1 items-center justify-center rounded-lg px-4 text-sm font-semibold transition ${
       isActive
         ? 'bg-primary text-white'
-        : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
+        : 'border border-primary/15 bg-white text-primary hover:bg-sage'
     }`
 
+  if (!enquiry || enquiry.userId !== currentUser?.id) {
+    return <NotFound />
+  }
+
+  const advanceAmount = enquiry.rent
+
+  if (enquiry.status === ENQUIRY_STATUS.ADVANCE_PAID) {
+    return (
+      <main className='mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8'>
+        <section className={`${panelClass} p-6 text-center sm:p-8`}>
+          <h1 className='page-title'>Advance already paid</h1>
+          <p className='mt-2 text-primary/80'>
+            This home is already locked in. Open the payment confirmation to
+            view or print the invoice.
+          </p>
+          <div className='mt-5 flex flex-wrap justify-center gap-3'>
+            <Button href={`/payment-success?enquiryId=${enquiry.id}`}>
+              View payment confirmation
+            </Button>
+            <Button variant='outline' href={`/my-enquiries/${enquiry.id}`}>
+              Back to enquiry
+            </Button>
+          </div>
+        </section>
+      </main>
+    )
+  }
+
+  if (enquiry.status !== ENQUIRY_STATUS.ACCEPTED) {
+    return (
+      <main className='mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8'>
+        <section className={`${panelClass} p-6 text-center sm:p-8`}>
+          <h1 className='page-title'>This enquiry is not ready for payment</h1>
+          <p className='mt-2 text-primary/80'>
+            The owner needs to accept the enquiry first. Check its status on
+            the enquiry page.
+          </p>
+          <Button href={`/my-enquiries/${enquiry.id}`} className='mt-5'>
+            Back to enquiry
+          </Button>
+        </section>
+      </main>
+    )
+  }
+
   return (
-    <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
+    <main className={`${pageContainerClass} py-8 sm:py-10`}>
       <Link
         to={`/my-enquiries/${enquiry.id}`}
-        className='inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+        className='inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-secondary transition hover:text-primary'
       >
-        <ArrowLeft size={18} />
         Back to enquiry
       </Link>
 
@@ -219,13 +266,10 @@ function Checkout() {
               className='mt-8 w-full sm:w-auto'
             >
               {isProcessing ? (
-                <>
-                  <Loader2 size={18} strokeWidth={2} absoluteStrokeWidth className='animate-spin motion-reduce:animate-none' />
-                  Processing payment…
+                <>Processing payment…
                 </>
               ) : (
                 <>
-                  <Wallet size={18} strokeWidth={2} absoluteStrokeWidth />
                   Pay advance · {formatINR(advanceAmount)}
                 </>
               )}
@@ -235,16 +279,15 @@ function Checkout() {
         </section>
 
         <aside className='lg:col-span-1'>
-          <div className='overflow-hidden rounded-2xl border border-transparent bg-white shadow-panel lg:sticky lg:top-28'>
+          <div className='overflow-hidden rounded-lg border border-primary/10 bg-white shadow-panel lg:sticky lg:top-28'>
             <img
               src={enquiry.propertyImage}
               alt={enquiry.propertyTitle}
-              className='h-40 w-full object-cover outline -outline-offset-1 outline-black/10'
+              className='h-40 w-full object-cover border border-primary/10'
             />
             <div className='p-5'>
               <h2 className='font-bold text-primary'>{enquiry.propertyTitle}</h2>
               <p className='mt-1 flex items-center gap-1.5 text-sm text-primary/80'>
-                <MapPin size={15} className='shrink-0 text-secondary' />
                 {enquiry.propertyArea}, {enquiry.propertyCity}
               </p>
               <p className='mt-1 text-sm text-primary/80'>
@@ -252,7 +295,7 @@ function Checkout() {
                 {enquiry.occupants === 1 ? 'occupant' : 'occupants'}
               </p>
 
-              <dl className='mt-5 space-y-2 rounded-2xl bg-background p-4 text-sm text-primary/80'>
+              <dl className='mt-5 space-y-2 rounded-lg bg-background p-4 text-sm text-primary/80'>
                 <SummaryRow
                   label='Monthly rent'
                   value={formatINR(enquiry.rent)}
@@ -260,7 +303,6 @@ function Checkout() {
                 <SummaryRow
                   label={
                     <>
-                      <CalendarRange size={15} className='text-secondary' />
                       Agreement
                     </>
                   }
@@ -275,7 +317,7 @@ function Checkout() {
                 </p>
               </dl>
 
-              <div className='mt-4 flex items-center justify-between gap-3 rounded-2xl bg-sage/30 px-4 py-3'>
+              <div className='mt-4 flex items-center justify-between gap-3 rounded-lg bg-sage/30 px-4 py-3'>
                 <span className='text-sm font-semibold text-primary'>
                   Advance due today
                 </span>

@@ -31,10 +31,8 @@ function Modal({
   useEffect(() => {
     if (!isOpen) return undefined
 
-    // Remember the opener so focus can return to it when the dialog closes.
     const previouslyFocusedElement = document.activeElement
 
-    // Steps: Escape closes; Tab cycles focus inside the panel only.
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onCloseRef.current()
@@ -63,7 +61,6 @@ function Modal({
     document.addEventListener('keydown', handleKeyDown)
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    // Move keyboard focus into the dialog as soon as it opens.
     closeButtonRef.current?.focus()
 
     return () => {
@@ -85,25 +82,25 @@ function Modal({
       aria-modal='true'
       aria-labelledby={titleId}
       className={`fixed inset-0 z-70 flex ${
-        isDrawer ? 'justify-end' : 'items-center justify-center p-4'
-      }`}
+ isDrawer ? 'justify-end' : 'items-center justify-center p-4'
+ }`}
     >
       <button
         type='button'
         aria-label='Close dialog'
         onClick={() => onCloseRef.current()}
-        className='absolute inset-0 cursor-default bg-primary/60'
+        className='absolute inset-0 cursor-default bg-slate-900/40'
       />
       <div
         ref={panelRef}
-        className={`relative flex max-h-[92vh] flex-col overflow-hidden bg-background shadow-xl ${
+        className={`relative flex max-h-[92vh] flex-col overflow-hidden bg-white shadow-lg ${
           isDrawer
             ? 'h-dvh w-[88%] max-w-sm rounded-none'
-            : `w-full ${modalWidthClasses[size] ?? modalWidthClasses.md} rounded-2xl`
+            : `w-full ${modalWidthClasses[size] ?? modalWidthClasses.md} rounded-xl`
         } ${isDrawer ? 'drawer-in' : 'modal-in'}`}
       >
         <div className='flex items-center justify-between border-b border-primary/10 px-5 py-4'>
-          <h2 id={titleId} className='text-base font-bold text-primary'>
+          <h2 id={titleId} className='text-base font-semibold text-primary'>
             {title}
           </h2>
           <button
@@ -111,7 +108,7 @@ function Modal({
             type='button'
             aria-label='Close dialog'
             onClick={() => onCloseRef.current()}
-            className='inline-flex size-11 shrink-0 items-center justify-center rounded-full text-primary transition hover:bg-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+            className='inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-primary transition hover:bg-sage'
           >
             <X size={20} />
           </button>

@@ -1,6 +1,6 @@
 const variantClasses = {
   sage: 'bg-sage text-primary',
-  sageSoft: 'bg-sage/40 text-primary',
+  sageSoft: 'bg-sage/60 text-primary',
   primary: 'bg-primary text-white',
   secondary: 'bg-secondary text-white',
   outline: 'border border-primary/20 bg-white text-primary',
@@ -9,7 +9,7 @@ const variantClasses = {
 function Badge({ variant = 'sage', className = '', children }) {
   return (
     <span
-      className={`inline-flex min-h-7 items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${variantClasses[variant] ?? variantClasses.sage} ${className}`}
+      className={`inline-flex min-h-7 items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold ${variantClasses[variant] ?? variantClasses.sage} ${className}`}
     >
       {children}
     </span>

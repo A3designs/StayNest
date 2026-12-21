@@ -1,11 +1,12 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { MailSearch } from 'lucide-react'
 import EnquiryCard from '../../Components/Enquiry/EnquiryCard'
 import EmptyState from '../../Components/UI/EmptyState'
-import {
-  ENQUIRY_STATUS,
-  demoEnquiries,
-} from '../../data/demoEnquiry'
+import { ENQUIRY_STATUS } from '../../utils/helpers'
+
+import { useAppSelector } from '../../store/store'
+import { selectAllEnquiries } from '../../store/enquiries'
+import { selectCurrentUser } from '../../store/user'
+import { pageContainerClass } from '../../Components/UI/uiClasses'
 
 const statusTabs = [
   { value: 'all', label: 'All' },
@@ -15,9 +16,13 @@ const statusTabs = [
 ]
 
 function MyEnquiries() {
-  // TODO(team): Fetch the user's enquiries from JSON Server (/enquiries).
-  const enquiries = demoEnquiries
+  const currentUser = useAppSelector(selectCurrentUser)
+  const allEnquiries = useAppSelector(selectAllEnquiries)
   const [searchParams] = useSearchParams()
+
+  const enquiries = allEnquiries.filter(
+    (enquiry) => enquiry.userId === currentUser?.id,
+  )
 
   const requestedStatus = searchParams.get('status') ?? 'all'
   const activeStatus = statusTabs.some((tab) => tab.value === requestedStatus)
@@ -50,7 +55,7 @@ function MyEnquiries() {
       : sortedEnquiries.filter((enquiry) => enquiry.status === value).length
 
   return (
-    <main className='mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
+    <main className={`${pageContainerClass} py-8 sm:py-10`}>
       <h1 className='page-title'>My enquiries</h1>
       <p className='mt-2 text-primary/80'>
         {sortedEnquiries.length}{' '}
@@ -67,17 +72,17 @@ function MyEnquiries() {
               role='tab'
               aria-selected={isActive}
               to={buildStatusUrl(tab.value)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
-                isActive
-                  ? 'bg-primary text-white'
-                  : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
-              }`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition ${
+ isActive
+ ? 'bg-primary text-white'
+ : 'border border-primary/15 bg-white text-primary hover:bg-sage'
+ }`}
             >
               {tab.label}
               <span
-                className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                  isActive ? 'bg-sage text-primary' : 'bg-sage/40 text-primary'
-                }`}
+                className={`rounded-md px-2 py-0.5 text-xs font-bold ${
+ isActive ? 'bg-sage text-primary' : 'bg-sage/40 text-primary'
+ }`}
               >
                 {countForStatus(tab.value)}
               </span>
@@ -93,7 +98,6 @@ function MyEnquiries() {
           ))
         ) : sortedEnquiries.length === 0 ? (
           <EmptyState
-            icon={MailSearch}
             title='No enquiries yet'
             text='When you find a home you like, send the owner an enquiry from the property page and track it here.'
             actionLabel='Browse homes'
@@ -101,7 +105,6 @@ function MyEnquiries() {
           />
         ) : (
           <EmptyState
-            icon={MailSearch}
             title={`No ${statusTabs.find((tab) => tab.value === activeStatus)?.label.toLowerCase()} enquiries`}
             text='Try a different status tab, or browse more homes in Kochi to enquire on.'
             actionLabel='View all enquiries'

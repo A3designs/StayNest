@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { Building2, SquarePlus } from 'lucide-react'
 import Badge from '../../Components/UI/Badge'
 import Button from '../../Components/UI/Button'
 import ConfirmationModal from '../../Components/UI/ConfirmationModal'
 import EmptyState from '../../Components/UI/EmptyState'
 import { panelClass } from '../../Components/UI/uiClasses'
-import { formatINR, formatDate } from '../../utils/format'
-import { dummyProperties } from '../../data/dummyProperties'
+import { formatINR, formatDate } from '../../utils/helpers'
+
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { removeProperty, selectAllProperties } from '../../store/properties'
 
 const categoryTabs = [
   { value: 'All', label: 'All properties' },
@@ -16,9 +17,8 @@ const categoryTabs = [
 ]
 
 function ManageProperties() {
-  // TODO(team): Load the owner's properties from JSON Server
-  // (/properties) and delete via DELETE /properties/:id.
-  const [properties, setProperties] = useState(dummyProperties)
+  const dispatch = useAppDispatch()
+  const properties = useAppSelector(selectAllProperties)
   const [propertyToDelete, setPropertyToDelete] = useState(null)
   const [activeCategory, setActiveCategory] = useState('All')
 
@@ -29,9 +29,7 @@ function ManageProperties() {
 
   const handleConfirmDelete = () => {
     if (!propertyToDelete) return
-    setProperties((previous) =>
-      previous.filter((property) => property.id !== propertyToDelete.id),
-    )
+    removeProperty(dispatch, propertyToDelete.id)
     setPropertyToDelete(null)
   }
 
@@ -46,7 +44,6 @@ function ManageProperties() {
           </p>
         </div>
         <Button href='/owner/properties/new'>
-          <SquarePlus size={18} strokeWidth={2} absoluteStrokeWidth />
           Add property
         </Button>
       </div>
@@ -69,17 +66,17 @@ function ManageProperties() {
               type='button'
               aria-pressed={isActive}
               onClick={() => setActiveCategory(tab.value)}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
-                isActive
-                  ? 'bg-primary text-white'
-                  : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
-              }`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition ${
+ isActive
+ ? 'bg-primary text-white'
+ : 'border border-primary/15 bg-white text-primary hover:bg-sage'
+ }`}
             >
               {tab.label}
               <span
-                className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                  isActive ? 'bg-sage text-primary' : 'bg-sage/40 text-primary'
-                }`}
+                className={`rounded-md px-2 py-0.5 text-xs font-bold ${
+ isActive ? 'bg-sage text-primary' : 'bg-sage/40 text-primary'
+ }`}
               >
                 {count}
               </span>
@@ -91,9 +88,8 @@ function ManageProperties() {
       {properties.length === 0 ? (
         <div className='mt-8'>
           <EmptyState
-            icon={Building2}
             title='No properties yet'
-            text='Add your first apartment, villa or room so tenants can enquire about it.'
+            text='Add your first apartment, villa or room so users can enquire about it.'
             actionLabel='Add property'
             actionTo='/owner/properties/new'
           />
@@ -101,7 +97,6 @@ function ManageProperties() {
       ) : filteredProperties.length === 0 ? (
         <div className='mt-8'>
           <EmptyState
-            icon={Building2}
             title={`No ${activeCategory.toLowerCase()} properties`}
             text='Try another property type, or add a new listing.'
             actionLabel='Clear filter'
@@ -118,7 +113,7 @@ function ManageProperties() {
               <img
                 src={property.images[0]}
                 alt={property.title}
-                className='h-36 w-full shrink-0 rounded-xl object-cover outline -outline-offset-1 outline-black/10 sm:h-24 sm:w-36'
+                className='h-36 w-full shrink-0 rounded-xl object-cover border border-primary/10 sm:h-24 sm:w-36'
               />
               <div className='min-w-0 flex-1'>
                 <div className='flex flex-wrap items-center gap-2'>

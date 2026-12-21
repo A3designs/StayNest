@@ -1,33 +1,55 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Button from '../../Components/UI/Button'
 import FormField, { inputClass } from '../../Components/UI/FormField'
 import PasswordField from './PasswordField'
 import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
-import { dummyProperties } from '../../data/dummyProperties'
+import { validateLoginForm } from '../../utils/helpers'
+import { useAppDispatch } from '../../store/store'
+import { login } from '../../store/user'
 
 function Login() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const dispatch = useAppDispatch()
   const [form, setForm] = useState({ email: '', password: '' })
+  const [errorMessage, setErrorMessage] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleChange = (event) => {
     const { name, value } = event.target
     setForm((previous) => ({ ...previous, [name]: value }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    // TODO(team): Authenticate against the auth API here,
-    // then navigate to the user's home/profile.
-    navigate('/')
+
+    const validationError = validateLoginForm(form)
+    if (validationError) {
+      setErrorMessage(validationError)
+      return
+    }
+
+    setErrorMessage('')
+    setIsSubmitting(true)
+    try {
+      await login(dispatch, form.email, form.password)
+      setIsSubmitting(false)
+
+      const from = location.state?.from
+      const destination = from
+        ? `${from.pathname}${from.search ?? ''}${from.hash ?? ''}`
+        : '/'
+      navigate(destination, { replace: true })
+    } catch (error) {
+      setErrorMessage(error.message)
+      setIsSubmitting(false)
+    }
   }
 
   return (
     <main className='grid w-full lg:min-h-dvh lg:grid-cols-2'>
-      <AuthShowcase
-        headline='Homes for rent in Kochi, with rent and deposit upfront.'
-        property={dummyProperties[0]}
-      />
+      <AuthShowcase headline='Homes for rent in Kochi, with rent and deposit upfront.' />
 
       <div className='flex items-center justify-center px-4 py-10 sm:px-10 sm:py-16'>
         <div className='w-full max-w-md'>
@@ -62,8 +84,17 @@ function Login() {
               autoComplete='current-password'
             />
 
-            <Button type='submit' className='w-full'>
-              Log in
+            {errorMessage && (
+              <p
+                role='alert'
+                className='rounded-lg bg-danger/10 px-4 py-3 text-sm font-semibold text-danger'
+              >
+                {errorMessage}
+              </p>
+            )}
+
+            <Button type='submit' className='w-full' disabled={isSubmitting}>
+              {isSubmitting ? 'Logging in…' : 'Log in'}
             </Button>
           </form>
 
@@ -71,7 +102,7 @@ function Login() {
             New to StayNest?{' '}
             <Link
               to='/register'
-              className='font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+              className='font-semibold text-secondary underline-offset-4 hover:underline'
             >
               Create an account
             </Link>

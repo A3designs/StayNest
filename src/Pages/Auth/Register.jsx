@@ -5,87 +5,58 @@ import FormField, { inputClass } from '../../Components/UI/FormField'
 import PasswordField from './PasswordField'
 import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
 import Select from '../../Components/UI/Select'
-import { dummyProperties } from '../../data/dummyProperties'
-import { regOwner, regUser } from '../../service/allAPI'
-import { toast } from 'react-toastify'
-
+import { validateRegisterForm } from '../../utils/helpers'
+import { useAppDispatch } from '../../store/store'
+import { register } from '../../store/user'
 
 const roleOptions = [
-  { value: '', label: 'Select account type' },
-  { value: 'user', label: 'Buyer' },
-  { value: 'owner', label: 'Seller' },
+  { value: 'user', label: 'User' },
+  { value: 'owner', label: 'Owner' },
 ]
 
 function Register() {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
   const [form, setForm] = useState({
     name: '',
     email: '',
-    age: '',
     phone: '',
-    loc: '',
     password: '',
-    role: ''
+    role: 'user',
   })
+  const [errorMessage, setErrorMessage] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  // const handleChange = (event) => {
-  //   const { name, value } = event.target
-  //   setForm((previous) => ({ ...previous, [name]: value }))
-  // }
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setForm((previous) => ({ ...previous, [name]: value }))
+  }
 
-  // const handleSubmit = (event) => {
-  //   // event.preventDefault()
-  //   // TODO(team): Create the account via the auth API here,
-  //   // then navigate to login or the new user's profile.
-  //   console.log(form);
-  // }
+  const handleSubmit = async (event) => {
+    event.preventDefault()
 
+    const validationError = validateRegisterForm(form)
+    if (validationError) {
+      setErrorMessage(validationError)
+      return
+    }
 
-  // take input value and store to resumeDetails
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    const { name, email, age, phone, loc, password, role } = form
-    if (name && email && age && phone && loc && password && role) {
-      if (role === 'user') {
-        if (Number(age) >= 18) {
-          const response = await regUser(form)
-          if (response.status === 201) {
-            toast.success("User Account created")
-            setTimeout(() => {
-              navigate('/login')
-            }, 2000)
-          } else {
-            toast.warning(response.error)
-          }
-        } else {
-          toast.warning("User must be at least 18 years old")
-        }
-      } else if (role === 'owner') {
-        if (Number(age) >= 18) {
-          const response = await regOwner(form)
-          if (response.status === 201) {
-            toast.success("Owner Account created")
-            setTimeout(() => {
-              navigate('/login')
-            }, 2000)
-          } else {
-            toast.warning(response.error)
-          }
-        } else {
-          toast.warning("Owner must be at least 18 years old")
-        }
-      }
-      else {
-        toast.info("Please fill missing fields")
-      }
+    setErrorMessage('')
+    setIsSubmitting(true)
+    try {
+      const user = await register(dispatch, form)
+      setIsSubmitting(false)
+
+      navigate(user.role === 'owner' ? '/owner/dashboard' : '/')
+    } catch (error) {
+      setErrorMessage(error.message)
+      setIsSubmitting(false)
     }
   }
+
   return (
     <main className='grid w-full lg:min-h-dvh lg:grid-cols-2'>
-      <AuthShowcase
-        headline='List your home in Kochi, or find the one that fits.'
-        property={dummyProperties[1]}
-      />
+      <AuthShowcase headline='List your home in Kochi, or find the one that fits.' />
 
       <div className='flex items-center justify-center px-4 py-10 sm:px-10 sm:py-16'>
         <div className='w-full max-w-md'>
@@ -106,7 +77,7 @@ function Register() {
                 autoComplete='name'
                 required
                 value={form.name}
-                onChange={e => setForm({ ...form, name: e.target.value })}
+                onChange={handleChange}
                 placeholder='Your full name'
                 className={inputClass}
               />
@@ -121,7 +92,7 @@ function Register() {
                   autoComplete='email'
                   required
                   value={form.email}
-                  onChange={e => setForm({ ...form, email: e.target.value })}
+                  onChange={handleChange}
                   placeholder='you@example.com'
                   className={inputClass}
                 />
@@ -138,44 +109,11 @@ function Register() {
                   pattern='[0-9+ ]{10,15}'
                   title='Enter a valid 10-digit mobile number'
                   value={form.phone}
-                  onChange={e => setForm({ ...form, phone: e.target.value })}
+                  onChange={handleChange}
                   placeholder='10-digit mobile number'
                   className={inputClass}
                 />
               </FormField>
-            </div>
-
-            <div className='grid gap-4 sm:grid-cols-2'>
-
-              <FormField id='register-age' label='Age'>
-                <input
-                  id='register-age'
-                  name='age'
-                  type='number'
-                  autoComplete='age'
-                  required
-                  value={form.age}
-                  onChange={e => setForm({ ...form, age: e.target.value })}
-                  placeholder='Your age'
-                  className={inputClass}
-                />
-              </FormField>
-
-              <FormField id='register-loc' label='Location'>
-                <input
-                  id='register-loc'
-                  name='loc'
-                  type='text'
-                  autoComplete='loc'
-                  required
-                  value={form.loc}
-                  onChange={e => setForm({ ...form, loc: e.target.value })}
-                  placeholder='your location'
-                  className={inputClass}
-                />
-              </FormField>
-
-
             </div>
 
             <PasswordField
@@ -183,22 +121,32 @@ function Register() {
               label='Password'
               name='password'
               value={form.password}
-              onChange={e => setForm({ ...form, password: e.target.value })}
+              onChange={handleChange}
               autoComplete='new-password'
             />
 
             <FormField id='register-role' label='Account type'>
               <Select
                 id='register-role'
+                name='role'
                 ariaLabel='Account type'
-                options={roleOptions}
                 value={form.role}
-                onChange={e => setForm({ ...form, role: e.target.value })}
+                options={roleOptions}
+                onChange={handleChange}
               />
             </FormField>
 
-            <Button type='submit' className='w-full'>
-              Create account
+            {errorMessage && (
+              <p
+                role='alert'
+                className='rounded-lg bg-danger/10 px-4 py-3 text-sm font-semibold text-danger'
+              >
+                {errorMessage}
+              </p>
+            )}
+
+            <Button type='submit' className='w-full' disabled={isSubmitting}>
+              {isSubmitting ? 'Creating account…' : 'Create account'}
             </Button>
           </form>
 
@@ -206,7 +154,7 @@ function Register() {
             Already have an account?{' '}
             <Link
               to='/login'
-              className='font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+              className='font-semibold text-secondary underline-offset-4 hover:underline'
             >
               Log in
             </Link>

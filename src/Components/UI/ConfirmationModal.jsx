@@ -1,5 +1,4 @@
-import { AlertCircle } from 'lucide-react'
-import Modal from './Modal'
+﻿import Modal from './Modal'
 import Button from './Button'
 
 function ConfirmationModal({
@@ -28,12 +27,10 @@ function ConfirmationModal({
         </div>
       }
     >
-      <div className='flex items-start gap-3'>
-        <AlertCircle size={22} className='mt-0.5 shrink-0 text-secondary' />
-        <p className='text-sm leading-relaxed text-primary/80'>{message}</p>
-      </div>
+      <p className='text-sm leading-relaxed text-primary/80'>{message}</p>
     </Modal>
   )
 }
 
 export default ConfirmationModal
+

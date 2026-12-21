@@ -1,10 +1,19 @@
 const selectBaseClass =
-  'min-h-11 rounded-2xl border border-primary/15 bg-white px-4 py-2.5 text-base sm:text-sm text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+  'min-h-11 rounded-lg border border-primary/20 bg-white px-3.5 py-2.5 text-base sm:text-sm text-primary'
 
-function Select({ id, ariaLabel, value, options, onChange, className = 'w-full' }) {
+function Select({
+  id,
+  name,
+  ariaLabel,
+  value,
+  options,
+  onChange,
+  className = 'w-full',
+}) {
   return (
     <select
       id={id}
+      name={name}
       aria-label={ariaLabel}
       value={value}
       onChange={onChange}

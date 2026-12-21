@@ -1,22 +1,17 @@
-import { House } from 'lucide-react'
-import { formatINR, formatDate, formatDateTime } from '../../utils/format'
+﻿import { formatINR, formatDate, formatDateTime } from '../../utils/helpers'
+
 import { panelClass } from '../UI/uiClasses'
 
-// Printable advance-payment invoice. On screen it previews here;
-// window.print() (Download button on PaymentSuccess) saves it as PDF.
 function InvoiceReceipt({ enquiry, payment }) {
   const paymentMethodLabel =
     payment.method === 'upi'
-      ? `UPI · ${payment.upiId ?? ''}`
-      : `Card •••• ${payment.last4 ?? ''}`
+      ? `UPI Â· ${payment.upiId ?? ''}`
+      : `Card â€¢â€¢â€¢â€¢ ${payment.last4 ?? ''}`
 
   return (
     <div id='invoice-receipt' className={`${panelClass} p-6 sm:p-8 print:shadow-none`}>
       <div className='flex flex-wrap items-start justify-between gap-4'>
         <div className='flex items-center gap-3'>
-          <span className='inline-flex size-11 items-center justify-center rounded-full bg-sage text-primary'>
-            <House size={22} strokeWidth={2.5} absoluteStrokeWidth />
-          </span>
           <div>
             <p className='text-xl font-bold tracking-tight text-primary'>
               Stay<span className='text-secondary'>Nest</span>
@@ -43,7 +38,7 @@ function InvoiceReceipt({ enquiry, payment }) {
           <p className='text-xs font-semibold text-primary/80'>Property</p>
           <p className='mt-1 font-semibold text-primary'>{enquiry.propertyTitle}</p>
           <p className='text-sm text-primary/80'>
-            {enquiry.propertyArea}, {enquiry.propertyCity} ·{' '}
+            {enquiry.propertyArea}, {enquiry.propertyCity} Â·{' '}
             {enquiry.propertyConfiguration}
           </p>
         </div>
@@ -104,3 +99,5 @@ function InvoiceReceipt({ enquiry, payment }) {
 }
 
 export default InvoiceReceipt
+
+
