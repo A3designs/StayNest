@@ -9,7 +9,6 @@ import { inputClass } from '../../Components/Common/FormField'
 import { pageContainerClass } from '../../Components/Common/uiClasses'
 import { useAppSelector } from '../../store/store'
 import { selectAllProperties } from '../../store/properties'
-import { selectSavedPropertyIds } from '../../store/wishlist'
 
 const categories = ['All', 'Apartment', 'Villa', 'Room']
 const PAGE_SIZE = 6
@@ -18,17 +17,15 @@ function getFilters(sp) {
   return {
     search: sp.get('search') ?? '',
     category: sp.get('category') ?? 'All',
-    wishlistOnly: sp.get('wishlist') === 'true',
   }
 }
 
-function applyFilters(properties, filters, savedPropertyIds) {
-  const { search, category, wishlistOnly } = filters
+function applyFilters(properties, filters) {
+  const { search, category } = filters
   const q = search.trim().toLowerCase()
 
   return properties.filter((p) => {
     if (category !== 'All' && p.category !== category) return false
-    if (wishlistOnly && !savedPropertyIds.includes(p.id)) return false
     if (q) {
       const hay = `${p.title} ${p.city} ${p.area} ${p.category} ${p.configuration}`.toLowerCase()
       if (!hay.includes(q)) return false
@@ -45,10 +42,9 @@ function getCurrentPage(sp, totalPages) {
 function AllProperties() {
   const [searchParams, setSearchParams] = useSearchParams()
   const allProperties = useAppSelector(selectAllProperties)
-  const savedPropertyIds = useAppSelector(selectSavedPropertyIds)
 
   const filters = getFilters(searchParams)
-  const { search, category, wishlistOnly } = filters
+  const { search, category } = filters
   const [searchInput, setSearchInput] = useState(search)
 
   const updateParams = (updates) => {
@@ -70,7 +66,7 @@ function AllProperties() {
     return query ? `/properties?${query}` : '/properties'
   }
 
-  const filtered = applyFilters(allProperties, filters, savedPropertyIds)
+  const filtered = applyFilters(allProperties, filters)
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const currentPage = getCurrentPage(searchParams, totalPages)
   const paginated = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
@@ -93,7 +89,7 @@ function AllProperties() {
     updateParams({ search: searchInput.trim() })
   }
 
-  const hasFilters = Boolean(search || category !== 'All' || wishlistOnly)
+  const hasFilters = Boolean(search || category !== 'All')
 
   return (
     <main className={`${pageContainerClass} py-8 sm:py-10`}>
@@ -130,17 +126,6 @@ function AllProperties() {
             {value === 'All' ? 'All types' : value}
           </Link>
         ))}
-
-        <button
-          type="button"
-          aria-pressed={wishlistOnly}
-          onClick={() => updateParams({ wishlist: wishlistOnly ? '' : 'true' })}
-          className={`inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-semibold transition ${
-            wishlistOnly ? 'bg-secondary text-white' : 'border border-primary/15 bg-white text-primary hover:bg-sage'
-          }`}
-        >
-          Wishlist only
-        </button>
       </div>
 
       {hasFilters && (
@@ -149,14 +134,6 @@ function AllProperties() {
             <span className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-sage py-1 pl-3.5 pr-1.5 text-xs font-semibold text-primary">
               <span className="min-w-0 truncate">Search: {search}</span>
               <button type="button" aria-label="Remove search filter" onClick={() => { setSearchInput(''); updateParams({ search: '' }) }} className="inline-flex size-8 shrink-0 items-center justify-center rounded-md transition hover:bg-primary/10">
-                <X size={13} />
-              </button>
-            </span>
-          )}
-          {wishlistOnly && (
-            <span className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-sage py-1 pl-3.5 pr-1.5 text-xs font-semibold text-primary">
-              <span>Wishlist only</span>
-              <button type="button" aria-label="Remove wishlist filter" onClick={() => updateParams({ wishlist: '' })} className="inline-flex size-8 shrink-0 items-center justify-center rounded-md transition hover:bg-primary/10">
                 <X size={13} />
               </button>
             </span>
