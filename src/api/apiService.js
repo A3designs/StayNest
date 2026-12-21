@@ -6,12 +6,7 @@ const apiService = async(httpMethod,url,reqBody) => {
         url,
         data:reqBody
     }
-    try {
-        const response = await axiosInstance(reqConfig);
-        return response
-    } catch (err) {
-        throw err;
-    }
+    return axiosInstance(reqConfig);
 }
 
 export default apiService;

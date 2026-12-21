@@ -1,17 +1,17 @@
 {
-  "users": [
+  "users": [],
+  "owners": [
     {
-      "name": "Akshay I. S",
-      "email": "akshayis662@gmail.com",
-      "age": "21",
-      "phone": "7907469813",
-      "loc": "kakkanad",
-      "password": "akshay123",
-      "role": "user",
+      "name": "Rex",
+      "email": "rex@gmail.com",
+      "age": "22",
+      "phone": "9876543210",
+      "loc": "Kakkanad",
+      "password": "asdfasdf",
+      "role": "owner",
       "id": 1
     }
   ],
-  "owners": [],
   "properties": [],
   "bookings": []
 }
