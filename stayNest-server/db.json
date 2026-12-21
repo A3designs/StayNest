@@ -1,6 +1,17 @@
 {
   "users": [],
-  "owners": [],
+  "owners": [
+    {
+      "name": "Rex",
+      "email": "rex@gmail.com",
+      "age": "22",
+      "phone": "9876543210",
+      "loc": "Kakkanad",
+      "password": "asdfasdf",
+      "role": "owner",
+      "id": 1
+    }
+  ],
   "properties": [],
   "bookings": []
 }
