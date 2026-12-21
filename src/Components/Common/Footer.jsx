@@ -10,7 +10,6 @@ const links = [
 ]
 
 function Footer() {
-
   return (
     <footer className='mt-16 border-t border-primary/10 bg-white print:hidden'>
       <div className={`${pageContainerClass} flex flex-col gap-6 py-8`}>
