@@ -6,9 +6,13 @@ import PasswordField from './PasswordField'
 import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
 import Select from '../../Components/UI/Select'
 import { dummyProperties } from '../../data/dummyProperties'
+import { regOwner, regUser } from '../../service/allAPI'
+import { toast } from 'react-toastify'
+
 
 const roleOptions = [
-  { value: 'tenant', label: 'Buyer' },
+  { value: '', label: 'Select account type' },
+  { value: 'user', label: 'Buyer' },
   { value: 'owner', label: 'Seller' },
 ]
 
@@ -18,23 +22,57 @@ function Register() {
     name: '',
     email: '',
     phone: '',
+    loc: '',
     password: '',
-    role: 'tenant',
+    role: ''
   })
 
-  const handleChange = (event) => {
-    const { name, value } = event.target
-    setForm((previous) => ({ ...previous, [name]: value }))
-  }
+  // const handleChange = (event) => {
+  //   const { name, value } = event.target
+  //   setForm((previous) => ({ ...previous, [name]: value }))
+  // }
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    // TODO(team): Create the account via the auth API here,
-    // then navigate to login or the new user's profile.
-    console.log(form);
-    navigate('/login')
-  }
+  // const handleSubmit = (event) => {
+  //   // event.preventDefault()
+  //   // TODO(team): Create the account via the auth API here,
+  //   // then navigate to login or the new user's profile.
+  //   console.log(form);
+  // }
 
+
+  // take input value and store to resumeDetails
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    const { name, email, phone, loc, password, role } = form
+    if (name && email && phone && loc && password && role) {
+      if (role === 'user') {
+        const response = await regUser(form)
+        const userId = response.data.id
+        if (response.status == 201) {
+          toast.success("User Account created")
+          setTimeout(() => {
+            navigate('/login')
+          }, 2000)
+        } else {
+          toast.warning(response.error)
+        }
+      } else if (role === 'owner') {
+        const response = await regOwner(form)
+        const userId = response.data.id
+        if (response.status == 201) {
+          toast.success("Owner Account created")
+          setTimeout(() => {
+            navigate('/login')
+          }, 2000)
+        } else {
+          toast.warning(response.error)
+        }
+      }
+      else {
+        toast.info("Please fill missing fields")
+      }
+    }
+  }
   return (
     <main className='grid w-full lg:min-h-dvh lg:grid-cols-2'>
       <AuthShowcase
@@ -61,7 +99,7 @@ function Register() {
                 autoComplete='name'
                 required
                 value={form.name}
-                onChange={handleChange}
+                onChange={e => setForm({ ...form, name: e.target.value })}
                 placeholder='Your full name'
                 className={inputClass}
               />
@@ -76,7 +114,7 @@ function Register() {
                   autoComplete='email'
                   required
                   value={form.email}
-                  onChange={handleChange}
+                  onChange={e => setForm({ ...form, email: e.target.value })}
                   placeholder='you@example.com'
                   className={inputClass}
                 />
@@ -93,44 +131,29 @@ function Register() {
                   pattern='[0-9+ ]{10,15}'
                   title='Enter a valid 10-digit mobile number'
                   value={form.phone}
-                  onChange={handleChange}
+                  onChange={e => setForm({ ...form, phone: e.target.value })}
                   placeholder='10-digit mobile number'
                   className={inputClass}
                 />
               </FormField>
             </div>
 
-            <div className='grid gap-4 sm:grid-cols-2'>
-              <FormField id='register-email' label='Email'>
+            <div className='grid gap-4 sm:grid-cols-1'>
+              <FormField id='register-loc' label='Location'>
                 <input
-                  id='register-email'
-                  name='email'
-                  type='email'
-                  autoComplete='email'
+                  id='register-loc'
+                  name='loc'
+                  type='text'
+                  autoComplete='loc'
                   required
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder='you@example.com'
+                  value={form.loc}
+                  onChange={e => setForm({ ...form, loc: e.target.value })}
+                  placeholder='your location'
                   className={inputClass}
                 />
               </FormField>
 
-              <FormField id='register-phone' label='Phone'>
-                <input
-                  id='register-phone'
-                  name='phone'
-                  type='tel'
-                  autoComplete='tel'
-                  inputMode='tel'
-                  required
-                  pattern='[0-9+ ]{10,15}'
-                  title='Enter a valid 10-digit mobile number'
-                  value={form.phone}
-                  onChange={handleChange}
-                  placeholder='10-digit mobile number'
-                  className={inputClass}
-                />
-              </FormField>
+
             </div>
 
             <PasswordField
@@ -138,7 +161,7 @@ function Register() {
               label='Password'
               name='password'
               value={form.password}
-              onChange={handleChange}
+              onChange={e => setForm({ ...form, password: e.target.value })}
               autoComplete='new-password'
             />
 
@@ -147,7 +170,8 @@ function Register() {
                 id='register-role'
                 ariaLabel='Account type'
                 options={roleOptions}
-                onChange={handleChange}
+                value={form.role}
+                onChange={e => setForm({ ...form, role: e.target.value })}
               />
             </FormField>
 

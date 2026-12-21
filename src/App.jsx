@@ -21,6 +21,7 @@ import ManageProperties from './Pages/Owner/ManageProperties'
 import AddProperty from './Pages/Owner/AddProperty'
 import EnquiryDetails from './Pages/Owner/EnquiryDetails'
 import NotFound from './Pages/Customer/NotFound'
+import { ToastContainer } from 'react-toastify'
 
 
 const PRELOADER_DURATION_MS = 800
@@ -55,10 +56,7 @@ function App() {
               <Route path='/properties/:id' element={<PropertyView />} />
               <Route path='/wishlist' element={<Wishlist />} />
               <Route path='/my-enquiries' element={<MyEnquiries />} />
-              <Route
-                path='/my-enquiries/:id'
-                element={<CustomerEnquiryDetails />}
-              />
+              <Route path='/my-enquiries/:id' element={<CustomerEnquiryDetails />} />
               <Route path='/checkout/:enquiryId' element={<Checkout />} />
               <Route path='/payment-success' element={<PaymentSuccess />} />
               <Route path='/profile' element={<Profile />} />
@@ -75,6 +73,8 @@ function App() {
               </Route>
               <Route path='*' element={<NotFound />} />
             </Routes>
+            {/* Alert design */}
+      <ToastContainer position="top-right" autoClose={3000} theme='colored'/>
       {!hideFooter && <Footer />}
     </>
   )

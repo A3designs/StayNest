@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "name": "Anuraj Koshi",
+      "email": "Anu@rajgmail.com",
+      "phone": "6340265578",
+      "loc": "Kakkanad",
+      "password": "User1",
+      "role": "user",
+      "id": 1
+    },
+    {
+      "name": "Anu mol ",
+      "email": "anu@gmail.com",
+      "phone": "7455638080",
+      "loc": "Kakkanad",
+      "password": "User3",
+      "role": "user",
+      "id": 2
+    }
+  ],
+  "owners": [
+    {
+      "name": "Amar Nadh",
+      "email": "amar@gmail.com",
+      "phone": "9020135574",
+      "loc": "Kaloor",
+      "password": "User2",
+      "role": "owner",
+      "id": 1
+    },
+    {
+      "name": "Bilal Delvad",
+      "email": "bilal123@gmail.com",
+      "phone": "9605624585",
+      "loc": "Kalloor",
+      "password": "User5",
+      "role": "owner",
+      "id": 2
+    }
+  ],
+  "properties": [],
+  "bookings": []
+}

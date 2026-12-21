@@ -2,7 +2,7 @@ import axios from 'axios';
 //  axios instance for api calls
 const axiosInstance = axios.create({
     baseURL: 'http://localhost:3000',
-    timeout: 10000,
+    timeout: 3000,
 })
 
 // global error handling
