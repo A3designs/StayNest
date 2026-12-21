@@ -5,6 +5,34 @@ export const inputClass =
 
 export const labelClass = 'mb-1.5 block text-xs font-semibold text-primary'
 
+export function FormError({ children }) {
+  if (!children) return null
+  return (
+    <p
+      role='alert'
+      className='rounded-2xl bg-danger/10 px-4 py-3 text-sm font-semibold text-danger'
+    >
+      {children}
+    </p>
+  )
+}
+
+export function TextField({ id, label, hint, className = '', ...props }) {
+  return (
+    <FormField id={id} label={label} hint={hint}>
+      <input id={id} className={`${inputClass} ${className}`} {...props} />
+    </FormField>
+  )
+}
+
+export function TextAreaField({ id, label, hint, className = '', ...props }) {
+  return (
+    <FormField id={id} label={label} hint={hint}>
+      <textarea id={id} className={`${inputClass} ${className}`} {...props} />
+    </FormField>
+  )
+}
+
 function FormField({ id, label, error, hint, children }) {
   return (
     <div>

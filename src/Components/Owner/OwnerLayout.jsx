@@ -22,8 +22,6 @@ function OwnerLayout() {
         : 'font-medium text-primary/80 hover:bg-sage/30 hover:text-primary'
     }`
 
-  // TODO(team): Replace the demo links with role-guarded owner routes
-  // once the auth flow lands.
   return (
     <div className='mx-auto flex w-full max-w-7xl items-start gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
       <aside className='sticky top-28 hidden w-64 shrink-0 lg:block'>

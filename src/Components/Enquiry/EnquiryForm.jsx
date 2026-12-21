@@ -1,21 +1,26 @@
 import { useState } from 'react'
-import { formatDate, getToday } from '../../utils/format'
+import { formatDate, getToday, ENQUIRY_STATUS, buildPropertySnapshot } from '../../utils/helpers'
+
 import { useNavigate } from 'react-router-dom'
 import { Send } from 'lucide-react'
 import Button from '../UI/Button'
 import FormField, { inputClass } from '../UI/FormField'
-import { demoUser } from '../../data/demoUser'
+
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { createEnquiry } from '../../store/enquiries'
+import { selectCurrentUser } from '../../store/user'
 
 const today = getToday()
 
 function EnquiryForm({ property, initialMoveIn = '' }) {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const currentUser = useAppSelector(selectCurrentUser)
 
-  // One state object for the whole form; inputs share handleChange.
   const [form, setForm] = useState({
-    name: demoUser.name,
-    phone: demoUser.phone,
-    email: demoUser.email,
+    name: currentUser?.name ?? '',
+    phone: currentUser?.phone ?? '',
+    email: currentUser?.email ?? '',
     moveIn: initialMoveIn,
     occupants: 1,
     message: '',
@@ -29,11 +34,38 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
     }))
   }
 
+  if (!currentUser) {
+    return (
+      <div>
+        <h3 className='text-lg font-bold text-primary'>Send an enquiry</h3>
+        <p className='mt-1 text-sm text-primary/80'>
+          Log in first so the owner can reply to you and you can follow the
+          enquiry in My Enquiries.
+        </p>
+        <Button href='/login' className='mt-5 w-full'>
+          Log in to enquire
+        </Button>
+      </div>
+    )
+  }
+
   const handleSubmit = (event) => {
     event.preventDefault()
-    // TODO(team): POST the enquiry to JSON Server (/enquiries) here,
-    // then navigate to the returned enquiry id.
-    navigate('/my-enquiries/enq-seed-accepted')
+    const newEnquiry = {
+      id: `enq-${Date.now()}`,
+      ...buildPropertySnapshot(property),
+      userId: currentUser.id,
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      moveInDate: form.moveIn || property.availableFrom,
+      occupants: form.occupants,
+      message: form.message,
+      status: ENQUIRY_STATUS.PENDING,
+      createdAt: new Date().toISOString(),
+    }
+    createEnquiry(dispatch, newEnquiry)
+    navigate(`/my-enquiries/${newEnquiry.id}`)
   }
 
   return (

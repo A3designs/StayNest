@@ -1,10 +1,6 @@
 import { Link } from 'react-router-dom'
 import { House, MapPin } from 'lucide-react'
-import { formatINR } from '../../utils/format'
 
-// Flat palette illustration of the three home types StayNest lists:
-// apartment (left), villa (centre) and small house/room (right),
-// drawn directly on the green panel — no card or photo needed.
 function HomeIllustration() {
   return (
     <svg
@@ -76,7 +72,7 @@ export function AuthMobileBrand() {
   )
 }
 
-function AuthShowcase({ headline, property }) {
+function AuthShowcase({ headline }) {
   return (
     <div className='hidden bg-primary p-10 text-white lg:flex lg:flex-col xl:p-14'>
       <Link
@@ -103,22 +99,16 @@ function AuthShowcase({ headline, property }) {
         </p>
         <div className='mt-6 max-w-md'>
           <HomeIllustration />
-          <p className='mt-4 font-bold'>{property.title}</p>
-          <div className='mt-1 flex items-end justify-between gap-3'>
-            <p className='flex items-center gap-1.5 text-sm text-white/70'>
-              <MapPin
-                size={15}
-                strokeWidth={1.5}
-                absoluteStrokeWidth
-                className='shrink-0 text-sage'
-              />
-              {property.area}, {property.city}
-            </p>
-            <p className='shrink-0 font-bold tabular-nums'>
-              {formatINR(property.rent)}
-              <span className='text-xs font-normal text-white/70'>/month</span>
-            </p>
-          </div>
+          <p className='mt-4 font-bold'>Apartments, villas and rooms</p>
+          <p className='mt-1 flex items-center gap-1.5 text-sm text-white/70'>
+            <MapPin
+              size={15}
+              strokeWidth={1.5}
+              absoluteStrokeWidth
+              className='shrink-0 text-sage'
+            />
+            Marine Drive, Kakkanad and more in Kochi
+          </p>
         </div>
       </div>
     </div>

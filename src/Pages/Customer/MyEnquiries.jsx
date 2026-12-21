@@ -2,10 +2,11 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { MailSearch } from 'lucide-react'
 import EnquiryCard from '../../Components/Enquiry/EnquiryCard'
 import EmptyState from '../../Components/UI/EmptyState'
-import {
-  ENQUIRY_STATUS,
-  demoEnquiries,
-} from '../../data/demoEnquiry'
+import { ENQUIRY_STATUS } from '../../utils/helpers'
+
+import { useAppSelector } from '../../store/store'
+import { selectAllEnquiries } from '../../store/enquiries'
+import { selectCurrentUser } from '../../store/user'
 
 const statusTabs = [
   { value: 'all', label: 'All' },
@@ -15,9 +16,13 @@ const statusTabs = [
 ]
 
 function MyEnquiries() {
-  // TODO(team): Fetch the user's enquiries from JSON Server (/enquiries).
-  const enquiries = demoEnquiries
+  const currentUser = useAppSelector(selectCurrentUser)
+  const allEnquiries = useAppSelector(selectAllEnquiries)
   const [searchParams] = useSearchParams()
+
+  const enquiries = allEnquiries.filter(
+    (enquiry) => enquiry.userId === currentUser?.id,
+  )
 
   const requestedStatus = searchParams.get('status') ?? 'all'
   const activeStatus = statusTabs.some((tab) => tab.value === requestedStatus)

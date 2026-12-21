@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CalendarDays, MapPin, Search, Tag } from 'lucide-react'
 import { inputClass, labelClass } from '../UI/FormField'
-import { getToday } from '../../utils/format'
+import { getToday } from '../../utils/helpers'
 
 const today = getToday()
 const popularCities = ['Kakkanad', 'Edappally', 'Marine Drive', 'Tripunithura']

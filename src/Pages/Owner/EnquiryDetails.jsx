@@ -1,15 +1,19 @@
-import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, CalendarDays, Mail, MapPin, Phone, Users } from 'lucide-react'
-import { formatINR, formatDate } from '../../utils/format'
+import { ArrowLeft, CalendarDays, Mail, MailSearch, MapPin, Phone, Users } from 'lucide-react'
+import { formatINR, formatDate, ENQUIRY_STATUS } from '../../utils/helpers'
+
 import Button from '../../Components/UI/Button'
+import EmptyState from '../../Components/UI/EmptyState'
 import StatusBadge from '../../Components/UI/StatusBadge'
 import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
+import NotFound from '../Customer/NotFound'
+
+import { useAppDispatch, useAppSelector } from '../../store/store'
 import {
-  ENQUIRY_STATUS,
-  demoEnquiries,
-  demoEnquiry,
-} from '../../data/demoEnquiry'
+  changeEnquiryStatus,
+  selectAllEnquiries,
+  selectEnquiryById,
+} from '../../store/enquiries'
 
 const STATUS_MESSAGES = {
   [ENQUIRY_STATUS.PENDING]:
@@ -23,22 +27,11 @@ const STATUS_MESSAGES = {
 
 function EnquiryDetails() {
   const { id } = useParams()
-  // TODO(team): Load enquiries from JSON Server (/enquiries)
-  // instead of the demo enquiries.
-  const [enquiries, setEnquiries] = useState(demoEnquiries)
-  const enquiry =
-    enquiries.find((listedEnquiry) => listedEnquiry.id === id) ?? demoEnquiry
-
-  const handleAcceptEnquiry = () => {
-    // TODO(team): PATCH the enquiry status in JSON Server here.
-    setEnquiries((previousEnquiries) =>
-      previousEnquiries.map((currentEnquiry) =>
-        currentEnquiry.id === enquiry.id
-          ? { ...currentEnquiry, status: ENQUIRY_STATUS.ACCEPTED }
-          : currentEnquiry,
-      ),
-    )
-  }
+  const dispatch = useAppDispatch()
+  const enquiries = useAppSelector(selectAllEnquiries)
+  const enquiry = useAppSelector((state) =>
+    id ? selectEnquiryById(state, id) : undefined,
+  )
 
   if (!id) {
     return (
@@ -50,51 +43,71 @@ function EnquiryDetails() {
           listings.
         </p>
 
-        <div className='mt-8 space-y-4'>
-          {enquiries.map((listedEnquiry) => (
-            <article
-              key={listedEnquiry.id}
-              className={`${panelClass} flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5`}
-            >
-              <img
-                src={listedEnquiry.propertyImage}
-                alt={listedEnquiry.propertyTitle}
-                className='h-36 w-full shrink-0 rounded-xl object-cover outline -outline-offset-1 outline-black/10 sm:h-24 sm:w-36'
-              />
-              <div className='min-w-0 flex-1'>
-                <div className='flex flex-wrap items-center gap-2'>
-                  <h2 className='font-bold text-primary'>
-                    <Link
-                      to={`/owner/enquiries/${listedEnquiry.id}`}
-                      className='transition hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
-                    >
-                      {listedEnquiry.propertyTitle}
-                    </Link>
-                  </h2>
-                  <StatusBadge status={listedEnquiry.status} />
-                </div>
-                <p className='mt-1 text-sm text-primary/80'>
-                  {listedEnquiry.name}, move-in {formatDate(listedEnquiry.moveInDate)},{' '}
-                  {listedEnquiry.occupants} {listedEnquiry.occupants === 1 ? 'occupant' : 'occupants'}
-                </p>
-                <p className='mt-2 text-sm tabular-nums text-primary/80'>
-                  Rent {formatINR(listedEnquiry.rent)}/month, deposit{' '}
-                  {formatINR(listedEnquiry.depositAmount)}
-                </p>
-              </div>
-              <Button
-                variant='outline'
-                href={`/owner/enquiries/${listedEnquiry.id}`}
-                aria-label={`View enquiry from ${listedEnquiry.name} for ${listedEnquiry.propertyTitle}`}
-                className='shrink-0'
+        {enquiries.length === 0 ? (
+          <div className='mt-8'>
+            <EmptyState
+              icon={MailSearch}
+              title='No enquiries yet'
+              text='When a tenant sends an enquiry from a property page, it appears here for you to accept.'
+              actionLabel='View properties'
+              actionTo='/owner/properties'
+            />
+          </div>
+        ) : (
+          <div className='mt-8 space-y-4'>
+            {enquiries.map((listedEnquiry) => (
+              <article
+                key={listedEnquiry.id}
+                className={`${panelClass} flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5`}
               >
-                View details
-              </Button>
-            </article>
-          ))}
-        </div>
+                <img
+                  src={listedEnquiry.propertyImage}
+                  alt={listedEnquiry.propertyTitle}
+                  className='h-36 w-full shrink-0 rounded-xl object-cover outline -outline-offset-1 outline-black/10 sm:h-24 sm:w-36'
+                />
+                <div className='min-w-0 flex-1'>
+                  <div className='flex flex-wrap items-center gap-2'>
+                    <h2 className='font-bold text-primary'>
+                      <Link
+                        to={`/owner/enquiries/${listedEnquiry.id}`}
+                        className='transition hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+                      >
+                        {listedEnquiry.propertyTitle}
+                      </Link>
+                    </h2>
+                    <StatusBadge status={listedEnquiry.status} />
+                  </div>
+                  <p className='mt-1 text-sm text-primary/80'>
+                    {listedEnquiry.name}, move-in {formatDate(listedEnquiry.moveInDate)},{' '}
+                    {listedEnquiry.occupants} {listedEnquiry.occupants === 1 ? 'occupant' : 'occupants'}
+                  </p>
+                  <p className='mt-2 text-sm tabular-nums text-primary/80'>
+                    Rent {formatINR(listedEnquiry.rent)}/month, deposit{' '}
+                    {formatINR(listedEnquiry.depositAmount)}
+                  </p>
+                </div>
+                <Button
+                  variant='outline'
+                  href={`/owner/enquiries/${listedEnquiry.id}`}
+                  aria-label={`View enquiry from ${listedEnquiry.name} for ${listedEnquiry.propertyTitle}`}
+                  className='shrink-0'
+                >
+                  View details
+                </Button>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     )
+  }
+
+  if (!enquiry) {
+    return <NotFound />
+  }
+
+  const handleAcceptEnquiry = () => {
+    changeEnquiryStatus(dispatch, enquiry.id, ENQUIRY_STATUS.ACCEPTED)
   }
 
   const rentalFacts = [

@@ -1,9 +1,8 @@
 import { House } from 'lucide-react'
-import { formatINR, formatDate, formatDateTime } from '../../utils/format'
+import { formatINR, formatDate, formatDateTime } from '../../utils/helpers'
+
 import { panelClass } from '../UI/uiClasses'
 
-// Printable advance-payment invoice. On screen it previews here;
-// window.print() (Download button on PaymentSuccess) saves it as PDF.
 function InvoiceReceipt({ enquiry, payment }) {
   const paymentMethodLabel =
     payment.method === 'upi'

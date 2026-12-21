@@ -1,14 +1,28 @@
-import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Heart } from 'lucide-react'
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { saveWishlist, selectSavedPropertyIds } from '../../store/wishlist'
+import { selectCurrentUser } from '../../store/user'
 
-function WishlistButton({ propertyTitle }) {
-  const [isWishlisted, setIsWishlisted] = useState(false)
+function WishlistButton({ propertyId, propertyTitle }) {
+  const dispatch = useAppDispatch()
+  const navigate = useNavigate()
+  const currentUser = useAppSelector(selectCurrentUser)
+  const savedPropertyIds = useAppSelector(selectSavedPropertyIds)
+  const isWishlisted = savedPropertyIds.includes(propertyId)
 
   const handleClick = (event) => {
     event.preventDefault()
     event.stopPropagation()
-    // TODO(team): Connect this toggle to the wishlist store / JSON Server.
-    setIsWishlisted((previous) => !previous)
+    if (!currentUser) {
+      navigate('/login')
+      return
+    }
+    const nextSavedIds = isWishlisted
+      ? savedPropertyIds.filter((savedId) => savedId !== propertyId)
+      : [...savedPropertyIds, propertyId]
+
+    saveWishlist(dispatch, currentUser, nextSavedIds)
   }
 
   return (

@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import { ENQUIRY_STATUS } from '../../data/demoEnquiry'
+import { ENQUIRY_STATUS } from '../../utils/helpers'
 
 const STATUS_META = {
   [ENQUIRY_STATUS.PENDING]: {

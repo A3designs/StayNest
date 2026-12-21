@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { formatINR, formatDate, getToday } from '../../utils/format'
+import { formatINR, formatDate, getToday } from '../../utils/helpers'
+
 import { Link, useSearchParams } from 'react-router-dom'
-import { SearchX, SlidersHorizontal, X } from 'lucide-react'
+import { Building2, SearchX, SlidersHorizontal, X } from 'lucide-react'
 import PropertyCard from '../../Components/Property/PropertyCard'
 import PropertyFilters from '../../Components/Property/PropertyFilters'
 import Button from '../../Components/UI/Button'
@@ -9,7 +10,8 @@ import EmptyState from '../../Components/UI/EmptyState'
 import Modal from '../../Components/UI/Modal'
 import Pagination from '../../Components/UI/Pagination'
 import Select from '../../Components/UI/Select'
-import { dummyProperties } from '../../data/dummyProperties'
+import { useAppSelector } from '../../store/store'
+import { selectAllProperties } from '../../store/properties'
 
 const categories = ['All', 'Apartment', 'Villa', 'Room']
 
@@ -28,9 +30,6 @@ const sortOptions = [
 const parseListParam = (value) =>
   value ? value.split(',').filter(Boolean) : []
 
-// --- Read filter values from the URL ---
-// All filter/sort state lives in the URL so links are shareable
-// and the back button restores the previous filter set.
 function getFilters(searchParams) {
   const rentMinParam = searchParams.get('rentMin') ?? ''
   const rentMaxParam = searchParams.get('rentMax') ?? ''
@@ -71,7 +70,6 @@ function getFilters(searchParams) {
   }
 }
 
-// --- Apply filters ---
 function applyFilters(properties, filters) {
   const {
     search,
@@ -140,7 +138,6 @@ function applyFilters(properties, filters) {
   })
 }
 
-// --- Sort (always on a copy, never mutating the source list) ---
 function sortProperties(properties, sortOption) {
   return [...properties].sort((firstProperty, secondProperty) => {
     switch (sortOption) {
@@ -167,7 +164,6 @@ function sortProperties(properties, sortOption) {
   })
 }
 
-// --- Current page number (clamped to the pages that exist) ---
 function getCurrentPage(searchParams, totalPages) {
   const requestedPage = Number(searchParams.get('page') ?? 1)
   return Number.isInteger(requestedPage) && requestedPage >= 1
@@ -175,8 +171,6 @@ function getCurrentPage(searchParams, totalPages) {
     : 1
 }
 
-// --- Active filter chips ---
-// One chip per active filter value; onRemove clears just that filter.
 function buildActiveChips(filters, { updateParams, toggleMultiParam }) {
   const {
     search,
@@ -300,6 +294,7 @@ function buildActiveChips(filters, { updateParams, toggleMultiParam }) {
 function AllProperties() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [isFilterOpen, setIsFilterOpen] = useState(false)
+  const allProperties = useAppSelector(selectAllProperties)
 
   const filters = getFilters(searchParams)
   const {
@@ -321,9 +316,6 @@ function AllProperties() {
     sort: sortOption,
   } = filters
 
-  // Draft inputs start from the URL. The key on PropertyFilters (below)
-  // remounts the panel whenever the URL values change, so the drafts
-  // stay in sync without any sync effect.
   const [searchInput, setSearchInput] = useState(search)
   const [rentMinInput, setRentMinInput] = useState(rentMinParam)
   const [rentMaxInput, setRentMaxInput] = useState(rentMaxParam)
@@ -380,7 +372,7 @@ function AllProperties() {
     return query ? `/properties?${query}` : '/properties'
   }
 
-  const filteredProperties = applyFilters(dummyProperties, filters)
+  const filteredProperties = applyFilters(allProperties, filters)
   const sortedProperties = sortProperties(filteredProperties, sortOption)
 
   const totalPages = Math.max(
@@ -420,8 +412,6 @@ function AllProperties() {
   const moveInQueryString = moveIn ? `?moveIn=${moveIn}` : ''
   const hasActiveFilters = activeChips.length > 0
 
-  // Filter panel props, grouped by job: current URL values,
-  // text-input drafts (applied on submit), and update actions.
   const filterValues = {
     selectedAreas,
     selectedFurnishings,
@@ -593,6 +583,14 @@ function AllProperties() {
                 />
               </div>
             </>
+          ) : allProperties.length === 0 ? (
+            <EmptyState
+              icon={Building2}
+              title="No homes listed yet"
+              text="Owners have not published any homes in Kochi yet. Add the first property to try searching, saving and enquiring."
+              actionLabel="Add the first property"
+              actionTo="/owner/properties/new"
+            />
           ) : (
             <EmptyState
               icon={SearchX}

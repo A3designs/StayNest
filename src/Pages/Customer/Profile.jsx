@@ -1,33 +1,33 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Heart, MailSearch, Wallet } from 'lucide-react'
 import Button from '../../Components/UI/Button'
 import FormField, { inputClass } from '../../Components/UI/FormField'
 import { panelClass } from '../../Components/UI/uiClasses'
-import { dummyProperties } from '../../data/dummyProperties'
-import { demoUser } from '../../data/demoUser'
-import { ENQUIRY_STATUS, demoEnquiries } from '../../data/demoEnquiry'
+import { ENQUIRY_STATUS, getInitials } from '../../utils/helpers'
 
-const localityOptions = [
-  ...new Set(dummyProperties.map((property) => property.area)),
-]
-
-function getInitials(name) {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('')
-}
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { selectLocalityOptions } from '../../store/properties'
+import { selectAllEnquiries } from '../../store/enquiries'
+import { selectSavedPropertyIds } from '../../store/wishlist'
+import { logout, saveProfile, selectCurrentUser } from '../../store/user'
 
 function Profile() {
-  // One state object for the text fields; locality chips stay separate
-  // because they toggle an array.
+  const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const currentUser = useAppSelector(selectCurrentUser)
+  const allEnquiries = useAppSelector(selectAllEnquiries)
+  const savedPropertyIds = useAppSelector(selectSavedPropertyIds)
+  const localityOptions = useAppSelector(selectLocalityOptions)
+
+  const enquiries = allEnquiries.filter(
+    (enquiry) => enquiry.userId === currentUser?.id,
+  )
+
   const [form, setForm] = useState({
-    name: demoUser.name,
-    email: demoUser.email,
-    phone: demoUser.phone,
+    name: currentUser?.name ?? '',
+    email: currentUser?.email ?? '',
+    phone: currentUser?.phone ?? '',
   })
   const [preferredLocalities, setPreferredLocalities] = useState([])
   const [isSaved, setIsSaved] = useState(false)
@@ -40,20 +40,20 @@ function Profile() {
     setIsDirty(true)
   }
 
-  const paidCount = demoEnquiries.filter(
+  const paidCount = enquiries.filter(
     (enquiry) => enquiry.status === ENQUIRY_STATUS.ADVANCE_PAID,
   ).length
 
   const stats = [
     {
       label: 'My enquiries',
-      value: demoEnquiries.length,
+      value: enquiries.length,
       to: '/my-enquiries',
       icon: MailSearch,
     },
     {
       label: 'Wishlist homes',
-      value: dummyProperties.slice(0, 3).length,
+      value: savedPropertyIds.length,
       to: '/wishlist',
       icon: Heart,
     },
@@ -77,9 +77,20 @@ function Profile() {
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    // TODO(team): Save profile changes via the auth user API.
+    if (!currentUser) return
+    const changes = {
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+    }
+    saveProfile(dispatch, currentUser, changes)
     setIsDirty(false)
     setIsSaved(true)
+  }
+
+  const handleLogout = () => {
+    logout(dispatch)
+    navigate('/login')
   }
 
   return (
@@ -93,11 +104,14 @@ function Profile() {
         <div className='space-y-6 lg:col-span-1'>
           <section className={`${panelClass} p-6 text-center`}>
             <span className='mx-auto inline-flex size-20 items-center justify-center rounded-full bg-sage text-2xl font-bold text-primary'>
-              {getInitials(demoUser.name)}
+              {getInitials(currentUser.name)}
             </span>
-            <h2 className='mt-4 text-xl font-bold text-primary'>{demoUser.name}</h2>
-            <p className='mt-1 break-all text-sm text-primary/80'>{demoUser.email}</p>
-            <p className='mt-0.5 text-sm text-primary/80'>{demoUser.phone}</p>
+            <h2 className='mt-4 text-xl font-bold text-primary'>{currentUser.name}</h2>
+            <p className='mt-1 break-all text-sm text-primary/80'>{currentUser.email}</p>
+            <p className='mt-0.5 text-sm text-primary/80'>{currentUser.phone}</p>
+            <Button variant='outline' className='mt-5 w-full' onClick={handleLogout}>
+              Log out
+            </Button>
           </section>
 
           <section className='space-y-3'>
@@ -171,31 +185,33 @@ function Profile() {
               />
             </FormField>
 
-            <fieldset>
-              <legend className='text-xs font-semibold text-primary'>
-                Preferred localities in Kochi
-              </legend>
-              <div className='mt-3 flex flex-wrap gap-2'>
-                {localityOptions.map((locality) => {
-                  const isSelected = preferredLocalities.includes(locality)
-                  return (
-                    <button
-                      key={locality}
-                      type='button'
-                      aria-pressed={isSelected}
-                      onClick={() => toggleLocality(locality)}
-                      className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
-                        isSelected
-                          ? 'bg-primary text-white'
-                          : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
-                      }`}
-                    >
-                      {locality}
-                    </button>
-                  )
-                })}
-              </div>
-            </fieldset>
+            {localityOptions.length > 0 && (
+              <fieldset>
+                <legend className='text-xs font-semibold text-primary'>
+                  Preferred localities in Kochi
+                </legend>
+                <div className='mt-3 flex flex-wrap gap-2'>
+                  {localityOptions.map((locality) => {
+                    const isSelected = preferredLocalities.includes(locality)
+                    return (
+                      <button
+                        key={locality}
+                        type='button'
+                        aria-pressed={isSelected}
+                        onClick={() => toggleLocality(locality)}
+                        className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                          isSelected
+                            ? 'bg-primary text-white'
+                            : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
+                        }`}
+                      >
+                        {locality}
+                      </button>
+                    )
+                  })}
+                </div>
+              </fieldset>
+            )}
 
             {isSaved && (
               <p role='status' className='text-sm font-semibold text-secondary'>

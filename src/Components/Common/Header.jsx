@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Heart, House, Menu, X } from 'lucide-react'
-// TODO(team): Replace demoUser with the logged-in user from the auth flow.
-import { demoUser } from '../../data/demoUser'
+import { useAppSelector } from '../../store/store'
+import { selectCurrentUser } from '../../store/user'
+import { getInitials } from '../../utils/helpers'
 
 const focusRingClass =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
@@ -13,19 +14,10 @@ const categoryLinks = [
   { label: 'Rooms', value: 'Room' },
 ]
 
-function getInitials(name) {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('')
-}
-
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const currentUser = useAppSelector(selectCurrentUser)
   const location = useLocation()
-  // Mobile menu closes via onClick on its links; Escape is handled here.
   useEffect(() => {
     if (!isMenuOpen) return undefined
     const handleKeyDown = (event) => {
@@ -123,14 +115,23 @@ function Header() {
           >
             <Heart size={20} />
           </Link>
-          <Link
-            to='/profile'
-            aria-label='Your profile'
-            aria-current={isProfileActive ? 'page' : undefined}
-            className={`inline-flex size-11 items-center justify-center rounded-full bg-sage text-sm font-bold text-primary transition-colors hover:bg-white ${focusRingClass}`}
-          >
-            {getInitials(demoUser.name)}
-          </Link>
+          {currentUser ? (
+            <Link
+              to='/profile'
+              aria-label='Your profile'
+              aria-current={isProfileActive ? 'page' : undefined}
+              className={`inline-flex size-11 items-center justify-center rounded-full bg-sage text-sm font-bold text-primary transition-colors hover:bg-white ${focusRingClass}`}
+            >
+              {getInitials(currentUser.name)}
+            </Link>
+          ) : (
+            <Link
+              to='/login'
+              className={`inline-flex min-h-11 items-center justify-center rounded-full bg-sage px-5 text-sm font-bold text-primary transition-colors hover:bg-white ${focusRingClass}`}
+            >
+              Log in
+            </Link>
+          )}
         </div>
 
         <Link

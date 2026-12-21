@@ -1,8 +1,10 @@
-import { ArrowRight, CalendarDays, KeyRound, Search } from 'lucide-react'
+import { ArrowRight, Building2, CalendarDays, KeyRound, Search } from 'lucide-react'
 import Hero from '../../Components/Home/Hero'
 import PropertyCard from '../../Components/Property/PropertyCard'
 import Button from '../../Components/UI/Button'
-import { dummyProperties } from '../../data/dummyProperties'
+import EmptyState from '../../Components/UI/EmptyState'
+import { useAppSelector } from '../../store/store'
+import { selectAllProperties } from '../../store/properties'
 
 const steps = [
   {
@@ -23,6 +25,8 @@ const steps = [
 ]
 
 function Home() {
+  const properties = useAppSelector(selectAllProperties)
+
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <Hero />
@@ -43,11 +47,23 @@ function Home() {
           </Button>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {dummyProperties.slice(0, 6).map((property) => (
-            <PropertyCard key={property.id} property={property} />
-          ))}
-        </div>
+        {properties.length > 0 ? (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {properties.slice(0, 6).map((property) => (
+              <PropertyCard key={property.id} property={property} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-8">
+            <EmptyState
+              icon={Building2}
+              title="No homes listed yet"
+              text="Nothing has been published in Kochi yet. Add the first property from the owner dashboard to see the full StayNest flow."
+              actionLabel="Add the first property"
+              actionTo="/owner/properties/new"
+            />
+          </div>
+        )}
       </section>
 
       <section className="mt-16">

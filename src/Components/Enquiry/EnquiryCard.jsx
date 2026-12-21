@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import { formatINR, formatDate } from '../../utils/format'
+import { formatINR, formatDate, ENQUIRY_STATUS } from '../../utils/helpers'
+
 import { CalendarDays, MapPin, Users, Wallet } from 'lucide-react'
 import Button from '../UI/Button'
 import StatusBadge from '../UI/StatusBadge'
-import { ENQUIRY_STATUS } from '../../data/demoEnquiry'
 
 function EnquiryCard({ enquiry }) {
   const isAccepted = enquiry.status === ENQUIRY_STATUS.ACCEPTED

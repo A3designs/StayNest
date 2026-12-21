@@ -1,48 +1,53 @@
 import { Link } from 'react-router-dom'
-import { formatINR, formatDate } from '../../utils/format'
+import { formatINR, formatDate, getToday, ENQUIRY_STATUS } from '../../utils/helpers'
+
 import Badge from '../../Components/UI/Badge'
 import StatusBadge from '../../Components/UI/StatusBadge'
 import { panelClass } from '../../Components/UI/uiClasses'
-import { dummyProperties } from '../../data/dummyProperties'
-import { demoEnquiries, ENQUIRY_STATUS } from '../../data/demoEnquiry'
+
+import { useAppSelector } from '../../store/store'
+import { selectAllProperties } from '../../store/properties'
+import { selectAllEnquiries } from '../../store/enquiries'
 
 function OwnerDashboard() {
-  // TODO(team): Load dashboard counts from JSON Server (/properties, /enquiries).
-  const apartmentsCount = dummyProperties.filter(
+  const properties = useAppSelector(selectAllProperties)
+  const enquiries = useAppSelector(selectAllEnquiries)
+  const today = getToday()
+  const apartmentsCount = properties.filter(
     (property) => property.category === 'Apartment',
   ).length
-  const villasCount = dummyProperties.filter(
+  const villasCount = properties.filter(
     (property) => property.category === 'Villa',
   ).length
-  const roomsCount = dummyProperties.filter(
+  const roomsCount = properties.filter(
     (property) => property.category === 'Room',
   ).length
-  const pendingCount = demoEnquiries.filter(
+  const pendingCount = enquiries.filter(
     (enquiry) => enquiry.status === ENQUIRY_STATUS.PENDING,
   ).length
 
   const stats = [
     {
       label: 'Total listings',
-      value: dummyProperties.length,
+      value: properties.length,
       detail: `${apartmentsCount} apartments, ${villasCount} villas, ${roomsCount} rooms`,
     },
     {
       label: 'Enquiries received',
-      value: demoEnquiries.length,
+      value: enquiries.length,
       detail: `${pendingCount} waiting for a reply`,
     },
     {
       label: 'Advance paid',
-      value: demoEnquiries.filter(
+      value: enquiries.filter(
         (enquiry) => enquiry.status === ENQUIRY_STATUS.ADVANCE_PAID,
       ).length,
       detail: 'Enquiries with advance paid',
     },
     {
       label: 'Ready to move',
-      value: dummyProperties.filter(
-        (property) => property.availableFrom <= '2026-12-19',
+      value: properties.filter(
+        (property) => property.availableFrom <= today,
       ).length,
       detail: 'Listings available immediately',
     },
@@ -80,7 +85,19 @@ function OwnerDashboard() {
           </Link>
         </div>
         <div className='mt-3 divide-y divide-primary/10'>
-          {dummyProperties.slice(0, 4).map((property) => (
+          {properties.length === 0 && (
+            <p className='py-3 text-sm text-primary/80'>
+              No listings yet.{' '}
+              <Link
+                to='/owner/properties/new'
+                className='font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+              >
+                Add your first property
+              </Link>
+              .
+            </p>
+          )}
+          {properties.slice(0, 4).map((property) => (
             <Link
               key={property.id}
               to={`/owner/properties/${property.id}/edit`}
@@ -123,7 +140,13 @@ function OwnerDashboard() {
           </Link>
         </div>
         <div className='mt-3 divide-y divide-primary/10'>
-          {demoEnquiries.map((enquiry) => (
+          {enquiries.length === 0 && (
+            <p className='py-3 text-sm text-primary/80'>
+              No enquiries yet. They appear here as soon as a tenant enquires
+              on one of your listings.
+            </p>
+          )}
+          {enquiries.slice(0, 4).map((enquiry) => (
             <Link
               key={enquiry.id}
               to={`/owner/enquiries/${enquiry.id}`}

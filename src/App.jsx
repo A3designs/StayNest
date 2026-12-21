@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './Components/Common/Header'
 import Footer from './Components/Common/Footer'
 import Preloader from './Components/Common/Preloader'
-import ScrollToTop from './Components/Common/ScrollToTop'
+import { RequireLogin, RequireOwner } from './Components/Common/RouteGuards'
 import Login from './Pages/Auth/Login'
 import Register from './Pages/Auth/Register'
 import Home from './Pages/Customer/Home'
@@ -21,7 +21,9 @@ import ManageProperties from './Pages/Owner/ManageProperties'
 import AddProperty from './Pages/Owner/AddProperty'
 import EnquiryDetails from './Pages/Owner/EnquiryDetails'
 import NotFound from './Pages/Customer/NotFound'
-
+import { useAppDispatch, useAppSelector, loadServerData } from './store/store'
+import { loadWishlist } from './store/wishlist'
+import { selectCurrentUser } from './store/user'
 
 const PRELOADER_DURATION_MS = 800
 
@@ -35,6 +37,8 @@ function App() {
   const hideHeader = pathname === '/login' || pathname === '/register'
 
   const [showPreloader, setShowPreloader] = useState(true)
+  const dispatch = useAppDispatch()
+  const currentUser = useAppSelector(selectCurrentUser)
 
   useEffect(() => {
     const timer = window.setTimeout(
@@ -44,27 +48,80 @@ function App() {
     return () => window.clearTimeout(timer)
   }, [])
 
+  useEffect(() => {
+    loadServerData(dispatch)
+  }, [dispatch])
+
+  useEffect(() => {
+    loadWishlist(dispatch, currentUser)
+  }, [dispatch, currentUser])
+
   return (
     <>
-      <ScrollToTop />
       {showPreloader && <Preloader />}
       {!hideHeader && <Header />}
       <Routes>
               <Route path='/' element={<Home />} />
               <Route path='/properties' element={<AllProperties />} />
               <Route path='/properties/:id' element={<PropertyView />} />
-              <Route path='/wishlist' element={<Wishlist />} />
-              <Route path='/my-enquiries' element={<MyEnquiries />} />
+              <Route
+                path='/wishlist'
+                element={
+                  <RequireLogin>
+                    <Wishlist />
+                  </RequireLogin>
+                }
+              />
+              <Route
+                path='/my-enquiries'
+                element={
+                  <RequireLogin>
+                    <MyEnquiries />
+                  </RequireLogin>
+                }
+              />
               <Route
                 path='/my-enquiries/:id'
-                element={<CustomerEnquiryDetails />}
+                element={
+                  <RequireLogin>
+                    <CustomerEnquiryDetails />
+                  </RequireLogin>
+                }
               />
-              <Route path='/checkout/:enquiryId' element={<Checkout />} />
-              <Route path='/payment-success' element={<PaymentSuccess />} />
-              <Route path='/profile' element={<Profile />} />
+              <Route
+                path='/checkout/:enquiryId'
+                element={
+                  <RequireLogin>
+                    <Checkout />
+                  </RequireLogin>
+                }
+              />
+              <Route
+                path='/payment-success'
+                element={
+                  <RequireLogin>
+                    <PaymentSuccess />
+                  </RequireLogin>
+                }
+              />
+              <Route
+                path='/profile'
+                element={
+                  <RequireLogin>
+                    <Profile />
+                  </RequireLogin>
+                }
+              />
               <Route path='/login' element={<Login />} />
               <Route path='/register' element={<Register />} />
-              <Route path='/owner' element={<OwnerLayout />}>
+              <Route
+                path='/owner'
+                element={
+                  <RequireOwner>
+                    <OwnerLayout />
+                  </RequireOwner>
+                }
+              >
                 <Route index element={<Navigate to='dashboard' replace />} />
                 <Route path='dashboard' element={<OwnerDashboard />} />
                 <Route path='properties' element={<ManageProperties />} />

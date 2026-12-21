@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { formatINR, formatDate } from '../../utils/format'
+import { formatINR, formatDate } from '../../utils/helpers'
+
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -7,6 +8,7 @@ import {
   BedDouble,
   CalendarRange,
   Check,
+  House,
   MapPin,
   Users,
   Wallet,
@@ -18,20 +20,30 @@ import Button from '../../Components/UI/Button'
 import RatingStars from '../../Components/UI/RatingStars'
 import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
 import NotFound from './NotFound'
-import { dummyProperties } from '../../data/dummyProperties'
+import { useAppSelector } from '../../store/store'
+import { selectAllProperties, selectPropertyById } from '../../store/properties'
 
 function PropertyGallery({ images, title }) {
   const [selectedImage, setSelectedImage] = useState(0)
+  const galleryImages = images ?? []
+
+  if (galleryImages.length === 0) {
+    return (
+      <div className="mt-8 flex h-80 w-full items-center justify-center rounded-2xl bg-sage/40 text-secondary shadow-sm outline -outline-offset-1 outline-black/10 sm:h-105">
+        <House size={48} />
+      </div>
+    )
+  }
 
   return (
     <div className="mt-8">
       <img
-        src={images[selectedImage]}
+        src={galleryImages[selectedImage]}
         alt={title}
         className="h-80 w-full rounded-2xl object-cover shadow-sm outline -outline-offset-1 outline-black/10 sm:h-105"
       />
       <div className="mt-3 grid grid-cols-3 gap-3">
-        {images.map((image, index) => (
+        {galleryImages.map((image, index) => (
           <button
             key={image}
             type="button"
@@ -61,16 +73,14 @@ function PropertyView() {
   const [searchParams] = useSearchParams()
   const moveInParam = searchParams.get('moveIn') ?? ''
 
-  const property = dummyProperties.find(
-    (listedProperty) => String(listedProperty.id) === id,
-  )
+  const property = useAppSelector((state) => selectPropertyById(state, id))
+  const allProperties = useAppSelector(selectAllProperties)
 
   if (!property) {
     return <NotFound />
   }
 
-  // Similar homes: other homes in the same category first, then the rest.
-  const otherProperties = dummyProperties.filter(
+  const otherProperties = allProperties.filter(
     (otherProperty) => otherProperty.id !== property.id,
   )
   const sameCategoryProperties = otherProperties.filter(
@@ -130,8 +140,6 @@ function PropertyView() {
         </p>
       </div>
 
-      {/* key remounts the gallery, resetting the selected image,
-          when navigating to another property */}
       <PropertyGallery
         key={property.id}
         images={property.images}
@@ -245,20 +253,22 @@ function PropertyView() {
         </aside>
       </div>
 
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold text-primary sm:text-3xl">
-          Similar homes you may like
-        </h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {similarProperties.map((similarProperty) => (
-            <PropertyCard
-              key={similarProperty.id}
-              property={similarProperty}
-              moveInQueryString={moveInQueryString}
-            />
-          ))}
-        </div>
-      </section>
+      {similarProperties.length > 0 && (
+        <section className="mt-16">
+          <h2 className="text-2xl font-bold text-primary sm:text-3xl">
+            Similar homes you may like
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {similarProperties.map((similarProperty) => (
+              <PropertyCard
+                key={similarProperty.id}
+                property={similarProperty}
+                moveInQueryString={moveInQueryString}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/10 bg-white px-4 py-3 lg:hidden">
         <div className="flex items-center justify-between gap-3">

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { formatINR, formatDate } from '../../utils/format'
+import { formatINR, formatDate } from '../../utils/helpers'
+
 import {
   Bath,
   BedDouble,
@@ -17,6 +18,7 @@ function PropertyCard({ property, moveInQueryString = '' }) {
   today.setHours(0, 0, 0, 0)
   const isReadyToMove = new Date(`${property.availableFrom}T00:00:00`) <= today
   const [hasImageError, setHasImageError] = useState(false)
+  const imageUrl = property.images?.[0]
 
   const propertySpecs = [
     {
@@ -41,7 +43,7 @@ function PropertyCard({ property, moveInQueryString = '' }) {
         className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
       />
       <div className="pointer-events-none relative overflow-hidden">
-        {hasImageError ? (
+        {!imageUrl || hasImageError ? (
           <div
             aria-hidden="true"
             className="flex h-52 w-full items-center justify-center bg-sage/40 text-secondary"
@@ -50,7 +52,7 @@ function PropertyCard({ property, moveInQueryString = '' }) {
           </div>
         ) : (
           <img
-            src={property.images[0]}
+            src={imageUrl}
             alt={property.title}
             loading="lazy"
             decoding="async"

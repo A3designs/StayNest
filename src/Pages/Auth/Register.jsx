@@ -5,7 +5,9 @@ import FormField, { inputClass } from '../../Components/UI/FormField'
 import PasswordField from './PasswordField'
 import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
 import Select from '../../Components/UI/Select'
-import { dummyProperties } from '../../data/dummyProperties'
+import { validateRegisterForm } from '../../utils/helpers'
+import { useAppDispatch } from '../../store/store'
+import { register } from '../../store/user'
 
 const roleOptions = [
   { value: 'tenant', label: 'I am looking for a home' },
@@ -14,6 +16,7 @@ const roleOptions = [
 
 function Register() {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -21,25 +24,39 @@ function Register() {
     password: '',
     role: 'tenant',
   })
+  const [errorMessage, setErrorMessage] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleChange = (event) => {
     const { name, value } = event.target
     setForm((previous) => ({ ...previous, [name]: value }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    // TODO(team): Create the account via the auth API here,
-    // then navigate to login or the new user's profile.
-    navigate('/login')
+
+    const validationError = validateRegisterForm(form)
+    if (validationError) {
+      setErrorMessage(validationError)
+      return
+    }
+
+    setErrorMessage('')
+    setIsSubmitting(true)
+    try {
+      const user = await register(dispatch, form)
+      setIsSubmitting(false)
+
+      navigate(user.role === 'owner' ? '/owner/dashboard' : '/')
+    } catch (error) {
+      setErrorMessage(error.message)
+      setIsSubmitting(false)
+    }
   }
 
   return (
     <main className='grid w-full lg:min-h-dvh lg:grid-cols-2'>
-      <AuthShowcase
-        headline='List your home in Kochi, or find the one that fits.'
-        property={dummyProperties[1]}
-      />
+      <AuthShowcase headline='List your home in Kochi, or find the one that fits.' />
 
       <div className='flex items-center justify-center px-4 py-10 sm:px-10 sm:py-16'>
         <div className='w-full max-w-md'>
@@ -118,8 +135,17 @@ function Register() {
               />
             </FormField>
 
-            <Button type='submit' className='w-full'>
-              Create account
+            {errorMessage && (
+              <p
+                role='alert'
+                className='rounded-2xl bg-danger/10 px-4 py-3 text-sm font-semibold text-danger'
+              >
+                {errorMessage}
+              </p>
+            )}
+
+            <Button type='submit' className='w-full' disabled={isSubmitting}>
+              {isSubmitting ? 'Creating account…' : 'Create account'}
             </Button>
           </form>
 

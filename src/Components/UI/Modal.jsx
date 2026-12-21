@@ -31,10 +31,8 @@ function Modal({
   useEffect(() => {
     if (!isOpen) return undefined
 
-    // Remember the opener so focus can return to it when the dialog closes.
     const previouslyFocusedElement = document.activeElement
 
-    // Steps: Escape closes; Tab cycles focus inside the panel only.
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onCloseRef.current()
@@ -63,7 +61,6 @@ function Modal({
     document.addEventListener('keydown', handleKeyDown)
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    // Move keyboard focus into the dialog as soon as it opens.
     closeButtonRef.current?.focus()
 
     return () => {

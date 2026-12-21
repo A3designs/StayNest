@@ -4,18 +4,18 @@ import PropertyCard from '../../Components/Property/PropertyCard'
 import Button from '../../Components/UI/Button'
 import ConfirmationModal from '../../Components/UI/ConfirmationModal'
 import EmptyState from '../../Components/UI/EmptyState'
-import { dummyProperties } from '../../data/dummyProperties'
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { saveWishlist, selectWishlistedProperties } from '../../store/wishlist'
+import { selectCurrentUser } from '../../store/user'
 
 function Wishlist() {
-  // TODO(team): Load wishlist items from JSON Server (/wishlist)
-  // instead of these demo properties.
-  const [savedProperties, setSavedProperties] = useState(() =>
-    dummyProperties.slice(0, 3),
-  )
+  const dispatch = useAppDispatch()
+  const currentUser = useAppSelector(selectCurrentUser)
+  const savedProperties = useAppSelector(selectWishlistedProperties)
   const [isConfirmingClear, setIsConfirmingClear] = useState(false)
 
   const handleClearWishlist = () => {
-    setSavedProperties([])
+    saveWishlist(dispatch, currentUser, [])
     setIsConfirmingClear(false)
   }
 

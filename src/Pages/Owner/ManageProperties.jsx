@@ -5,8 +5,10 @@ import Button from '../../Components/UI/Button'
 import ConfirmationModal from '../../Components/UI/ConfirmationModal'
 import EmptyState from '../../Components/UI/EmptyState'
 import { panelClass } from '../../Components/UI/uiClasses'
-import { formatINR, formatDate } from '../../utils/format'
-import { dummyProperties } from '../../data/dummyProperties'
+import { formatINR, formatDate } from '../../utils/helpers'
+
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { removeProperty, selectAllProperties } from '../../store/properties'
 
 const categoryTabs = [
   { value: 'All', label: 'All properties' },
@@ -16,9 +18,8 @@ const categoryTabs = [
 ]
 
 function ManageProperties() {
-  // TODO(team): Load the owner's properties from JSON Server
-  // (/properties) and delete via DELETE /properties/:id.
-  const [properties, setProperties] = useState(dummyProperties)
+  const dispatch = useAppDispatch()
+  const properties = useAppSelector(selectAllProperties)
   const [propertyToDelete, setPropertyToDelete] = useState(null)
   const [activeCategory, setActiveCategory] = useState('All')
 
@@ -29,9 +30,7 @@ function ManageProperties() {
 
   const handleConfirmDelete = () => {
     if (!propertyToDelete) return
-    setProperties((previous) =>
-      previous.filter((property) => property.id !== propertyToDelete.id),
-    )
+    removeProperty(dispatch, propertyToDelete.id)
     setPropertyToDelete(null)
   }
 

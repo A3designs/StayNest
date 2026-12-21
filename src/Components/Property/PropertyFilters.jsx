@@ -1,8 +1,14 @@
 import { Search } from 'lucide-react'
 import Select from '../UI/Select'
 import { inputClass } from '../UI/FormField'
-import { dummyProperties } from '../../data/dummyProperties'
-import { getToday } from '../../utils/format'
+import { getToday } from '../../utils/helpers'
+
+import { useAppSelector } from '../../store/store'
+import {
+  selectAmenityOptions,
+  selectFurnishingOptions,
+  selectLocalityOptions,
+} from '../../store/properties'
 
 const today = getToday()
 
@@ -49,16 +55,6 @@ const rentPresets = [
   { label: '₹50k+', min: '50000', max: '' },
 ]
 
-const localityOptions = [...new Set(dummyProperties.map((property) => property.area))]
-const furnishingOptions = [
-  ...new Set(dummyProperties.map((property) => property.furnishing)),
-]
-const amenityOptions = [
-  ...new Set(dummyProperties.flatMap((property) => property.amenities)),
-].sort((firstOption, secondOption) =>
-  firstOption.localeCompare(secondOption),
-)
-
 function FilterSection({ title, children }) {
   return (
     <section>
@@ -98,6 +94,9 @@ function CheckboxGroup({ options, selected, onToggle }) {
 }
 
 function FilterSections({ idPrefix, values, drafts, actions }) {
+  const localityOptions = useAppSelector(selectLocalityOptions)
+  const furnishingOptions = useAppSelector(selectFurnishingOptions)
+  const amenityOptions = useAppSelector(selectAmenityOptions)
   const {
     selectedAreas,
     selectedFurnishings,

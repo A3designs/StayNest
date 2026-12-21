@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-// Page numbers to show: all pages up to 7, otherwise first/last plus a
-// window around the current page, with an ellipsis where pages are skipped.
 function getPageItems(currentPage, totalPages) {
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, index) => index + 1)

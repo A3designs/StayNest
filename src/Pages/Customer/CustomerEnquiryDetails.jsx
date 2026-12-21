@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { formatINR, formatDate, formatDateTime } from '../../utils/format'
+import { formatINR, formatDate, formatDateTime, ENQUIRY_STATUS } from '../../utils/helpers'
+
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -18,12 +19,15 @@ import ConfirmationModal from '../../Components/UI/ConfirmationModal'
 import StatusBadge from '../../Components/UI/StatusBadge'
 import { factTileClass, panelClass } from '../../Components/UI/uiClasses'
 import NotFound from './NotFound'
-import { dummyProperties } from '../../data/dummyProperties'
+
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { selectPropertyById } from '../../store/properties'
 import {
-  ENQUIRY_STATUS,
-  demoEnquiries,
-  demoEnquiry,
-} from '../../data/demoEnquiry'
+  changeEnquiryStatus,
+  selectEnquiryById,
+} from '../../store/enquiries'
+import { selectPaymentByEnquiryId } from '../../store/payments'
+import { selectCurrentUser } from '../../store/user'
 
 const STATUS_MESSAGES = {
   [ENQUIRY_STATUS.PENDING]:
@@ -52,25 +56,23 @@ function FactTile({
 
 function CustomerEnquiryDetails() {
   const { id } = useParams()
+  const dispatch = useAppDispatch()
   const [isConfirmingWithdraw, setIsConfirmingWithdraw] = useState(false)
-  // TODO(team): Fetch this enquiry from JSON Server (/enquiries/:id).
-  const [enquiry, setEnquiry] = useState(
-    () =>
-      demoEnquiries.find((enquiry) => enquiry.id === id) ?? demoEnquiry,
+  const currentUser = useAppSelector(selectCurrentUser)
+  const enquiry = useAppSelector((state) => selectEnquiryById(state, id))
+  const property = useAppSelector((state) =>
+    enquiry ? selectPropertyById(state, enquiry.propertyId) : undefined,
   )
-  const property = enquiry
-    ? dummyProperties.find(
-        (listedProperty) => listedProperty.id === enquiry.propertyId,
-      )
-    : undefined
+  const payment = useAppSelector((state) =>
+    enquiry ? selectPaymentByEnquiryId(state, enquiry.id) : undefined,
+  )
 
-  if (!enquiry) {
+  if (!enquiry || enquiry.userId !== currentUser?.id) {
     return <NotFound />
   }
 
   const handleConfirmWithdraw = () => {
-    // TODO(team): PATCH the enquiry status in JSON Server here.
-    setEnquiry((previous) => ({ ...previous, status: ENQUIRY_STATUS.WITHDRAWN }))
+    changeEnquiryStatus(dispatch, enquiry.id, ENQUIRY_STATUS.WITHDRAWN)
     setIsConfirmingWithdraw(false)
   }
 
@@ -243,24 +245,24 @@ function CustomerEnquiryDetails() {
               </Button>
             )}
 
-            {enquiry.status === ENQUIRY_STATUS.ADVANCE_PAID && enquiry.payment && (
+            {enquiry.status === ENQUIRY_STATUS.ADVANCE_PAID && payment && (
               <div className='mt-5 space-y-2 rounded-2xl bg-sage/20 p-4 text-sm text-primary/80'>
                 <p className='flex items-center justify-between gap-3'>
                   <span>Advance paid</span>
                   <span className='font-semibold tabular-nums text-primary'>
-                    {formatINR(enquiry.payment.amount)}
+                    {formatINR(payment.amount)}
                   </span>
                 </p>
                 <p className='flex items-center justify-between gap-3'>
                   <span>Paid on</span>
                   <span className='font-semibold tabular-nums text-primary'>
-                    {formatDateTime(enquiry.payment.paidAt)}
+                    {formatDateTime(payment.paidAt)}
                   </span>
                 </p>
                 <p className='flex items-center justify-between gap-3'>
                   <span>Payment ID</span>
                   <span className='font-mono font-semibold uppercase text-primary'>
-                    {enquiry.payment.id}
+                    {payment.id}
                   </span>
                 </p>
               </div>

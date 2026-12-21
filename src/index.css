@@ -1,9 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Role map: primary = actions/text on light, secondary = supporting
-     accent + focus rings on light, sage = soft highlight on dark,
-     background = page, danger = destructive actions only. */
+
   --color-primary: #263F35;
   --color-secondary: #527461;
   --color-sage: #A8B99F;

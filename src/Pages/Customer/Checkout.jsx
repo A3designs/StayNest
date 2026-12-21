@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { formatINR, formatDate } from '../../utils/format'
-import { Link, useNavigate } from 'react-router-dom'
+import { formatINR, formatDate, ENQUIRY_STATUS } from '../../utils/helpers'
+
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   CalendarRange,
@@ -11,13 +12,12 @@ import {
 import Button from '../../Components/UI/Button'
 import FormField, { inputClass } from '../../Components/UI/FormField'
 import { panelClass } from '../../Components/UI/uiClasses'
-import { demoEnquiry } from '../../data/demoEnquiry'
+import NotFound from './NotFound'
 
-// Advance due today = 1 month rent to lock the home.
-// The security deposit is shown separately as due at move-in.
-function calculateAdvanceAmount(enquiry) {
-  return enquiry.rent
-}
+import { useAppDispatch, useAppSelector } from '../../store/store'
+import { selectEnquiryById } from '../../store/enquiries'
+import { payAdvance } from '../../store/payments'
+import { selectCurrentUser } from '../../store/user'
 
 function SummaryRow({ label, value }) {
   return (
@@ -30,9 +30,10 @@ function SummaryRow({ label, value }) {
 
 function Checkout() {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const { enquiryId } = useParams()
 
   const [paymentMethod, setPaymentMethod] = useState('upi')
-  // One state object for all payment inputs; inputs share handleChange.
   const [form, setForm] = useState({
     upiId: '',
     cardName: '',
@@ -42,10 +43,10 @@ function Checkout() {
   })
   const [isProcessing, setIsProcessing] = useState(false)
 
-  // TODO(team): Load the enquiry from JSON Server (/enquiries/:enquiryId)
-  // instead of the demo enquiry.
-  const enquiry = demoEnquiry
-  const advanceAmount = calculateAdvanceAmount(enquiry)
+  const currentUser = useAppSelector(selectCurrentUser)
+  const enquiry = useAppSelector((state) =>
+    selectEnquiryById(state, enquiryId),
+  )
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -69,8 +70,17 @@ function Checkout() {
     event.preventDefault()
     setIsProcessing(true)
     window.setTimeout(() => {
-      // TODO(team): Process the payment, then record it in JSON Server
-      // (PATCH /enquiries/:id) before navigating to Payment Success.
+      const payment = {
+        id: `pay-${Date.now()}`,
+        enquiryId: enquiry.id,
+        amount: advanceAmount,
+        method: paymentMethod,
+        paidAt: new Date().toISOString(),
+        ...(paymentMethod === 'upi'
+          ? { upiId: form.upiId }
+          : { last4: form.cardNumber.replace(/\D/g, '').slice(-4) }),
+      }
+      payAdvance(dispatch, payment)
       navigate(`/payment-success?enquiryId=${enquiry.id}`, { replace: true })
     }, 1200)
   }
@@ -81,6 +91,51 @@ function Checkout() {
         ? 'bg-primary text-white'
         : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
     }`
+
+  if (!enquiry || enquiry.userId !== currentUser?.id) {
+    return <NotFound />
+  }
+
+  const advanceAmount = enquiry.rent
+
+  if (enquiry.status === ENQUIRY_STATUS.ADVANCE_PAID) {
+    return (
+      <main className='mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8'>
+        <section className={`${panelClass} p-6 text-center sm:p-8`}>
+          <h1 className='page-title'>Advance already paid</h1>
+          <p className='mt-2 text-primary/80'>
+            This home is already locked in. Open the payment confirmation to
+            view or print the invoice.
+          </p>
+          <div className='mt-5 flex flex-wrap justify-center gap-3'>
+            <Button href={`/payment-success?enquiryId=${enquiry.id}`}>
+              View payment confirmation
+            </Button>
+            <Button variant='outline' href={`/my-enquiries/${enquiry.id}`}>
+              Back to enquiry
+            </Button>
+          </div>
+        </section>
+      </main>
+    )
+  }
+
+  if (enquiry.status !== ENQUIRY_STATUS.ACCEPTED) {
+    return (
+      <main className='mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 lg:px-8'>
+        <section className={`${panelClass} p-6 text-center sm:p-8`}>
+          <h1 className='page-title'>This enquiry is not ready for payment</h1>
+          <p className='mt-2 text-primary/80'>
+            The owner needs to accept the enquiry first. Check its status on
+            the enquiry page.
+          </p>
+          <Button href={`/my-enquiries/${enquiry.id}`} className='mt-5'>
+            Back to enquiry
+          </Button>
+        </section>
+      </main>
+    )
+  }
 
   return (
     <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
