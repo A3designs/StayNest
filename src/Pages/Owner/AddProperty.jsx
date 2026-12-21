@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Plus, Trash2 } from 'lucide-react'
 import Button from '../../Components/UI/Button'
 import FormField, {
   TextAreaField,
@@ -151,8 +150,6 @@ function AddProperty() {
       amenities: selectedAmenities,
       images: imageUrls.map((imageUrl) => imageUrl.trim()).filter(Boolean),
       description: form.description,
-      rating: existingProperty?.rating ?? 4.2,
-      reviewCount: existingProperty?.reviewCount ?? 0,
     }
 
     if (isEditing) {
@@ -169,7 +166,7 @@ function AddProperty() {
         {isEditing ? 'Edit property' : 'Add property'}
       </h1>
       <p className='mt-2 text-primary/80'>
-        Enter the rent, agreement period and deposit. Tenants see these
+        Enter the rent, agreement period and deposit. Users see these
         before they enquire.
       </p>
 
@@ -385,15 +382,13 @@ function AddProperty() {
                     type='button'
                     onClick={() => handleRemoveImageUrl(index)}
                     aria-label={`Remove photo ${index + 1}`}
-                    className='mb-0.5 inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-white text-primary transition hover:bg-sage/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+                    className='mb-0.5 inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-white text-primary transition hover:bg-sage'
                   >
-                    <Trash2 size={17} />
                   </button>
                 )}
               </div>
             ))}
             <Button variant='outline' onClick={handleAddImageUrl}>
-              <Plus size={17} strokeWidth={2} absoluteStrokeWidth />
               Add another photo
             </Button>
           </div>

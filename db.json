@@ -1,32 +1,60 @@
 {
   "properties": [
     {
-      "title": "1 BHK Near Info Park",
+      "title": "2 BHK",
       "category": "Apartment",
-      "configuration": "1 BHK",
+      "configuration": "2 BHK",
       "area": "Kakkanad",
       "city": "Kochi",
-      "rent": 10000,
-      "depositAmount": 20000,
-      "agreementMonths": 11,
-      "availableFrom": "2026-12-20",
+      "rent": 12000,
+      "depositAmount": 24000,
+      "agreementMonths": 6,
+      "availableFrom": "2026-12-22",
       "bedrooms": 1,
       "bathrooms": 1,
       "maxOccupants": 3,
-      "furnishing": "Semi Furnished",
-      "areaSqft": 1200,
+      "furnishing": "Unfurnished",
+      "areaSqft": 800,
       "amenities": [
-        "WiFi",
-        "Balcony",
-        "Security"
+        "Lift",
+        "Pool",
+        "Gym",
+        "Garden",
+        "Parking"
       ],
       "images": [
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbzis19FijK9rHhEeWgIqqmFof1PlxpjHw7NvE-fH9VA&s=10,https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGRJjTNVgwMKViUyTewBsyg1Q9qQQhoWQnTZgimhb21w&s=10"
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCLVGIjjdPmhxamBTf1H8pfeBweLz2EE_yxVDMZ4BA6w&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE4AyshxgeavmqjcfT10NZnRlM72Ze2-sgSv6ytuMB7g&s=10"
       ],
-      "description": "Heyyy",
-      "rating": 4.2,
-      "reviewCount": 0,
+      "description": "Hello Guys",
       "id": 1
+    },
+    {
+      "title": "asvsavsav",
+      "category": "Apartment",
+      "configuration": "asvsav",
+      "area": "Kakkanad",
+      "city": "Kochi",
+      "rent": 1111,
+      "depositAmount": 1111,
+      "agreementMonths": 11,
+      "availableFrom": "2026-12-21",
+      "bedrooms": 1,
+      "bathrooms": 2,
+      "maxOccupants": 2,
+      "furnishing": "Semi Furnished",
+      "areaSqft": 222,
+      "amenities": [
+        "Lift",
+        "Pool",
+        "Gym"
+      ],
+      "images": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLqTeqDVosNUXGNic-hWU8VZAIwlMseAETKJOVUKmCv2ddsvkYYM-R9gzc&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd8PR3v0OtZ8TA_kuopyhmzpkFJGPXT-n9zJj7nv_AoA&s=10"
+      ],
+      "description": "afasvfasv",
+      "id": 2
     }
   ],
   "users": [
@@ -36,7 +64,7 @@
       "email": "amal@gmail.com",
       "phone": "+91 9876543210",
       "password": "Rex@123",
-      "role": "tenant",
+      "role": "user",
       "savedPropertyIds": []
     },
     {
@@ -45,34 +73,29 @@
       "email": "asdf@gmail.com",
       "phone": "+919876543210",
       "password": "asdfasdf",
-      "role": "tenant",
+      "role": "user",
+      "savedPropertyIds": []
+    },
+    {
+      "id": "user-1797842212727",
+      "name": "kiran",
+      "email": "kiran@gmail.com",
+      "phone": "9876543210",
+      "password": "asdfasdf",
+      "role": "owner",
+      "savedPropertyIds": []
+    },
+    {
+      "id": "user-1797848016434",
+      "name": "Akshay",
+      "email": "akshay@gmail.com",
+      "phone": "9876543210",
+      "password": "asdfasdf",
+      "role": "owner",
       "savedPropertyIds": []
     }
   ],
-  "enquiries": [
-    {
-      "id": "enq-1797780790741",
-      "propertyId": 1,
-      "propertyTitle": "1 BHK Near Info Park",
-      "propertyCity": "Kochi",
-      "propertyArea": "Kakkanad",
-      "propertyCategory": "Apartment",
-      "propertyConfiguration": "1 BHK",
-      "propertyImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbzis19FijK9rHhEeWgIqqmFof1PlxpjHw7NvE-fH9VA&s=10",
-      "rent": 10000,
-      "depositAmount": 20000,
-      "agreementMonths": 11,
-      "userId": "user-1797780597185",
-      "name": "Rex",
-      "email": "asdf@gmail.com",
-      "phone": "+919876543210",
-      "moveInDate": "2026-12-22",
-      "occupants": 1,
-      "message": "Hey",
-      "status": "advance_paid",
-      "createdAt": "2026-12-20T15:33:10.741Z"
-    }
-  ],
+  "enquiries": [],
   "payments": [
     {
       "id": "pay-1797780952991",

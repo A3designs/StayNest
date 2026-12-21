@@ -32,17 +32,17 @@ function Pagination({ currentPage, totalPages, buildPageHref, onNavigate }) {
   if (totalPages <= 1) return null
 
   const pageLinkClass = (isActive) =>
-    `inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+    `inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 text-sm font-semibold transition ${
       isActive
-        ? 'bg-primary text-white'
-        : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
+        ? 'bg-secondary text-white'
+        : 'border border-primary/15 bg-white text-primary hover:bg-sage/60'
     }`
 
   const edgeButtonClass =
-    'inline-flex min-h-11 items-center gap-1 rounded-full border border-primary/15 bg-white px-4 text-sm font-semibold text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary hover:bg-sage/30'
+    'inline-flex min-h-11 items-center gap-1 rounded-lg border border-primary/15 bg-white px-4 text-sm font-semibold text-primary transition hover:bg-sage/60'
 
   const disabledEdgeClass =
-    'inline-flex min-h-11 cursor-not-allowed items-center gap-1 rounded-full border border-primary/10 bg-white px-4 text-sm font-semibold text-primary/40'
+    'inline-flex min-h-11 cursor-not-allowed items-center gap-1 rounded-lg border border-primary/10 bg-white px-4 text-sm font-semibold text-primary/40'
 
   return (
     <nav

@@ -1,5 +1,4 @@
 import { formatINR, formatDate } from '../../utils/helpers'
-import { ArrowRight, CalendarDays, Check, Printer } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import Button from '../../Components/UI/Button'
 import InvoiceReceipt from '../../Components/Invoice/InvoiceReceipt'
@@ -44,8 +43,7 @@ function PaymentSuccess() {
       <main className='mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 lg:px-8 print:hidden'>
         <section className={`${panelClass} p-6 sm:p-8`}>
           <div className='flex items-center gap-4'>
-            <span className='inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-sage text-primary'>
-              <Check size={28} strokeWidth={2.5} absoluteStrokeWidth />
+            <span className='inline-flex size-14 shrink-0 items-center justify-center rounded-lg bg-sage text-primary'>
             </span>
             <div>
               <h1 className='page-title'>Advance paid</h1>
@@ -56,7 +54,6 @@ function PaymentSuccess() {
                 advance received for {enquiry.propertyTitle}. Your home is
                 locked in for{' '}
                 <span className='inline-flex items-center gap-1 font-semibold text-primary'>
-                  <CalendarDays size={15} className='text-secondary' />
                   {formatDate(enquiry.moveInDate)}
                 </span>
                 .
@@ -64,7 +61,7 @@ function PaymentSuccess() {
             </div>
           </div>
 
-          <dl className='mt-6 space-y-3 rounded-2xl bg-background p-5 text-sm'>
+          <dl className='mt-6 space-y-3 rounded-lg bg-background p-5 text-sm'>
             <SummaryRow label='Payment method' value={paymentMethodLabel} />
             <SummaryRow
               label='Move-in date'
@@ -78,12 +75,10 @@ function PaymentSuccess() {
 
           <div className='mt-6 flex flex-wrap gap-3'>
             <Button onClick={() => window.print()}>
-              <Printer size={17} strokeWidth={2} absoluteStrokeWidth />
               Download invoice (PDF)
             </Button>
             <Button variant='outline' href={`/my-enquiries/${enquiry.id}`}>
               View enquiry details
-              <ArrowRight size={17} strokeWidth={2} absoluteStrokeWidth />
             </Button>
             <Button variant='sage' href='/properties'>
               Browse more homes

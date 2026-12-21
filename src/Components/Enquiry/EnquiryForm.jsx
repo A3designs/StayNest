@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { formatDate, getToday, ENQUIRY_STATUS, buildPropertySnapshot } from '../../utils/helpers'
 
 import { useNavigate } from 'react-router-dom'
-import { Send } from 'lucide-react'
 import Button from '../UI/Button'
 import FormField, { inputClass } from '../UI/FormField'
 
@@ -175,7 +174,6 @@ function EnquiryForm({ property, initialMoveIn = '' }) {
         </FormField>
 
         <Button type='submit' className='w-full'>
-          <Send size={17} strokeWidth={2} absoluteStrokeWidth />
           Send enquiry
         </Button>
       </form>

@@ -23,7 +23,7 @@ function PasswordField({ id, label, name, value, onChange, autoComplete }) {
           aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
           aria-pressed={isPasswordVisible}
           onClick={() => setIsPasswordVisible((previous) => !previous)}
-          className='absolute right-2 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-primary/70 transition hover:bg-sage/30 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+          className='absolute right-2 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-primary/70 transition hover:bg-sage hover:text-primary'
         >
           {isPasswordVisible ? <EyeOff size={19} /> : <Eye size={19} />}
         </button>

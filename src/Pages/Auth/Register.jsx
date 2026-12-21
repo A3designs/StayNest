@@ -10,8 +10,8 @@ import { useAppDispatch } from '../../store/store'
 import { register } from '../../store/user'
 
 const roleOptions = [
-  { value: 'tenant', label: 'I am looking for a home' },
-  { value: 'owner', label: 'I want to list a home' },
+  { value: 'user', label: 'User' },
+  { value: 'owner', label: 'Owner' },
 ]
 
 function Register() {
@@ -22,7 +22,7 @@ function Register() {
     email: '',
     phone: '',
     password: '',
-    role: 'tenant',
+    role: 'user',
   })
   const [errorMessage, setErrorMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -128,6 +128,7 @@ function Register() {
             <FormField id='register-role' label='Account type'>
               <Select
                 id='register-role'
+                name='role'
                 ariaLabel='Account type'
                 value={form.role}
                 options={roleOptions}
@@ -138,7 +139,7 @@ function Register() {
             {errorMessage && (
               <p
                 role='alert'
-                className='rounded-2xl bg-danger/10 px-4 py-3 text-sm font-semibold text-danger'
+                className='rounded-lg bg-danger/10 px-4 py-3 text-sm font-semibold text-danger'
               >
                 {errorMessage}
               </p>
@@ -153,7 +154,7 @@ function Register() {
             Already have an account?{' '}
             <Link
               to='/login'
-              className='font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+              className='font-semibold text-secondary underline-offset-4 hover:underline'
             >
               Log in
             </Link>

@@ -35,26 +35,25 @@ stop the server and empty the `properties`, `users`, `enquiries` and
 
 Nothing exists until you create it. `/owner/*` is restricted to **owner**
 accounts, so you need one owner account (to publish and accept) and one
-tenant account (to save, enquire and pay). With `npm run dev:full` running:
+user account (to save, enquire and pay). With `npm run dev:full` running:
 
 1. **Create an owner** — `/register`, fill in your details and choose
-   “I want to list a home”. You land on the owner dashboard. Log out via
-   the avatar → `/profile` → **Log out**.
-2. **Create a tenant** — `/register`, choose “I am looking for a home”.
-   Tenants are sent to the home page, and `/owner` bounces them back
-   home. Log out again.
+   **Owner**. You land on the owner dashboard. Log out via the avatar →
+   `/profile` → **Log out**.
+2. **Create a user** — `/register`, choose **User**. Users are sent to
+   the home page, and `/owner` bounces them back home. Log out again.
 3. **Publish a property** — log in as the owner → **Add property**. Add
    one or more photo URLs (“Add another photo”; Photo 1 is the cover)
    and submit. The listing shows on `/`, `/properties` and
    `/owner/properties`, with all photos in the property gallery.
-4. **Save to wishlist** — log in as the tenant and tap the heart on a
+4. **Save to wishlist** — log in as the user and tap the heart on a
    property card. The ids are stored on your user record in `db.json`
    and survive a refresh.
 5. **Send an enquiry** — open the property and submit the enquiry form.
    It appears under `/my-enquiries`.
 6. **Accept the enquiry** — log in as the owner → `/owner/enquiries` →
    open the enquiry → **Accept enquiry**.
-7. **Pay the advance** — log in as the tenant → `/my-enquiries` → **Pay
+7. **Pay the advance** — log in as the user → `/my-enquiries` → **Pay
    advance** → pay with UPI or card → confirmation page. **Download
    invoice** opens the print dialog to save the invoice as a PDF; the
    invoice is not shown on screen.
@@ -63,7 +62,7 @@ tenant account (to save, enquire and pay). With `npm run dev:full` running:
 
 **Route guards:** logged-out visits to `/wishlist`, `/my-enquiries*`,
 `/checkout/*`, `/payment-success`, `/profile` or `/owner/*` redirect to
-`/login`, then return to the requested page after logging in. Tenant
+`/login`, then return to the requested page after logging in. User
 accounts are redirected to `/` from `/owner/*`.
 
 Stack: React 19 + Vite + React Router + Tailwind CSS 4 + Lucide icons

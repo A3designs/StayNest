@@ -87,7 +87,7 @@ function Login() {
             {errorMessage && (
               <p
                 role='alert'
-                className='rounded-2xl bg-danger/10 px-4 py-3 text-sm font-semibold text-danger'
+                className='rounded-lg bg-danger/10 px-4 py-3 text-sm font-semibold text-danger'
               >
                 {errorMessage}
               </p>
@@ -102,7 +102,7 @@ function Login() {
             New to StayNest?{' '}
             <Link
               to='/register'
-              className='font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+              className='font-semibold text-secondary underline-offset-4 hover:underline'
             >
               Create an account
             </Link>

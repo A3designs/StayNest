@@ -35,11 +35,11 @@ function WishlistButton({ propertyId, propertyTitle }) {
           ? `Remove ${propertyTitle} from wishlist`
           : `Save ${propertyTitle} to wishlist`
       }
-      className={`pointer-events-auto absolute right-4 top-4 z-10 inline-flex size-11 items-center justify-center rounded-full shadow-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
-        isWishlisted
-          ? 'bg-sage text-primary'
-          : 'bg-white/95 text-primary/80 hover:bg-sage/40'
-      }`}
+      className={`pointer-events-auto absolute right-4 top-4 z-10 inline-flex size-11 items-center justify-center rounded-lg transition ${
+ isWishlisted
+ ? 'bg-sage text-primary'
+ : 'bg-white/95 text-primary/80 hover:bg-sage/40'
+ }`}
     >
       <Heart
         size={20}

@@ -2,16 +2,9 @@ import { useState } from 'react'
 import { formatINR, formatDate, ENQUIRY_STATUS } from '../../utils/helpers'
 
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import {
-  ArrowLeft,
-  CalendarRange,
-  Loader2,
-  MapPin,
-  Wallet,
-} from 'lucide-react'
 import Button from '../../Components/UI/Button'
 import FormField, { inputClass } from '../../Components/UI/FormField'
-import { panelClass } from '../../Components/UI/uiClasses'
+import { panelClass, pageContainerClass } from '../../Components/UI/uiClasses'
 import NotFound from './NotFound'
 
 import { useAppDispatch, useAppSelector } from '../../store/store'
@@ -86,10 +79,10 @@ function Checkout() {
   }
 
   const methodButtonClass = (isActive) =>
-    `inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+    `inline-flex min-h-11 flex-1 items-center justify-center rounded-lg px-4 text-sm font-semibold transition ${
       isActive
         ? 'bg-primary text-white'
-        : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
+        : 'border border-primary/15 bg-white text-primary hover:bg-sage'
     }`
 
   if (!enquiry || enquiry.userId !== currentUser?.id) {
@@ -138,12 +131,11 @@ function Checkout() {
   }
 
   return (
-    <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
+    <main className={`${pageContainerClass} py-8 sm:py-10`}>
       <Link
         to={`/my-enquiries/${enquiry.id}`}
-        className='inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-semibold text-secondary transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+        className='inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-secondary transition hover:text-primary'
       >
-        <ArrowLeft size={18} />
         Back to enquiry
       </Link>
 
@@ -274,13 +266,10 @@ function Checkout() {
               className='mt-8 w-full sm:w-auto'
             >
               {isProcessing ? (
-                <>
-                  <Loader2 size={18} strokeWidth={2} absoluteStrokeWidth className='animate-spin motion-reduce:animate-none' />
-                  Processing payment…
+                <>Processing payment…
                 </>
               ) : (
                 <>
-                  <Wallet size={18} strokeWidth={2} absoluteStrokeWidth />
                   Pay advance · {formatINR(advanceAmount)}
                 </>
               )}
@@ -290,16 +279,15 @@ function Checkout() {
         </section>
 
         <aside className='lg:col-span-1'>
-          <div className='overflow-hidden rounded-2xl border border-transparent bg-white shadow-panel lg:sticky lg:top-28'>
+          <div className='overflow-hidden rounded-lg border border-primary/10 bg-white shadow-panel lg:sticky lg:top-28'>
             <img
               src={enquiry.propertyImage}
               alt={enquiry.propertyTitle}
-              className='h-40 w-full object-cover outline -outline-offset-1 outline-black/10'
+              className='h-40 w-full object-cover border border-primary/10'
             />
             <div className='p-5'>
               <h2 className='font-bold text-primary'>{enquiry.propertyTitle}</h2>
               <p className='mt-1 flex items-center gap-1.5 text-sm text-primary/80'>
-                <MapPin size={15} className='shrink-0 text-secondary' />
                 {enquiry.propertyArea}, {enquiry.propertyCity}
               </p>
               <p className='mt-1 text-sm text-primary/80'>
@@ -307,7 +295,7 @@ function Checkout() {
                 {enquiry.occupants === 1 ? 'occupant' : 'occupants'}
               </p>
 
-              <dl className='mt-5 space-y-2 rounded-2xl bg-background p-4 text-sm text-primary/80'>
+              <dl className='mt-5 space-y-2 rounded-lg bg-background p-4 text-sm text-primary/80'>
                 <SummaryRow
                   label='Monthly rent'
                   value={formatINR(enquiry.rent)}
@@ -315,7 +303,6 @@ function Checkout() {
                 <SummaryRow
                   label={
                     <>
-                      <CalendarRange size={15} className='text-secondary' />
                       Agreement
                     </>
                   }
@@ -330,7 +317,7 @@ function Checkout() {
                 </p>
               </dl>
 
-              <div className='mt-4 flex items-center justify-between gap-3 rounded-2xl bg-sage/30 px-4 py-3'>
+              <div className='mt-4 flex items-center justify-between gap-3 rounded-lg bg-sage/30 px-4 py-3'>
                 <span className='text-sm font-semibold text-primary'>
                   Advance due today
                 </span>
