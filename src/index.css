@@ -2,8 +2,9 @@
 
 @theme {
   --color-primary: #1f3b5f;
-  --color-secondary: #527461;
-  --color-sage: #dbeafe;
+  --color-secondary: #2f7d5b;
+  --color-secondary-dark: #246047;
+  --color-sage: #e7f3ec;
   --color-background: #f7faff;
   --color-danger: #dc2626;
   --color-danger-dark: #b91c1c;
