@@ -1,3 +1,4 @@
+
 {
   "name": "staynest-server",
   "version": "1.0.0",
@@ -9,7 +10,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "json-server": "^0.17.4"
   }
