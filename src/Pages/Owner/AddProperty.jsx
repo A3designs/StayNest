@@ -7,14 +7,14 @@ import FormField, {
 } from '../../Components/Common/FormField'
 import Select from '../../Components/Common/Select'
 import { panelClass, pillClass } from '../../Components/Common/uiClasses'
-import { useAppDispatch, useAppSelector } from '../../store/store'
+import { useAppDispatch, useAppSelector } from '../../store/store.js'
 import {
   createProperty,
   selectLocalityOptions,
   selectNextPropertyId,
   selectPropertyById,
   updateProperty,
-} from '../../store/properties'
+} from '../../store/properties.js'
 
 const categoryOptions = [
   { value: 'Apartment', label: 'Apartment' },

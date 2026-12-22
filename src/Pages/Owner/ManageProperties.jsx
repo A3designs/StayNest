@@ -5,9 +5,8 @@ import ConfirmationModal from '../../Components/Common/ConfirmationModal'
 import EmptyState from '../../Components/Common/EmptyState'
 import { panelClass } from '../../Components/Common/uiClasses'
 import { formatINR, formatDate } from '../../utils/helpers'
-
-import { useAppDispatch, useAppSelector } from '../../store/store'
-import { removeProperty, selectAllProperties } from '../../store/properties'
+import { useAppDispatch, useAppSelector } from '../../store/store.js'
+import { removeProperty, selectAllProperties } from '../../store/properties.js'
 
 const categoryTabs = [
   { value: 'All', label: 'All properties' },

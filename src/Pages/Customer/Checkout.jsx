@@ -7,10 +7,12 @@ import FormField, { inputClass } from '../../Components/Common/FormField'
 import { panelClass, pageContainerClass } from '../../Components/Common/uiClasses'
 import NotFound from './NotFound'
 
-import { useAppDispatch, useAppSelector } from '../../store/store'
-import { selectEnquiryById } from '../../store/enquiries'
-import { payAdvance } from '../../store/payments'
-import { selectCurrentUser } from '../../store/user'
+import { useAppDispatch, useAppSelector } from '../../store/store.js'
+import { selectEnquiryById } from '../../store/enquiries.js'
+import { payAdvance } from '../../store/payments.js'
+import { selectCurrentUser } from '../../store/user.js'
+
+const makePaymentId = () => `pay-${Date.now()}`
 
 function SummaryRow({ label, value }) {
   return (
@@ -23,7 +25,6 @@ function SummaryRow({ label, value }) {
 
 function Checkout() {
   const navigate = useNavigate()
-  const dispatch = useAppDispatch()
   const { enquiryId } = useParams()
 
   const [paymentMethod, setPaymentMethod] = useState('upi')
@@ -36,6 +37,7 @@ function Checkout() {
   })
   const [isProcessing, setIsProcessing] = useState(false)
 
+  const dispatch = useAppDispatch()
   const currentUser = useAppSelector(selectCurrentUser)
   const enquiry = useAppSelector((state) =>
     selectEnquiryById(state, enquiryId),
@@ -62,20 +64,20 @@ function Checkout() {
   const handleSubmit = (event) => {
     event.preventDefault()
     setIsProcessing(true)
-    window.setTimeout(() => {
-      const payment = {
-        id: `pay-${Date.now()}`,
-        enquiryId: enquiry.id,
-        amount: advanceAmount,
-        method: paymentMethod,
-        paidAt: new Date().toISOString(),
-        ...(paymentMethod === 'upi'
-          ? { upiId: form.upiId }
-          : { last4: form.cardNumber.replace(/\D/g, '').slice(-4) }),
-      }
-      payAdvance(dispatch, payment)
-      navigate(`/payment-success?enquiryId=${enquiry.id}`, { replace: true })
-    }, 1200)
+
+    const payment = {
+      id: makePaymentId(),
+      enquiryId: enquiry.id,
+      amount: advanceAmount,
+      method: paymentMethod,
+      paidAt: new Date().toISOString(),
+      ...(paymentMethod === 'upi'
+        ? { upiId: form.upiId }
+        : { last4: form.cardNumber.replace(/\D/g, '').slice(-4) }),
+    }
+
+    payAdvance(dispatch, payment)
+    navigate(`/payment-success?enquiryId=${enquiry.id}`, { replace: true })
   }
 
   const methodButtonClass = (isActive) =>

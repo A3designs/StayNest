@@ -2,9 +2,9 @@ import Hero from '../../Components/Customer/Hero'
 import PropertyCard from '../../Components/Customer/PropertyCard'
 import Button from '../../Components/Common/Button'
 import EmptyState from '../../Components/Common/EmptyState'
-import { useAppSelector } from '../../store/store'
-import { selectAllProperties } from '../../store/properties'
 import { pageContainerClass } from '../../Components/Common/uiClasses'
+import { useAppSelector } from '../../store/store.js'
+import { selectAllProperties } from '../../store/properties.js'
 
 function Home() {
   const properties = useAppSelector(selectAllProperties)

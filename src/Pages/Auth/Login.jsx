@@ -5,8 +5,9 @@ import FormField, { inputClass } from '../../Components/Common/FormField'
 import PasswordField from './PasswordField'
 import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
 import { validateLoginForm } from '../../utils/helpers'
-import { useAppDispatch } from '../../store/store'
-import { login } from '../../store/user'
+import { authenticateUser } from '../../service/allAPI.js'
+import { useAppDispatch } from '../../store/store.js'
+import { userSet } from '../../store/user.js'
 
 function Login() {
   const navigate = useNavigate()
@@ -33,13 +34,16 @@ function Login() {
     setErrorMessage('')
     setIsSubmitting(true)
     try {
-      await login(dispatch, form.email, form.password)
+      const user = await authenticateUser(form.email, form.password)
+      dispatch(userSet(user))
       setIsSubmitting(false)
 
       const from = location.state?.from
       const destination = from
         ? `${from.pathname}${from.search ?? ''}${from.hash ?? ''}`
-        : '/'
+        : user.role === 'owner'
+          ? '/owner/dashboard'
+          : '/'
       navigate(destination, { replace: true })
     } catch (error) {
       setErrorMessage(error.message)

@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom'
-import { useAppSelector } from '../../store/store'
-import { selectCurrentUser } from '../../store/user'
+import { useAppSelector } from '../../store/store.js'
+import { selectCurrentUser } from '../../store/user.js'
 
 export function RequireLogin({ children }) {
   const currentUser = useAppSelector(selectCurrentUser)

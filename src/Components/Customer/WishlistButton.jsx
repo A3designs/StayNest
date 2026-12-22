@@ -1,15 +1,17 @@
 import { useNavigate } from 'react-router-dom'
 import { Heart } from 'lucide-react'
-import { useAppDispatch, useAppSelector } from '../../store/store'
-import { saveWishlist, selectSavedPropertyIds } from '../../store/wishlist'
-import { selectCurrentUser } from '../../store/user'
+import { useAppDispatch, useAppSelector } from '../../store/store.js'
+import { saveWishlist, selectSavedPropertyIds } from '../../store/wishlist.js'
+import { selectCurrentUser } from '../../store/user.js'
 
 function WishlistButton({ propertyId, propertyTitle }) {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const currentUser = useAppSelector(selectCurrentUser)
   const savedPropertyIds = useAppSelector(selectSavedPropertyIds)
-  const isWishlisted = savedPropertyIds.includes(propertyId)
+  const isWishlisted = savedPropertyIds.some(
+    (savedId) => String(savedId) === String(propertyId),
+  )
 
   const handleClick = (event) => {
     event.preventDefault()
@@ -19,7 +21,9 @@ function WishlistButton({ propertyId, propertyTitle }) {
       return
     }
     const nextSavedIds = isWishlisted
-      ? savedPropertyIds.filter((savedId) => savedId !== propertyId)
+      ? savedPropertyIds.filter(
+          (savedId) => String(savedId) !== String(propertyId),
+        )
       : [...savedPropertyIds, propertyId]
 
     saveWishlist(dispatch, currentUser, nextSavedIds)

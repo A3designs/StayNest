@@ -4,11 +4,10 @@ import Button from '../../Components/Common/Button'
 import FormField, { inputClass } from '../../Components/Common/FormField'
 import { panelClass, pageContainerClass } from '../../Components/Common/uiClasses'
 import { ENQUIRY_STATUS, getInitials } from '../../utils/helpers'
-
-import { useAppDispatch, useAppSelector } from '../../store/store'
-import { selectAllEnquiries } from '../../store/enquiries'
-import { selectSavedPropertyIds } from '../../store/wishlist'
-import { logout, saveProfile, selectCurrentUser } from '../../store/user'
+import { useAppDispatch, useAppSelector } from '../../store/store.js'
+import { selectAllEnquiries } from '../../store/enquiries.js'
+import { selectSavedPropertyIds } from '../../store/wishlist.js'
+import { logout, saveProfile, selectCurrentUser } from '../../store/user.js'
 
 function Profile() {
   const navigate = useNavigate()

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Heart, Menu, X } from 'lucide-react'
-import { useAppSelector } from '../../store/store'
-import { selectCurrentUser } from '../../store/user'
-import { selectSavedPropertyIds } from '../../store/wishlist'
+import { useAppSelector } from '../../store/store.js'
+import { selectCurrentUser } from '../../store/user.js'
+import { selectSavedPropertyIds } from '../../store/wishlist.js'
 import { pageContainerClass } from './uiClasses'
 
 function Header() {

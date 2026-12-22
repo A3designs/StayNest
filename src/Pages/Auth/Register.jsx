@@ -5,9 +5,14 @@ import FormField, { inputClass } from '../../Components/Common/FormField'
 import PasswordField from './PasswordField'
 import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
 import Select from '../../Components/Common/Select'
-import { validateRegisterForm } from '../../utils/helpers'
-import { useAppDispatch } from '../../store/store'
-import { register } from '../../store/user'
+import { normalizeEmail, validateRegisterForm } from '../../utils/helpers'
+import {
+  SERVER_OFF_MESSAGE,
+  getUserByEmail,
+  regUser,
+} from '../../service/allAPI.js'
+import { useAppDispatch } from '../../store/store.js'
+import { userSet } from '../../store/user.js'
 
 const roleOptions = [
   { value: 'user', label: 'User' },
@@ -44,10 +49,39 @@ function Register() {
     setErrorMessage('')
     setIsSubmitting(true)
     try {
-      const user = await register(dispatch, form)
+      const email = normalizeEmail(form.email)
+
+      let existingUsers
+      try {
+        existingUsers = await getUserByEmail(email)
+      } catch {
+        throw new Error(SERVER_OFF_MESSAGE)
+      }
+      if (Array.isArray(existingUsers) && existingUsers.length > 0) {
+        throw new Error(
+          'An account with this email already exists. Please log in.',
+        )
+      }
+
+      let response
+      try {
+        response = await regUser({
+          id: `user-${Date.now()}`,
+          name: form.name.trim(),
+          email,
+          phone: form.phone.trim(),
+          password: form.password,
+          role: form.role,
+          savedPropertyIds: [],
+        })
+      } catch {
+        throw new Error(SERVER_OFF_MESSAGE)
+      }
+
+      dispatch(userSet(response.data))
       setIsSubmitting(false)
 
-      navigate(user.role === 'owner' ? '/owner/dashboard' : '/')
+      navigate(form.role === 'owner' ? '/owner/dashboard' : '/')
     } catch (error) {
       setErrorMessage(error.message)
       setIsSubmitting(false)

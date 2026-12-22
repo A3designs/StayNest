@@ -4,10 +4,10 @@ import Button from '../../Components/Common/Button'
 import InvoiceReceipt from '../../Components/Customer/InvoiceReceipt'
 import { panelClass } from '../../Components/Common/uiClasses'
 import NotFound from './NotFound'
-import { useAppSelector } from '../../store/store'
-import { selectEnquiryById } from '../../store/enquiries'
-import { selectPaymentByEnquiryId } from '../../store/payments'
-import { selectCurrentUser } from '../../store/user'
+import { useAppSelector } from '../../store/store.js'
+import { selectEnquiryById } from '../../store/enquiries.js'
+import { selectPaymentByEnquiryId } from '../../store/payments.js'
+import { selectCurrentUser } from '../../store/user.js'
 
 function SummaryRow({ label, value }) {
   return (

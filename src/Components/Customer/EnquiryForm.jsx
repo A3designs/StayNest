@@ -5,9 +5,9 @@ import { useNavigate } from 'react-router-dom'
 import Button from '../Common/Button'
 import FormField, { inputClass } from '../Common/FormField'
 
-import { useAppDispatch, useAppSelector } from '../../store/store'
-import { createEnquiry } from '../../store/enquiries'
-import { selectCurrentUser } from '../../store/user'
+import { useAppDispatch, useAppSelector } from '../../store/store.js'
+import { createEnquiry } from '../../store/enquiries.js'
+import { selectCurrentUser } from '../../store/user.js'
 
 const today = getToday()
 

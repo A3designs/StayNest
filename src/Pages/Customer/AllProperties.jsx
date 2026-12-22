@@ -7,8 +7,8 @@ import EmptyState from '../../Components/Common/EmptyState'
 import Pagination from '../../Components/Common/Pagination'
 import { inputClass } from '../../Components/Common/FormField'
 import { pageContainerClass } from '../../Components/Common/uiClasses'
-import { useAppSelector } from '../../store/store'
-import { selectAllProperties } from '../../store/properties'
+import { useAppSelector } from '../../store/store.js'
+import { selectAllProperties } from '../../store/properties.js'
 
 const categories = ['All', 'Apartment', 'Villa', 'Room']
 const PAGE_SIZE = 6

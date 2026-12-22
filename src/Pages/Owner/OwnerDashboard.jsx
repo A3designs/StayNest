@@ -4,10 +4,9 @@ import { formatINR, formatDate, getToday, ENQUIRY_STATUS } from '../../utils/hel
 import Badge from '../../Components/Common/Badge'
 import StatusBadge from '../../Components/Common/StatusBadge'
 import { panelClass } from '../../Components/Common/uiClasses'
-
-import { useAppSelector } from '../../store/store'
-import { selectAllProperties } from '../../store/properties'
-import { selectAllEnquiries } from '../../store/enquiries'
+import { useAppSelector } from '../../store/store.js'
+import { selectAllProperties } from '../../store/properties.js'
+import { selectAllEnquiries } from '../../store/enquiries.js'
 
 function OwnerDashboard() {
   const properties = useAppSelector(selectAllProperties)

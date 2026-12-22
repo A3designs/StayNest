@@ -8,8 +8,8 @@ import WishlistButtonInline from '../../Components/Customer/WishlistButtonInline
 import Button from '../../Components/Common/Button'
 import { factTileClass, panelClass, pageContainerClass } from '../../Components/Common/uiClasses'
 import NotFound from './NotFound'
-import { useAppSelector } from '../../store/store'
-import { selectAllProperties, selectPropertyById } from '../../store/properties'
+import { useAppSelector } from '../../store/store.js'
+import { selectAllProperties, selectPropertyById } from '../../store/properties.js'
 
 function PropertyGallery({ images, title }) {
   const [selectedImage, setSelectedImage] = useState(0)

@@ -3,10 +3,10 @@ import PropertyCard from '../../Components/Customer/PropertyCard'
 import Button from '../../Components/Common/Button'
 import ConfirmationModal from '../../Components/Common/ConfirmationModal'
 import EmptyState from '../../Components/Common/EmptyState'
-import { useAppDispatch, useAppSelector } from '../../store/store'
-import { saveWishlist, selectWishlistedProperties } from '../../store/wishlist'
-import { selectCurrentUser } from '../../store/user'
 import { pageContainerClass } from '../../Components/Common/uiClasses'
+import { useAppDispatch, useAppSelector } from '../../store/store.js'
+import { saveWishlist, selectWishlistedProperties } from '../../store/wishlist.js'
+import { selectCurrentUser } from '../../store/user.js'
 
 function Wishlist() {
   const dispatch = useAppDispatch()

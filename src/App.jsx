@@ -21,9 +21,13 @@ import ManageProperties from './Pages/Owner/ManageProperties'
 import AddProperty from './Pages/Owner/AddProperty'
 import EnquiryDetails from './Pages/Owner/EnquiryDetails'
 import NotFound from './Pages/Customer/NotFound'
-import { useAppDispatch, useAppSelector, loadServerData } from './store/store'
-import { loadWishlist } from './store/wishlist'
-import { selectCurrentUser } from './store/user'
+import {
+  loadServerData,
+  useAppDispatch,
+  useAppSelector,
+} from './store/store.js'
+import { selectCurrentUser } from './store/user.js'
+import { loadWishlist } from './store/wishlist.js'
 
 const PRELOADER_DURATION_MS = 800
 

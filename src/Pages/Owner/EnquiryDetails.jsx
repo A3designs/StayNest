@@ -6,13 +6,12 @@ import EmptyState from '../../Components/Common/EmptyState'
 import StatusBadge from '../../Components/Common/StatusBadge'
 import { factTileClass, panelClass } from '../../Components/Common/uiClasses'
 import NotFound from '../Customer/NotFound'
-
-import { useAppDispatch, useAppSelector } from '../../store/store'
+import { useAppDispatch, useAppSelector } from '../../store/store.js'
 import {
   changeEnquiryStatus,
   selectAllEnquiries,
   selectEnquiryById,
-} from '../../store/enquiries'
+} from '../../store/enquiries.js'
 
 const STATUS_MESSAGES = {
   [ENQUIRY_STATUS.PENDING]:

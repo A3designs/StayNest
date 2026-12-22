@@ -9,14 +9,11 @@ import StatusBadge from '../../Components/Common/StatusBadge'
 import { factTileClass, panelClass, pageContainerClass } from '../../Components/Common/uiClasses'
 import NotFound from './NotFound'
 
-import { useAppDispatch, useAppSelector } from '../../store/store'
-import { selectPropertyById } from '../../store/properties'
-import {
-  changeEnquiryStatus,
-  selectEnquiryById,
-} from '../../store/enquiries'
-import { selectPaymentByEnquiryId } from '../../store/payments'
-import { selectCurrentUser } from '../../store/user'
+import { useAppDispatch, useAppSelector } from '../../store/store.js'
+import { selectPropertyById } from '../../store/properties.js'
+import { changeEnquiryStatus, selectEnquiryById } from '../../store/enquiries.js'
+import { selectPaymentByEnquiryId } from '../../store/payments.js'
+import { selectCurrentUser } from '../../store/user.js'
 
 const STATUS_MESSAGES = {
   [ENQUIRY_STATUS.PENDING]:
@@ -45,8 +42,8 @@ function FactTile({
 
 function CustomerEnquiryDetails() {
   const { id } = useParams()
-  const dispatch = useAppDispatch()
   const [isConfirmingWithdraw, setIsConfirmingWithdraw] = useState(false)
+  const dispatch = useAppDispatch()
   const currentUser = useAppSelector(selectCurrentUser)
   const enquiry = useAppSelector((state) => selectEnquiryById(state, id))
   const property = useAppSelector((state) =>
