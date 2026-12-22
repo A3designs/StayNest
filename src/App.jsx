@@ -49,9 +49,10 @@ function App() {
     <>
       <ScrollToTop />
       {showPreloader && <Preloader />}
-      {!hideHeader && <Header />}
+      {/* {!hideHeader && <Header />} */}
       <Routes>
-              <Route path='/' element={<Home />} />
+              <Route path='/' element={<Login />} />
+              <Route path='/home' element={<Home />} />
               <Route path='/properties' element={<AllProperties />} />
               <Route path='/properties/:id' element={<PropertyView />} />
               <Route path='/wishlist' element={<Wishlist />} />

@@ -1,6 +1,48 @@
 {
-  "users": [],
-  "owners": [],
+  "users": [
+    {
+      "name": "Amar Nadh",
+      "email": "amar@gmail.com",
+      "age": "20",
+      "phone": "8045231546",
+      "loc": "Edappally",
+      "password": "Amar",
+      "role": "user",
+      "id": 1
+    },
+    {
+      "name": "Kevin Thomas",
+      "email": "thomas@gmail.com",
+      "age": "19",
+      "phone": "6370421312",
+      "loc": "Kakkanad",
+      "password": "Kevin",
+      "role": "user",
+      "id": 2
+    }
+  ],
+  "owners": [
+    {
+      "name": "Anandhu P",
+      "email": "anandhu@pgmail.com",
+      "age": "25",
+      "phone": "7605403318",
+      "loc": "Kakkanad",
+      "password": "Anandhu",
+      "role": "owner",
+      "id": 1
+    },
+    {
+      "name": "Yaseen Ahmed",
+      "email": "ahmed@gmail.com",
+      "age": "26",
+      "phone": "8590427275",
+      "loc": "Edappally",
+      "password": "Yaseen",
+      "role": "owner",
+      "id": 2
+    }
+  ],
   "properties": [],
   "bookings": []
 }

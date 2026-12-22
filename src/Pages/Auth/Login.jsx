@@ -5,21 +5,30 @@ import FormField, { inputClass } from '../../Components/UI/FormField'
 import PasswordField from './PasswordField'
 import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
 import { dummyProperties } from '../../data/dummyProperties'
+import { loginOwner, loginUser } from '../../service/allAPI'
 
 function Login() {
   const navigate = useNavigate()
+  // declare state for form data
   const [form, setForm] = useState({ email: '', password: '' })
 
-  const handleChange = (event) => {
-    const { name, value } = event.target
-    setForm((previous) => ({ ...previous, [name]: value }))
-  }
-
-  const handleSubmit = (event) => {
+  // handle form submission for checking login details and navigate to dashboard if valid
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    // TODO(team): Authenticate against the auth API here,
-    // then navigate to the user's home/profile.
-    navigate('/')
+      const resOwn = await loginOwner(form)
+      const resUser = await loginUser(form)
+      resOwn.data.filter((owner) => {
+        if (owner.email === form.email && owner.password === form.password) {
+          localStorage.setItem('owner', JSON.stringify(owner))  
+          navigate(`/owner`)
+        }
+      })
+      resUser.data.filter((user) => {
+        if (user.email === form.email && user.password === form.password) {
+          localStorage.setItem('user', JSON.stringify(user))  
+          navigate(`/`)
+        }
+      })
   }
 
   return (
@@ -38,7 +47,7 @@ function Login() {
             Welcome back. Log in to manage your enquiries and wishlist.
           </p>
 
-          <form onSubmit={handleSubmit} className='mt-8 space-y-4'>
+          <form  className='mt-8 space-y-4'>
             <FormField id='login-email' label='Email'>
               <input
                 id='login-email'
@@ -46,8 +55,8 @@ function Login() {
                 type='email'
                 autoComplete='email'
                 required
+                onChange={e => setForm({ ...form, email: e.target.value })}
                 value={form.email}
-                onChange={handleChange}
                 placeholder='you@example.com'
                 className={inputClass}
               />
@@ -57,12 +66,14 @@ function Login() {
               id='login-password'
               label='Password'
               name='password'
+              required
+              placeholder='Create your password'
               value={form.password}
-              onChange={handleChange}
+              onChange={e => setForm({ ...form, password: e.target.value })}
               autoComplete='current-password'
             />
 
-            <Button type='submit' className='w-full'>
+            <Button onClick={(e)=>handleSubmit(e)} type='submit' className='w-full'>
               Log in
             </Button>
           </form>

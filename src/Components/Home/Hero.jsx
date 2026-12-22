@@ -29,6 +29,7 @@ function Hero() {
   }
 
   return (
+    
     <section className="relative overflow-hidden rounded-[2.5rem] bg-primary px-5 py-10 text-white shadow-xl sm:px-10 sm:py-14">
       <div
         aria-hidden="true"
