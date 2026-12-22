@@ -35,11 +35,11 @@
 
 @layer components {
   .page-title {
-    @apply text-3xl font-bold tracking-tight text-primary;
+    @apply text-2xl font-semibold text-primary;
     text-wrap: balance;
   }
   .section-title {
-    @apply text-2xl font-bold tracking-tight text-primary sm:text-3xl;
+    @apply text-2xl font-semibold text-primary;
     text-wrap: balance;
   }
 }
@@ -80,10 +80,10 @@
     animation: preloader-bar 0.8s ease-in-out forwards;
   }
   .modal-in {
-    animation: modal-in 0.35s cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: modal-in 0.2s ease both;
   }
   .drawer-in {
-    animation: drawer-in 0.4s cubic-bezier(0.32, 0.72, 0, 1) both;
+    animation: drawer-in 0.2s ease both;
   }
 }
 
