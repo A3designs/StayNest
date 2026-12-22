@@ -26,7 +26,7 @@ function Login() {
       resUser.data.filter((user) => {
         if (user.email === form.email && user.password === form.password) {
           localStorage.setItem('user', JSON.stringify(user))  
-          navigate(`/`)
+          navigate(`/home`)
         }
       })
   }

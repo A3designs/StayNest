@@ -33,7 +33,7 @@ function App() {
     pathname.startsWith('/checkout') ||
     pathname === '/login' ||
     pathname === '/register'
-  const hideHeader = pathname === '/login' || pathname === '/register'
+  const hideHeader = pathname === '/login' || pathname === '/register' || pathname === '/'
 
   const [showPreloader, setShowPreloader] = useState(true)
 
@@ -49,7 +49,7 @@ function App() {
     <>
       <ScrollToTop />
       {showPreloader && <Preloader />}
-      {/* {!hideHeader && <Header />} */}
+      {!hideHeader && <Header />}
       <Routes>
               <Route path='/' element={<Login />} />
               <Route path='/home' element={<Home />} />
