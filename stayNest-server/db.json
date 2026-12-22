@@ -41,6 +41,16 @@
       "password": "Yaseen",
       "role": "owner",
       "id": 2
+    },
+    {
+      "name": "Anu KS",
+      "email": "anu@gmail.com",
+      "age": "23",
+      "phone": "9947810253",
+      "loc": "Kakkanad",
+      "password": "Anu",
+      "role": "owner",
+      "id": 3
     }
   ],
   "properties": [],
