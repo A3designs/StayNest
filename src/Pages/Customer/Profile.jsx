@@ -21,13 +21,17 @@ function getInitials(name) {
  .join('')
 }
 
+const userDetails = JSON.parse(localStorage.getItem('owner' || 'user'))
+console.log(userDetails)
+
 function Profile() {
  // One state object for the text fields; locality chips stay separate
  // because they toggle an array.
  const [form, setForm] = useState({
- name: demoUser.name,
- email: demoUser.email,
- phone: demoUser.phone,
+ name: userDetails.name,
+ email: userDetails.email,
+ phone: userDetails.phone,
+
  })
  const [preferredLocalities, setPreferredLocalities] = useState([])
  const [isSaved, setIsSaved] = useState(false)
@@ -93,11 +97,11 @@ function Profile() {
  <div className='space-y-6 lg:col-span-1'>
  <section className={`${panelClass} p-6 text-center`}>
  <span className='mx-auto inline-flex size-20 items-center justify-center rounded-md bg-sage text-2xl font-bold text-primary'>
- {getInitials(demoUser.name)}
+ {getInitials(userDetails.name)}
  </span>
- <h2 className='mt-4 text-xl font-bold text-primary'>{demoUser.name}</h2>
- <p className='mt-1 break-all text-sm text-primary/80'>{demoUser.email}</p>
- <p className='mt-0.5 text-sm text-primary/80'>{demoUser.phone}</p>
+ <h2 className='mt-4 text-xl font-bold text-primary'>{userDetails.name}</h2>
+ <p className='mt-1 break-all text-sm text-primary/80'>{userDetails.email}</p>
+ <p className='mt-0.5 text-sm text-primary/80'>{userDetails.phone}</p>
  </section>
 
  <section className='space-y-3'>
