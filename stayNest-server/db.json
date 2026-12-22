@@ -1,24 +1,34 @@
 {
   "users": [
     {
-      "name": "Amar Nadh",
-      "email": "amar@gmail.com",
+      "name": "Akhil OP",
+      "email": "akhil@gmail.com",
       "age": "20",
-      "phone": "8045231546",
-      "loc": "Edappally",
-      "password": "Amar",
+      "phone": "9966775588",
+      "loc": "Kottayam",
+      "password": "akhil",
       "role": "user",
-      "id": 1
+      "prefferedLocation": [
+        "Kalloor",
+        "Edappally"
+      ],
+      "id": 3
     },
     {
-      "name": "Kevin Thomas",
-      "email": "thomas@gmail.com",
-      "age": "19",
-      "phone": "6370421312",
-      "loc": "Kakkanad",
-      "password": "Kevin",
+      "name": "Amar Nadh",
+      "email": "amar@gmail.com",
+      "age": "25",
+      "phone": "7615230880",
+      "loc": "Kannur",
+      "password": "Amar",
       "role": "user",
-      "id": 2
+      "prefferedLocation": [
+        "Kalloor",
+        "Kakkanad",
+        "Vyttilla",
+        "Fort Kochi"
+      ],
+      "id": 4
     }
   ],
   "owners": [
@@ -51,8 +61,98 @@
       "password": "Anu",
       "role": "owner",
       "id": 3
+    },
+    {
+      "name": "ss",
+      "email": "sas@gmsil.com",
+      "age": "22",
+      "phone": "2222122212",
+      "loc": "qw",
+      "password": "www",
+      "role": "owner",
+      "prefferedLocation": [
+        null
+      ],
+      "id": 4
     }
   ],
-  "properties": [],
+  "properties": [
+    {
+      "title": "Puravenkara flat 3 BHK",
+      "category": "Apartment",
+      "ownerId": 1,
+      "configuration": "3 BHK",
+      "locality": "Kakkanad",
+      "furnishing": "Fully Furnished",
+      "rent": "4000",
+      "deposit": "10000",
+      "agreementPeriod": "12",
+      "availableFrom": "2027-01-01",
+      "bedrooms": "3",
+      "bathrooms": "2",
+      "maxOccupants": "6",
+      "areaSqft": "1182",
+      "amenities": [
+        "WiFi",
+        "Parking",
+        "Lift",
+        "Power Backup",
+        "Balcony",
+        "Security"
+      ],
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDhFqfXGKAwjnPfIFUTee0e6LauJ9q3StqCfA8QA1usaDmBeTmN1WbDmnLt8jwf3V03nnpxdiifS5TFcgfF1DflpcMDyztDtHEwCrjW1cd1FlPSn4FGy10nzsXvpLONSM2bGXKdrw3rAY/s1920/cute-modern-home.jpg",
+      "description": "near by metro,pumb",
+      "id": 1
+    },
+    {
+      "title": "RaniVash Villa INFOPARK",
+      "category": "Villa",
+      "ownerId": 1,
+      "configuration": "2 BHK",
+      "locality": "Kakkanad",
+      "furnishing": "Semi Furnished",
+      "rent": "4000",
+      "deposit": "8000",
+      "agreementPeriod": "6",
+      "availableFrom": "2026-12-30",
+      "bedrooms": "2",
+      "bathrooms": "1",
+      "maxOccupants": "4",
+      "areaSqft": "900",
+      "amenities": [
+        "WiFi",
+        "Balcony",
+        "Parking",
+        "Lift"
+      ],
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5rueTjI_zv5mLZN6jNBpTLkXMX-PTm4E-NtKmLS8CWg&s=10",
+      "description": "2 BHK Near by metro and infopark",
+      "id": 2
+    },
+    {
+      "title": "Cochin Gents Hostel Kakkanad",
+      "category": "Room",
+      "ownerId": 1,
+      "configuration": "Single Room",
+      "locality": "Kakkanad",
+      "furnishing": "Unfurnished",
+      "rent": "4000",
+      "deposit": "20000",
+      "agreementPeriod": "6",
+      "availableFrom": "2026-12-31",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "maxOccupants": "3",
+      "areaSqft": "1000",
+      "amenities": [
+        "WiFi",
+        "Parking",
+        "Balcony"
+      ],
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXHY2U6JgWLl3h8OAP0g_IboKqVSElnwFAgY42GpUJFQ&s=10",
+      "description": "Single room with nice facilities",
+      "id": 3
+    }
+  ],
   "bookings": []
 }

@@ -61,6 +61,7 @@ function App() {
  <Route path='/checkout/:enquiryId' element={<Checkout />} />
  <Route path='/payment-success' element={<PaymentSuccess />} />
  <Route path='/profile' element={<Profile />} />
+ <Route path='/profile' element={<Profile owner/>} />
  <Route path='/login' element={<Login />} />
  <Route path='/register' element={<Register />} />
  <Route path='/owner' element={<OwnerLayout />}>
