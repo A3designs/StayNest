@@ -29,3 +29,8 @@ export const regProperty = async (propertyDetails)=>{
 export const getProperty=async(ownerId)=>{
     return await apiService('GET',`/properties?ownerId=${ownerId}`,{})
 }
+
+// user Home page display the all type of property
+export const getAllProperty = async (propertyDetails)=>{
+    return await apiService('GET','/properties',{})    
+}

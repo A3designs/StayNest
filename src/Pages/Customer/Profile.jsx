@@ -1,12 +1,18 @@
 
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Heart, MailSearch, Wallet } from 'lucide-react'
+import Button from '../../Components/UI/Button'
 
 function Profile({ owner }) {
-
+    const navigate= useNavigate()
     const user = JSON.parse(localStorage.getItem('logby'))
     console.log(user)
     const name = user?.name?.trim().split(/\s+/).slice(0, 2).map((word) => word[0].toUpperCase()).join("")
+
+    const logOut= ()=>{
+        localStorage.setItem("logby",JSON.stringify(""))
+        navigate('/')
+    }
 
     return (
         <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -73,6 +79,9 @@ function Profile({ owner }) {
                                 <ArrowRight size={17} className="text-secondary transition group-hover:translate-x-0.5" />
                             </Link>
 
+                            <Button onClick={(e)=>logOut()} className='btn-primary hover:bg-white hover:shadow-sm hover:text-red-700 w-full'>Logout</Button>
+                            
+
                         </section>
                     ) : (  
                         // logined by owner then show this section
@@ -89,6 +98,8 @@ function Profile({ owner }) {
                                 <span className="font-bold text-primary">5</span>
                                 <ArrowRight size={17} className="text-secondary transition group-hover:translate-x-0.5" />
                             </Link>
+
+                            
 
                             <Link
                                 to="/wishlist"
@@ -113,6 +124,9 @@ function Profile({ owner }) {
                                 <span className="font-bold text-primary">2</span>
                                 <ArrowRight size={17} className="text-secondary transition group-hover:translate-x-0.5" />
                             </Link>
+                            
+                            <Button onClick={(e)=>logOut()} className='btn-primary hover:bg-white hover:shadow-sm hover:text-red-700 w-full'>Logout</Button>
+                            
 
                         </section>
                     )}
