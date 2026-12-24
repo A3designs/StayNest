@@ -152,6 +152,33 @@
       "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXHY2U6JgWLl3h8OAP0g_IboKqVSElnwFAgY42GpUJFQ&s=10",
       "description": "Single room with nice facilities",
       "id": 3
+    },
+    {
+      "title": "GilGal Villa",
+      "category": "Villa",
+      "ownerId": 3,
+      "configuration": "2 BHK",
+      "locality": "Aluva",
+      "furnishing": "Fully Furnished",
+      "rent": "6000",
+      "deposit": "12000",
+      "agreementPeriod": "12",
+      "availableFrom": "2027-01-04",
+      "bedrooms": "3",
+      "bathrooms": "2",
+      "maxOccupants": "6",
+      "areaSqft": "1100",
+      "amenities": [
+        "WiFi",
+        "Garden",
+        "Balcony",
+        "Power Backup",
+        "Parking",
+        "Modular Kitchen"
+      ],
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx7MPOtFdB4APl_-ESuRRx61GxuCfi45DYEzd12q0LGw&s=10",
+      "description": "A spacious, fully furnished 1,100 sq. ft. villa available for rent in a prime location in Aluva. Ideal for families or a group of up to 6 occupants, offering comfortable living with easy access to major transit hubs.",
+      "id": 4
     }
   ],
   "bookings": []
