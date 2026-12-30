@@ -1,10 +1,24 @@
 
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Heart, House } from 'lucide-react'
+import { useDispatch, useSelector } from 'react-redux'
+import { getUserWishlist } from '../../service/allAPI'
+import { setWishlist } from '../../Redux/Slice/wishlistSlice'
 
 function Header() {
+  const dispatch = useDispatch()
   const user = JSON.parse(localStorage.getItem('logby'))
+  const userId = user.id
+  const { wishlist } = useSelector((state) => state.wishlistReducer)
+  const wishlistCount = wishlist.length
   const name = user?.name?.trim().split(/\s+/) .slice(0, 2) .map((word) => word[0].toUpperCase()).join("")
+
+  useEffect(() => {
+    getUserWishlist(userId).then((result) => {
+      dispatch(setWishlist(result.data))
+    })
+  }, [dispatch, userId])
   
   return (
     <div className="sticky top-0 z-50 print:hidden sm:px-4 sm:pt-3">
@@ -77,10 +91,20 @@ function Header() {
 
           <Link
             to="/wishlist"
-            aria-label="Wishlist"
+            aria-label={`Wishlist, ${wishlistCount} saved`}
             className="inline-flex size-11 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <Heart size={20} />
+            <span className="relative inline-flex">
+              <Heart size={20} />
+              {wishlistCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-2 -top-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sage px-1 text-[10px] font-bold leading-none text-primary ring-2 ring-primary"
+                >
+                  {wishlistCount}
+                </span>
+              )}
+            </span>
           </Link>
 
           <Link
@@ -96,10 +120,20 @@ function Header() {
         {/* Mobile Wishlist */}
         <Link
           to="/wishlist"
-          aria-label="Wishlist"
+          aria-label={`Wishlist, ${wishlistCount} saved`}
           className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-white/80 hover:bg-white/10 hover:text-white lg:hidden"
         >
-          <Heart size={20} />
+          <span className="relative inline-flex">
+            <Heart size={20} />
+            {wishlistCount > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute -right-2 -top-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sage px-1 text-[10px] font-bold leading-none text-primary ring-2 ring-primary"
+              >
+                {wishlistCount}
+              </span>
+            )}
+          </span>
         </Link>
 
       </header>

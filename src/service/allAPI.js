@@ -31,6 +31,19 @@ export const getProperty=async(ownerId)=>{
 }
 
 // user Home page display the all type of property
-export const getAllProperty = async (propertyDetails)=>{
+export const getAllProperty = async ()=>{
     return await apiService('GET','/properties',{})    
+}
+
+// wishlist api calls
+export const getUserWishlist = async (userId)=>{
+    return await apiService('GET',`/wishlist?userId=${userId}`,{})
+}
+
+export const saveWishlistItem = async (wishlistItem)=>{
+    return await apiService('POST','/wishlist',wishlistItem)
+}
+
+export const deleteWishlistItem = async (wishlistId)=>{
+    return await apiService('DELETE',`/wishlist/${wishlistId}`,{})
 }

@@ -29,6 +29,19 @@
         "Fort Kochi"
       ],
       "id": 4
+    },
+    {
+      "name": "Amal",
+      "email": "amal@gmail.com",
+      "age": "22",
+      "phone": "9876543210",
+      "loc": "Kakkanad",
+      "password": "asdfasdf",
+      "role": "user",
+      "prefferedLocation": [
+        "Kakkanad"
+      ],
+      "id": 5
     }
   ],
   "owners": [
@@ -232,5 +245,6 @@
       "id": 6
     }
   ],
-  "bookings": []
+  "bookings": [],
+  "wishlist": []
 }

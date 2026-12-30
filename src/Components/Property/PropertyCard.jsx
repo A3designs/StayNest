@@ -1,17 +1,18 @@
 
 import { Link } from 'react-router-dom'
-import { Bath, BedDouble, List, MapPin, Ruler, Star, } from 'lucide-react'
+import { Bath, BedDouble, MapPin, Ruler } from 'lucide-react'
 import WishlistButton from './WishlistButton'
 import Badge from '../UI/Badge'
-import { getAllProperty } from '../../service/allAPI'
 import { useEffect, useMemo, useState } from 'react'
 import Button from '../UI/Button'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchProperty } from '../../Redux/Slice/propertySlice'
 
-function PropertyCard({ loc }) {
-
-    const [location, setLocation] = useState([])
+function PropertyCard({ loc, wishlistIds }) {
+    const [location] = useState(() => {
+        const user = JSON.parse(localStorage.getItem("logby"))
+        return user.prefferedLocation || []
+    })
     const dispatch = useDispatch()
 
     // fetch property details from propertySlice
@@ -19,28 +20,26 @@ function PropertyCard({ loc }) {
 
     // filter user clicked in my preffered location
     const result = useMemo(() => {
+        if (wishlistIds) {
+            return allProperty.filter(item => wishlistIds.includes(item.id))
+        }
         if (loc) {
             return allProperty.filter(item => location.includes(item.locality))
         }
         return allProperty
-    }, [allProperty, location, loc])
+    }, [allProperty, location, loc, wishlistIds])
 
     useEffect(() => {
         dispatch(fetchProperty())
-    }, [])
+    }, [dispatch])
 
-    // get login details from localstorage
-    useEffect(() => {
-        const user = JSON.parse(localStorage.getItem("logby"))
-        setLocation(user?.prefferedLocation || [])
-    }, [])
     return (
         <>
-            {result.map((item) => (<div className="group relative overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition hover:shadow-md">
+            {result.map((item) => (<div key={item.id} className="group relative overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition hover:shadow-md">
 
                 <Link
-                    to="/properties/1"
-                    aria-label="View Modern 2BHK Apartment"
+                    to={`/properties/${item.id}`}
+                    aria-label={`View ${item.title}`}
                     className="absolute inset-0 z-0 rounded-xl"
                 />
 
@@ -49,7 +48,7 @@ function PropertyCard({ loc }) {
 
                     <img
                         src={item.imageUrl}
-                        alt="Modern 2BHK Apartment"
+                        alt={item.title}
                         className="h-full w-full object-cover"
                     />
 
@@ -58,8 +57,8 @@ function PropertyCard({ loc }) {
                     </Badge>
 
                     <WishlistButton
-                        propertyId="1"
-                        propertyTitle="Modern 2BHK Apartment"
+                        propertyId={item.id}
+                        propertyTitle={item.title}
                     />
 
                 </div>
