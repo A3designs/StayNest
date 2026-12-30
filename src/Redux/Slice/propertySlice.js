@@ -27,7 +27,17 @@ const propertySlice = createSlice({
 
         showAllProperty: (state) => {
             state.allProperty = state.filterProperty
-        }
+        },
+        
+        searchProperty:(state,action)=>{
+        state.allProperty=state.filterProperty.filter(item=>item.title.toLowerCase().includes(action.payload))
+        },
+        searchCategory:(state,action)=>{
+        state.allProperty=state.filterProperty.filter(item=>item.category.toLowerCase().includes(action.payload))
+        },
+        filterAmount:(state,action)=>{
+        state.allProperty=state.filterProperty.filter(item=>Number(item.rent).toLowerCase()<= Number(action.payload))
+        },
     },
 
     extraReducers: (builder) => {
@@ -38,5 +48,5 @@ const propertySlice = createSlice({
     }
 })
 
-export const { filterProperty, showAllProperty } = propertySlice.actions
+export const { filterProperty, showAllProperty, searchProperty ,searchCategory , filterAmount } = propertySlice.actions
 export default propertySlice.reducer
