@@ -7,8 +7,9 @@ import PasswordField from './PasswordField'
 import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
 import Select from '../../Components/UI/Select'
 import { dummyProperties } from '../../data/dummyProperties'
-import { regOwner, regUser } from '../../service/allAPI'
+import { loginOwner, loginUser, regOwner, regUser } from '../../service/allAPI'
 import { toast } from 'react-toastify'
+
 
 const roleOptions = [
     { value: '', label: 'Select account type' },
@@ -50,10 +51,8 @@ function Register() {
         }
 
         setForm({
-            ...form,
-            prefferedLocation: [
-                ...form.prefferedLocation,
-                location
+            ...form, prefferedLocation: [
+                ...form.prefferedLocation, location
             ]
         })
 
@@ -83,37 +82,47 @@ function Register() {
                 toast.warning('You must be at least 18 years old')
                 return
             }
+            const resUser = await loginUser(form)
+            const resOwn = await loginOwner(form)
+            const allUsers = [
+                ...(resOwn.data || []),
+                ...(resUser.data || [])
+            ]
+            const emailExists = allUsers.some(
+                item => item.email?.toLowerCase() === email.trim().toLowerCase()
+            )
 
+            if (emailExists) {
+                toast.error('Email already exists. Please login.')
+                return
+            }
             if (role === 'user') {
+                    const response = await regUser(form)
+                    if (response.status === 201) {
+                        toast.success('User Account created')
 
-                const response = await regUser(form)
+                        setTimeout(() => {
+                            navigate('/login')
+                        }, 2000)
 
-                if (response.status === 201) {
-                    toast.success('User Account created')
-
-                    setTimeout(() => {
-                        navigate('/login')
-                    }, 2000)
-
-                } else {
-                    toast.warning(response.error)
-                }
+                    } else {
+                        toast.warning(response.error)
+                    }
+              
 
             } else if (role === 'owner') {
+                    
+                    const response = await regOwner(form)
+                    if (response.status === 201) {
+                        toast.success('Owner Account created')
 
-                const response = await regOwner(form)
+                        setTimeout(() => {
+                            navigate('/login')
+                        }, 2000)
 
-                if (response.status === 201) {
-                    toast.success('Owner Account created')
-
-                    setTimeout(() => {
-                        navigate('/login')
-                    }, 2000)
-
-                } else {
-                    toast.warning(response.error)
-                }
-
+                    } else {
+                        toast.warning(response.error)
+                    }
             }
 
         } else {
@@ -145,7 +154,7 @@ function Register() {
                     </p>
 
                     <form
-                        
+
                         className='mt-8 space-y-4'
                     >
 
@@ -382,7 +391,7 @@ function Register() {
                         <Button
                             type='submit'
                             className='w-full'
-                            onClick={(e)=>handleSubmit(e)}
+                            onClick={(e) => handleSubmit(e)}
                         >
                             Create account
                         </Button>

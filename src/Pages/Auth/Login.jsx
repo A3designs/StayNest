@@ -6,6 +6,8 @@ import PasswordField from './PasswordField'
 import AuthShowcase, { AuthMobileBrand } from './AuthShowcase'
 import { dummyProperties } from '../../data/dummyProperties'
 import { loginOwner, loginUser } from '../../service/allAPI'
+import { toast } from 'react-toastify'
+
 
 function Login() {
     const navigate = useNavigate()
@@ -17,18 +19,30 @@ function Login() {
         event.preventDefault()
         const resOwn = await loginOwner(form)
         const resUser = await loginUser(form)
-        resOwn.data.filter((owner) => {
-            if (owner.email === form.email && owner.password === form.password) {
-                localStorage.setItem('logby', JSON.stringify(owner))
-                navigate(`/owner`)
-            }
-        })
-        resUser.data.filter((user) => {
-            if (user.email === form.email && user.password === form.password) {
-                localStorage.setItem('logby', JSON.stringify(user))
-                navigate(`/home`)
-            }
-        })
+
+        const owner = resOwn.data.find(
+            (item) =>
+                item.email === form.email &&
+                item.password === form.password
+        )
+
+        const user = resUser.data.find(
+            (item) =>
+                item.email === form.email &&
+                item.password === form.password
+        )
+
+        if (owner) {
+            localStorage.setItem('logby', JSON.stringify(owner))
+            navigate('/owner')
+        }
+        else if (user) {
+            localStorage.setItem('logby', JSON.stringify(user))
+            navigate('/home')
+        }
+        else {
+            toast.error('Incorrect username or password. Please try again!')
+        }
     }
 
     return (
