@@ -1,11 +1,13 @@
 
 import { Link } from 'react-router-dom'
-import { CalendarDays, MapPin, Search, Tag } from 'lucide-react'
+import { CalendarDays, MapPin, RefreshCcw, Search, Tag } from 'lucide-react'
 import { inputClass, labelClass } from '../UI/FormField'
 import { getToday } from '../../utils/format'
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { filterProperty, showAllProperty } from '../../Redux/Slice/propertySlice'
+import { filterAmount, filterProperty, searchCategory, searchLocation, searchProperty, showAllProperty, } from '../../Redux/Slice/propertySlice'
+import { BiRupee } from 'react-icons/bi'
+
 
 const today = getToday()
 
@@ -15,6 +17,11 @@ function Hero() {
 
     const [selectedCity, setSelectedCity] = useState('')
     const [cities, setCities] = useState([])
+    const [searchForm, setSearchForm] = useState({
+        location: '',
+        propertyType: '',
+        rentAmount: ''
+    })
 
     const dispatch = useDispatch()
 
@@ -31,6 +38,15 @@ function Hero() {
 
     const handleShowAll = () => {
         setSelectedCity('')
+        dispatch(showAllProperty())
+    }
+
+    const handleRefresh = () => {
+        setSearchForm({
+            location: '',
+            propertyType: '',
+            rentAmount: ''
+        })
         dispatch(showAllProperty())
     }
 
@@ -62,6 +78,7 @@ function Hero() {
 
             <div className="relative mx-auto mt-10 grid max-w-4xl gap-3 rounded-lg bg-white p-4 shadow-sm md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-end">
 
+                
                 <div>
                     <label className={labelClass}>
                         Location
@@ -75,7 +92,13 @@ function Hero() {
 
                         <input
                             type="text"
+                            name="location"
+                            value={searchForm.location}
                             placeholder="City or area"
+                            onChange={e => {
+                                setSearchForm({ ...searchForm, location: e.target.value })
+                                dispatch(searchLocation(e.target.value.toLowerCase()))
+                            }}
                             className={heroInputClass}
                         />
                     </div>
@@ -92,41 +115,56 @@ function Hero() {
                             className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary"
                         />
 
-                        <select className={heroInputClass}>
-                            <option>Any type</option>
-                            <option>Apartment</option>
-                            <option>Villa</option>
-                            <option>Room</option>
+                        <select
+                            name="propertyType"
+                            value={searchForm.propertyType}
+                            className={heroInputClass}
+                            onChange={e => {
+                                setSearchForm({ ...searchForm, propertyType: e.target.value })
+                                dispatch(searchCategory(e.target.value.toLowerCase()))
+                            }}
+                        >
+                            <option value="" disabled>Any type</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Room">Room</option>
                         </select>
                     </div>
                 </div>
 
                 <div>
                     <label className={labelClass}>
-                        Move-in date
+                        Rent Amount {">"}
                     </label>
 
                     <div className="relative">
-                        <CalendarDays
+                        <BiRupee
                             size={18}
                             className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary"
                         />
 
                         <input
-                            type="date"
-                            min={today}
+                            type="number"
+                            name="rentAmount"
+                            value={searchForm.rentAmount}
+                            placeholder="Amount"
+                            onChange={e => {
+                                setSearchForm({ ...searchForm, rentAmount: e.target.value })
+                                dispatch(filterAmount(e.target.value))
+                            }}
                             className={heroInputClass}
                         />
                     </div>
                 </div>
-
                 <button
                     type="button"
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-white transition duration-150 hover:bg-secondary"
+                    onClick={handleRefresh}
                 >
-                    <Search size={18} />
-                    Search
+                    <RefreshCcw size={18} />
+                    Refresh
                 </button>
+
 
             </div>
 
@@ -139,11 +177,10 @@ function Hero() {
                         key={city}
                         to="#"
                         onClick={(e) => handleCityClick(e, city)}
-                        className={`inline-flex min-h-11 items-center rounded-md border px-4 font-medium transition ${
-                            selectedCity === city
-                                ? 'border-sage bg-sage text-primary'
-                                : 'border-white/20 text-white hover:bg-white/10'
-                        }`}
+                        className={`inline-flex min-h-11 items-center rounded-md border px-4 font-medium transition ${selectedCity === city
+                            ? 'border-sage bg-sage text-primary'
+                            : 'border-white/20 text-white hover:bg-white/10'
+                            }`}
                     >
                         {city}
                     </Link>
@@ -152,11 +189,10 @@ function Hero() {
                 <button
                     type="button"
                     onClick={handleShowAll}
-                    className={`inline-flex min-h-11 items-center rounded-md border px-4 font-medium transition ${
-                        selectedCity === ''
-                            ? 'border-sage bg-sage text-primary'
-                            : 'border-white/20 text-white hover:bg-white/10'
-                    }`}
+                    className={`inline-flex min-h-11 items-center rounded-md border px-4 font-medium transition ${selectedCity === ''
+                        ? 'border-sage bg-sage text-primary'
+                        : 'border-white/20 text-white hover:bg-white/10'
+                        }`}
                 >
                     Show All
                 </button>
