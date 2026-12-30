@@ -5,7 +5,7 @@ import { Heart, House } from 'lucide-react'
 function Header() {
   const user = JSON.parse(localStorage.getItem('logby'))
   const name = user?.name?.trim().split(/\s+/) .slice(0, 2) .map((word) => word[0].toUpperCase()).join("")
-  console.log(name)
+  
   return (
     <div className="sticky top-0 z-50 print:hidden sm:px-4 sm:pt-3">
 

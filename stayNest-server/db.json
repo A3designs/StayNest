@@ -25,7 +25,7 @@
       "prefferedLocation": [
         "Kalloor",
         "Kakkanad",
-        "Vyttilla",
+        "Vyttila",
         "Fort Kochi"
       ],
       "id": 4
@@ -154,31 +154,82 @@
       "id": 3
     },
     {
-      "title": "GilGal Villa",
+      "title": "Rani's Villa",
+      "category": "Villa",
+      "ownerId": 1,
+      "configuration": "3 BHK",
+      "locality": "Edappally",
+      "furnishing": "Fully Furnished",
+      "rent": "8000",
+      "deposit": "15000",
+      "agreementPeriod": "12",
+      "availableFrom": "2026-12-31",
+      "bedrooms": "3",
+      "bathrooms": "2",
+      "maxOccupants": "7",
+      "areaSqft": "1151",
+      "amenities": [
+        "WiFi",
+        "Parking",
+        "Lift",
+        "Pool",
+        "Power Backup",
+        "Security",
+        "Balcony",
+        "Garden",
+        "Modular Kitchen"
+      ],
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQyXB0Eo6OSBDDK3hBYdnpvAjtK1vzKut7nneAyh_aE0WgbhkKKmrqO2I&s=10",
+      "description": "This is new villa, the place is very peace and calm. neatness is very important",
+      "id": 4
+    },
+    {
+      "title": "Anu's HOME STAY",
+      "category": "Room",
+      "ownerId": 3,
+      "configuration": "1 BHK",
+      "locality": "Kakkanad",
+      "furnishing": "Unfurnished",
+      "rent": "3500",
+      "deposit": "3000",
+      "agreementPeriod": "6",
+      "availableFrom": "2027-01-22",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "maxOccupants": "3",
+      "areaSqft": "500",
+      "amenities": [
+        "WiFi",
+        "Modular Kitchen"
+      ],
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmNnyL1103P1-ige28XU4ybnzu3bqxsP41XaJlr2QCvA&s=10",
+      "description": "This is for bachelor's",
+      "id": 5
+    },
+    {
+      "title": "Anu's Villa ",
       "category": "Villa",
       "ownerId": 3,
       "configuration": "2 BHK",
-      "locality": "Aluva",
+      "locality": "Vyttila",
       "furnishing": "Fully Furnished",
-      "rent": "6000",
+      "rent": "6500",
       "deposit": "12000",
-      "agreementPeriod": "12",
-      "availableFrom": "2027-01-04",
-      "bedrooms": "3",
+      "agreementPeriod": "6",
+      "availableFrom": "2027-01-03",
+      "bedrooms": "2",
       "bathrooms": "2",
-      "maxOccupants": "6",
-      "areaSqft": "1100",
+      "maxOccupants": "4",
+      "areaSqft": "900",
       "amenities": [
         "WiFi",
-        "Garden",
-        "Balcony",
-        "Power Backup",
         "Parking",
+        "Garden",
         "Modular Kitchen"
       ],
-      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx7MPOtFdB4APl_-ESuRRx61GxuCfi45DYEzd12q0LGw&s=10",
-      "description": "A spacious, fully furnished 1,100 sq. ft. villa available for rent in a prime location in Aluva. Ideal for families or a group of up to 6 occupants, offering comfortable living with easy access to major transit hubs.",
-      "id": 4
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNRt8mvr78G0D7ZZCagqn0RKuF3wwnuMAMZ6ElQRqTcyM6NRKnhdL8v-v-&s=10",
+      "description": "Nature friendly place",
+      "id": 6
     }
   ],
   "bookings": []
