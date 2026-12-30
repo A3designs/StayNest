@@ -1,7 +1,7 @@
 
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Heart, House } from 'lucide-react'
+import { Heart } from 'lucide-react'
 import { useDispatch, useSelector } from 'react-redux'
 import { getUserWishlist } from '../../service/allAPI'
 import { setWishlist } from '../../Redux/Slice/wishlistSlice'
@@ -29,20 +29,10 @@ function Header() {
         <Link
           to="/"
           aria-label="StayNest home"
-          className="flex shrink-0 items-center gap-2.5 rounded-md"
+          className="flex shrink-0 items-center rounded-md"
         >
-          <span className="inline-flex size-11 items-center justify-center rounded-md bg-sage text-primary">
-            <House size={22} />
-          </span>
-
-          <span className="leading-tight">
-            <span className="block text-lg font-bold tracking-tight text-white">
-              Stay<span className="text-sage">Nest</span>
-            </span>
-
-            <span className="hidden text-xs font-medium text-white/60 sm:block">
-              Homes for rent in Kochi
-            </span>
+          <span className="text-lg font-bold tracking-tight text-white">
+            Stay<span className="text-sage">Nest</span>
           </span>
         </Link>
 
@@ -61,27 +51,6 @@ function Header() {
             className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white xl:px-4"
           >
             All homes
-          </Link>
-
-          <Link
-            to="/properties?category=Apartment"
-            className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white xl:px-4"
-          >
-            Apartments
-          </Link>
-
-          <Link
-            to="/properties?category=Villa"
-            className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white xl:px-4"
-          >
-            Villas
-          </Link>
-
-          <Link
-            to="/properties?category=Room"
-            className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white xl:px-4"
-          >
-            Rooms
           </Link>
 
         </nav>

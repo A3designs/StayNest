@@ -8,7 +8,7 @@ import Button from '../UI/Button'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchProperty } from '../../Redux/Slice/propertySlice'
 
-function PropertyCard({ loc, wishlistIds }) {
+function PropertyCard({ loc, wishlistIds, property }) {
     const [location] = useState(() => {
         const user = JSON.parse(localStorage.getItem("logby"))
         return user.prefferedLocation || []
@@ -20,6 +20,9 @@ function PropertyCard({ loc, wishlistIds }) {
 
     // filter user clicked in my preffered location
     const result = useMemo(() => {
+        if (property) {
+            return [property]
+        }
         if (wishlistIds) {
             return allProperty.filter(item => wishlistIds.includes(item.id))
         }
@@ -27,11 +30,13 @@ function PropertyCard({ loc, wishlistIds }) {
             return allProperty.filter(item => location.includes(item.locality))
         }
         return allProperty
-    }, [allProperty, location, loc, wishlistIds])
+    }, [allProperty, location, loc, property, wishlistIds])
 
     useEffect(() => {
-        dispatch(fetchProperty())
-    }, [dispatch])
+        if (!property) {
+            dispatch(fetchProperty())
+        }
+    }, [dispatch, property])
 
     return (
         <>
