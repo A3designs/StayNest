@@ -31,14 +31,8 @@ function Header() {
           aria-label="StayNest home"
           className="flex shrink-0 items-center rounded-md"
         >
-          <span className="leading-tight">
-            <span className="block text-lg font-bold tracking-tight text-white">
-              Stay<span className="text-sage">Nest</span>
-            </span>
-
-            <span className="hidden text-xs font-medium text-white/60 sm:block">
-              Homes for rent in Kochi
-            </span>
+          <span className="text-lg font-bold tracking-tight text-white">
+            Stay<span className="text-sage">Nest</span>
           </span>
         </Link>
 
