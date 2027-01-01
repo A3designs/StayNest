@@ -24,15 +24,16 @@ const propertySlice = createSlice({
         },
         showAllProperty: (state) => {
             state.allProperty = state.filterProperty
-        },        
-        searchProperty:(state,action)=>{
-        state.allProperty=state.filterProperty.filter(item=>item.title.toLowerCase().includes(action.payload))
         },
-        searchLocation:(state,action)=>{
-        state.allProperty=state.filterProperty.filter(item=>item.locality.toLowerCase().includes(action.payload))
+
+        searchProperty: (state, action) => {
+            state.allProperty = state.filterProperty.filter(item => item.title.toLowerCase().includes(action.payload))
         },
-        searchCategory:(state,action)=>{
-        state.allProperty=state.filterProperty.filter(item=>item.category.toLowerCase().includes(action.payload))
+        searchLocation: (state, action) => {
+            state.allProperty = state.filterProperty.filter(item => item.locality.toLowerCase().includes(action.payload))
+        },
+        searchCategory: (state, action) => {
+            state.allProperty = state.filterProperty.filter(item => item.category.toLowerCase().includes(action.payload))
         },
         filterAmount: (state, action) => {
         state.allProperty = state.filterProperty.filter( item => Number(item.rent) <= Number(action.payload) )
@@ -47,5 +48,5 @@ const propertySlice = createSlice({
     }
 })
 
-export const { filterProperty, showAllProperty, searchProperty ,searchCategory , searchLocation, filterAmount } = propertySlice.actions
+export const { filterProperty, showAllProperty, searchProperty, searchCategory, searchLocation, filterAmount } = propertySlice.actions
 export default propertySlice.reducer

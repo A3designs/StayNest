@@ -17,8 +17,6 @@ export const dummyProperties = [
     availableFrom: '2026-12-20',
     agreementMonths: 11,
     depositAmount: 225000,
-    rating: 4.7,
-    reviewCount: 128,
     images: [
       'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
@@ -44,8 +42,6 @@ export const dummyProperties = [
     availableFrom: '2027-01-10',
     agreementMonths: 11,
     depositAmount: 124000,
-    rating: 4.8,
-    reviewCount: 86,
     images: [
       'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
@@ -71,8 +67,6 @@ export const dummyProperties = [
     availableFrom: '2026-12-18',
     agreementMonths: 11,
     depositAmount: 7500,
-    rating: 4.3,
-    reviewCount: 19,
     images: [
       'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80',
@@ -98,8 +92,6 @@ export const dummyProperties = [
     availableFrom: '2027-01-01',
     agreementMonths: 11,
     depositAmount: 40000,
-    rating: 4.6,
-    reviewCount: 74,
     images: [
       'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1200&q=80',
@@ -125,8 +117,6 @@ export const dummyProperties = [
     availableFrom: '2027-02-01',
     agreementMonths: 12,
     depositAmount: 136000,
-    rating: 4.8,
-    reviewCount: 57,
     images: [
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80',
@@ -152,8 +142,6 @@ export const dummyProperties = [
     availableFrom: '2027-01-05',
     agreementMonths: 11,
     depositAmount: 9000,
-    rating: 4.2,
-    reviewCount: 31,
     images: [
       'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80',
@@ -179,8 +167,6 @@ export const dummyProperties = [
     availableFrom: '2026-12-18',
     agreementMonths: 11,
     depositAmount: 52000,
-    rating: 4.5,
-    reviewCount: 43,
     images: [
       'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=80',
@@ -206,8 +192,6 @@ export const dummyProperties = [
     availableFrom: '2027-01-15',
     agreementMonths: 11,
     depositAmount: 90000,
-    rating: 4.7,
-    reviewCount: 38,
     images: [
       'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80',
@@ -233,8 +217,6 @@ export const dummyProperties = [
     availableFrom: '2026-12-25',
     agreementMonths: 6,
     depositAmount: 6500,
-    rating: 4.4,
-    reviewCount: 24,
     images: [
       'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80',

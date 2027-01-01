@@ -1,656 +1,235 @@
-import { useState } from 'react'
-import { formatINR, formatDate, getToday } from '../../utils/format'
+import { useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { SearchX, SlidersHorizontal, X } from 'lucide-react'
+import { Search, SearchX, X } from 'lucide-react'
+import { useDispatch, useSelector } from 'react-redux'
 import PropertyCard from '../../Components/Property/PropertyCard'
-import PropertyFilters from '../../Components/Property/PropertyFilters'
 import Button from '../../Components/UI/Button'
 import EmptyState from '../../Components/UI/EmptyState'
-import Modal from '../../Components/UI/Modal'
 import Pagination from '../../Components/UI/Pagination'
-import Select from '../../Components/UI/Select'
-import { dummyProperties } from '../../data/dummyProperties'
+import { inputClass } from '../../Components/UI/FormField'
+import { fetchProperty } from '../../Redux/Slice/propertySlice'
 
 const categories = ['All', 'Apartment', 'Villa', 'Room']
-
 const PAGE_SIZE = 6
 
-const sortOptions = [
- { value: 'recommended', label: 'Recommended' },
- { value: 'rent-asc', label: 'Rent: low to high' },
- { value: 'rent-desc', label: 'Rent: high to low' },
- { value: 'rating-desc', label: 'Rating: highest first' },
- { value: 'reviews-desc', label: 'Most reviewed' },
- { value: 'available-asc', label: 'Available soonest' },
- { value: 'area-desc', label: 'Largest area first' },
-]
-
-const parseListParam = (value) =>
- value ? value.split(',').filter(Boolean) : []
-
-// --- Read filter values from the URL ---
-// All filter/sort state lives in the URL so links are shareable
-// and the back button restores the previous filter set.
 function getFilters(searchParams) {
- const rentMinParam = searchParams.get('rentMin') ?? ''
- const rentMaxParam = searchParams.get('rentMax') ?? ''
- const parsedRentMin = rentMinParam ? Number(rentMinParam) : undefined
- const parsedRentMax = rentMaxParam ? Number(rentMaxParam) : undefined
- const rentMin =
- Number.isFinite(parsedRentMin) && parsedRentMin >= 0
- ? parsedRentMin
- : undefined
- const rentMax =
- Number.isFinite(parsedRentMax) && parsedRentMax >= 0
- ? parsedRentMax
- : undefined
- const requestedSort = searchParams.get('sort') ?? 'recommended'
+  const category = searchParams.get('category')
 
- return {
- search: searchParams.get('search') ?? '',
- category: searchParams.get('category') ?? 'All',
- moveIn: searchParams.get('moveIn') ?? '',
- selectedAreas: parseListParam(searchParams.get('areas')),
- selectedFurnishings: parseListParam(searchParams.get('furnishing')),
- selectedAmenities: parseListParam(searchParams.get('amenities')),
- bedrooms: searchParams.get('bedrooms') ?? '',
- bathrooms: searchParams.get('bathrooms') ?? '',
- occupants: searchParams.get('occupants') ?? '',
- agreement: searchParams.get('agreement') ?? '',
- rating: searchParams.get('rating') ?? '',
- availableNow: searchParams.get('availableNow') === 'true',
- rentMinParam,
- rentMaxParam,
- rentMin,
- rentMax,
- rentRangeInvalid:
- rentMin !== undefined && rentMax !== undefined && rentMin > rentMax,
- sort: sortOptions.some((option) => option.value === requestedSort)
- ? requestedSort
- : 'recommended',
- }
+  return {
+    search: searchParams.get('search') ?? '',
+    category: categories.includes(category) ? category : 'All',
+  }
 }
 
-// --- Apply filters ---
 function applyFilters(properties, filters) {
- const {
- search,
- category,
- moveIn,
- selectedAreas,
- selectedFurnishings,
- selectedAmenities,
- bedrooms,
- bathrooms,
- occupants,
- agreement,
- rating,
- availableNow,
- rentMin,
- rentMax,
- rentRangeInvalid,
- } = filters
- const today = getToday()
+  const searchText = filters.search.trim().toLowerCase()
 
- return properties.filter((property) => {
- if (category !== 'All' && property.category !== category) return false
- if (moveIn && property.availableFrom > moveIn) return false
- if (availableNow && property.availableFrom > today) return false
- if (selectedAreas.length && !selectedAreas.includes(property.area)) {
- return false
- }
- if (rentRangeInvalid) return false
- if (rentMin !== undefined && property.rent < rentMin) return false
- if (rentMax !== undefined && property.rent > rentMax) return false
- if (bedrooms === '4+') {
- if (property.bedrooms < 4) return false
- } else if (bedrooms && property.bedrooms !== Number(bedrooms)) {
- return false
- }
- if (bathrooms === '3+') {
- if (property.bathrooms < 3) return false
- } else if (bathrooms && property.bathrooms !== Number(bathrooms)) {
- return false
- }
- if (occupants && property.maxOccupants < Number(occupants)) return false
- if (
- selectedFurnishings.length &&
- !selectedFurnishings.includes(property.furnishing)
- ) {
- return false
- }
- if (agreement && property.agreementMonths !== Number(agreement)) {
- return false
- }
- if (rating && property.rating < Number(rating)) return false
- if (
- selectedAmenities.length &&
- !selectedAmenities.every((amenity) =>
- property.amenities.includes(amenity),
- )
- ) {
- return false
- }
- if (search) {
- const haystack =
- `${property.title} ${property.city} ${property.area} ${property.category} ${property.configuration}`.toLowerCase()
- if (!haystack.includes(search.trim().toLowerCase())) return false
- }
- return true
- })
+  return properties.filter((property) => {
+    if (filters.category !== 'All' && property.category !== filters.category) {
+      return false
+    }
+
+    if (!searchText) return true
+
+    const haystack =
+      `${property.title} ${property.locality} ${property.category} ${property.configuration}`.toLowerCase()
+
+    return haystack.includes(searchText)
+  })
 }
 
-// --- Sort (always on a copy, never mutating the source list) ---
-function sortProperties(properties, sortOption) {
- return [...properties].sort((firstProperty, secondProperty) => {
- switch (sortOption) {
- case 'rent-asc':
- return firstProperty.rent - secondProperty.rent
- case 'rent-desc':
- return secondProperty.rent - firstProperty.rent
- case 'rating-desc':
- return (
- secondProperty.rating - firstProperty.rating ||
- secondProperty.reviewCount - firstProperty.reviewCount
- )
- case 'reviews-desc':
- return secondProperty.reviewCount - firstProperty.reviewCount
- case 'available-asc':
- return firstProperty.availableFrom.localeCompare(
- secondProperty.availableFrom,
- )
- case 'area-desc':
- return secondProperty.areaSqft - firstProperty.areaSqft
- default:
- return 0
- }
- })
-}
-
-// --- Current page number (clamped to the pages that exist) ---
 function getCurrentPage(searchParams, totalPages) {
- const requestedPage = Number(searchParams.get('page') ?? 1)
- return Number.isInteger(requestedPage) && requestedPage >= 1
- ? Math.min(requestedPage, totalPages)
- : 1
-}
-
-// --- Active filter chips ---
-// One chip per active filter value; onRemove clears just that filter.
-function buildActiveChips(filters, { updateParams, toggleMultiParam }) {
- const {
- search,
- category,
- selectedAreas,
- rentMin,
- rentMax,
- bedrooms,
- bathrooms,
- occupants,
- selectedFurnishings,
- agreement,
- rating,
- selectedAmenities,
- availableNow,
- moveIn,
- } = filters
-
- const activeChips = []
- if (search) {
- activeChips.push({
- key: 'search',
- label: `Search: ${search}`,
- onRemove: () => updateParams({ search: '' }),
- })
- }
- if (category !== 'All') {
- activeChips.push({
- key: 'category',
- label: category,
- onRemove: () => updateParams({ category: '' }),
- })
- }
- selectedAreas.forEach((area) => {
- activeChips.push({
- key: `area-${area}`,
- label: area,
- onRemove: () => toggleMultiParam('areas', area),
- })
- })
- if (rentMin !== undefined || rentMax !== undefined) {
- const rentLabel =
- rentMin !== undefined && rentMax !== undefined
- ? `${formatINR(rentMin)}–${formatINR(rentMax)}`
- : rentMin !== undefined
- ? `${formatINR(rentMin)}+`
- : `Under ${formatINR(rentMax)}`
- activeChips.push({
- key: 'rent',
- label: `Rent ${rentLabel}`,
- onRemove: () => updateParams({ rentMin: '', rentMax: '' }),
- })
- }
- if (bedrooms) {
- activeChips.push({
- key: 'bedrooms',
- label: bedrooms === '4+' ? '4+ bedrooms' : `${bedrooms} bedroom${bedrooms === '1' ? '' : 's'}`,
- onRemove: () => updateParams({ bedrooms: '' }),
- })
- }
- if (bathrooms) {
- activeChips.push({
- key: 'bathrooms',
- label: bathrooms === '3+' ? '3+ bathrooms' : `${bathrooms} bathroom${bathrooms === '1' ? '' : 's'}`,
- onRemove: () => updateParams({ bathrooms: '' }),
- })
- }
- if (occupants) {
- activeChips.push({
- key: 'occupants',
- label: occupants === '1' ? '1+ occupant' : `${occupants}+ occupants`,
- onRemove: () => updateParams({ occupants: '' }),
- })
- }
- selectedFurnishings.forEach((furnishing) => {
- activeChips.push({
- key: `furnishing-${furnishing}`,
- label: furnishing,
- onRemove: () => toggleMultiParam('furnishing', furnishing),
- })
- })
- if (agreement) {
- activeChips.push({
- key: 'agreement',
- label: `${agreement} months agreement`,
- onRemove: () => updateParams({ agreement: '' }),
- })
- }
- if (rating) {
- activeChips.push({
- key: 'rating',
- label: `${rating}+ rating`,
- onRemove: () => updateParams({ rating: '' }),
- })
- }
- selectedAmenities.forEach((amenity) => {
- activeChips.push({
- key: `amenity-${amenity}`,
- label: amenity,
- onRemove: () => toggleMultiParam('amenities', amenity),
- })
- })
- if (availableNow) {
- activeChips.push({
- key: 'availableNow',
- label: 'Available now',
- onRemove: () => updateParams({ availableNow: '' }),
- })
- }
- if (moveIn) {
- activeChips.push({
- key: 'moveIn',
- label: `Move in by ${formatDate(moveIn)}`,
- onRemove: () => updateParams({ moveIn: '' }),
- })
- }
-
- return activeChips
+  const requestedPage = Number(searchParams.get('page') ?? 1)
+  return Number.isInteger(requestedPage) && requestedPage >= 1
+    ? Math.min(requestedPage, totalPages)
+    : 1
 }
 
 function AllProperties() {
- const [searchParams, setSearchParams] = useSearchParams()
- const [isFilterOpen, setIsFilterOpen] = useState(false)
+  const dispatch = useDispatch()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const searchInputRef = useRef(null)
+  const allProperties = useSelector(
+    (state) => state.propertyReducer.filterProperty,
+  )
 
- const filters = getFilters(searchParams)
- const {
- search,
- category,
- moveIn,
- selectedAreas,
- selectedFurnishings,
- selectedAmenities,
- bedrooms,
- bathrooms,
- occupants,
- agreement,
- rating,
- availableNow,
- rentMinParam,
- rentMaxParam,
- rentRangeInvalid,
- sort: sortOption,
- } = filters
+  useEffect(() => {
+    dispatch(fetchProperty())
+  }, [dispatch])
 
- // Draft inputs start from the URL. The key on PropertyFilters (below)
- // remounts the panel whenever the URL values change, so the drafts
- // stay in sync without any sync effect.
- const [searchInput, setSearchInput] = useState(search)
- const [rentMinInput, setRentMinInput] = useState(rentMinParam)
- const [rentMaxInput, setRentMaxInput] = useState(rentMaxParam)
- const filterPanelKey = `filters-${search}-${rentMinParam}-${rentMaxParam}`
+  const filters = getFilters(searchParams)
+  const filteredProperties = applyFilters(allProperties, filters)
 
- const updateParams = (updates) => {
- const params = new URLSearchParams(searchParams)
- if (!('page' in updates)) {
- params.delete('page')
- }
- Object.entries(updates).forEach(([key, value]) => {
- if (value) {
- params.set(key, value)
- } else {
- params.delete(key)
- }
- })
- setSearchParams(params)
- }
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProperties.length / PAGE_SIZE),
+  )
+  const currentPage = getCurrentPage(searchParams, totalPages)
+  const paginatedProperties = filteredProperties.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  )
 
- const toggleMultiParam = (param, value) => {
- const currentValues = parseListParam(searchParams.get(param))
- const nextValues = currentValues.includes(value)
- ? currentValues.filter((selectedValue) => selectedValue !== value)
- : [...currentValues, value]
- updateParams({ [param]: nextValues.join(',') })
- }
+  const updateParams = (updates) => {
+    const params = new URLSearchParams(searchParams)
 
- const handleSearchSubmit = (event) => {
- event.preventDefault()
- updateParams({ search: searchInput.trim() })
- }
+    if (!('page' in updates)) {
+      params.delete('page')
+    }
 
- const handleRentSubmit = (event) => {
- event.preventDefault()
- updateParams({ rentMin: rentMinInput.trim(), rentMax: rentMaxInput.trim() })
- }
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value) {
+        params.set(key, value)
+      } else {
+        params.delete(key)
+      }
+    })
 
- const handleRentPreset = (preset) => {
- setRentMinInput(preset.min)
- setRentMaxInput(preset.max)
- updateParams({ rentMin: preset.min, rentMax: preset.max })
- }
+    setSearchParams(params)
+  }
 
- const buildCategoryUrl = (value) => {
- const params = new URLSearchParams(searchParams)
- params.delete('page')
- if (value === 'All') {
- params.delete('category')
- } else {
- params.set('category', value)
- }
- const query = params.toString()
- return query ? `/properties?${query}` : '/properties'
- }
+  const handleSearchSubmit = (event) => {
+    event.preventDefault()
+    const search = new FormData(event.currentTarget).get('search') ?? ''
+    updateParams({ search: String(search).trim() })
+  }
 
- const filteredProperties = applyFilters(dummyProperties, filters)
- const sortedProperties = sortProperties(filteredProperties, sortOption)
+  const handleClearSearch = () => {
+    searchInputRef.current.value = ''
+    updateParams({ search: '' })
+  }
 
- const totalPages = Math.max(
- 1,
- Math.ceil(sortedProperties.length / PAGE_SIZE),
- )
- const currentPage = getCurrentPage(searchParams, totalPages)
- const paginatedProperties = sortedProperties.slice(
- (currentPage - 1) * PAGE_SIZE,
- currentPage * PAGE_SIZE,
- )
+  const buildCategoryUrl = (value) => {
+    const params = new URLSearchParams(searchParams)
+    params.delete('page')
 
- const buildPageHref = (page) => {
- const params = new URLSearchParams(searchParams)
- if (page <= 1) {
- params.delete('page')
- } else {
- params.set('page', String(page))
- }
- const query = params.toString()
- return query ? `/properties?${query}` : '/properties'
- }
+    if (value === 'All') {
+      params.delete('category')
+    } else {
+      params.set('category', value)
+    }
 
- const handlePageNavigate = () => {
- const prefersReducedMotion = window.matchMedia(
- '(prefers-reduced-motion: reduce)',
- ).matches
- document
- .getElementById('properties-results')
- ?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' })
- }
+    const query = params.toString()
+    return query ? `/properties?${query}` : '/properties'
+  }
 
- const activeChips = buildActiveChips(filters, {
- updateParams,
- toggleMultiParam,
- })
- const moveInQueryString = moveIn ? `?moveIn=${moveIn}` : ''
- const hasActiveFilters = activeChips.length > 0
+  const buildPageHref = (page) => {
+    const params = new URLSearchParams(searchParams)
 
- // Filter panel props, grouped by job: current URL values,
- // text-input drafts (applied on submit), and update actions.
- const filterValues = {
- selectedAreas,
- selectedFurnishings,
- selectedAmenities,
- bedrooms,
- bathrooms,
- occupants,
- agreement,
- rating,
- moveIn,
- availableNow,
- }
- const filterDrafts = {
- searchInput,
- onSearchInputChange: setSearchInput,
- onSearchSubmit: handleSearchSubmit,
- rentMinInput,
- onRentMinInputChange: setRentMinInput,
- rentMaxInput,
- onRentMaxInputChange: setRentMaxInput,
- onRentSubmit: handleRentSubmit,
- onRentPreset: handleRentPreset,
- rentRangeInvalid,
- }
- const filterActions = {
- onToggleMulti: toggleMultiParam,
- onFilterSelect: (key, value) => updateParams({ [key]: value }),
- onMoveInChange: (value) => updateParams({ moveIn: value }),
- onAvailableNowChange: (checked) =>
- updateParams({ availableNow: checked ? 'true' : '' }),
- }
+    if (page <= 1) {
+      params.delete('page')
+    } else {
+      params.set('page', String(page))
+    }
 
- return (
- <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
- <h1 className="page-title">All homes</h1>
- <p aria-live="polite" className="mt-2 tabular-nums text-primary/80">
- {sortedProperties.length}{' '}
- {sortedProperties.length === 1 ? 'home' : 'homes'} found
- {search && (
- <>
- {' '}
- for <span className="font-semibold text-primary">“{search}”</span>
- </>
- )}
- </p>
+    const query = params.toString()
+    return query ? `/properties?${query}` : '/properties'
+  }
 
- <div className="mt-6 flex flex-wrap items-center gap-2">
- {categories.map((value) => (
- <Link
- key={value}
- to={buildCategoryUrl(value)}
- aria-current={category === value ? 'true' : undefined}
- className={`inline-flex min-h-11 items-center rounded-md px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
- category === value
- ? 'bg-primary text-white'
- : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
- }`}
- >
- {value === 'All' ? 'All types' : value}
- </Link>
- ))}
- </div>
+  const handlePageNavigate = () => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
 
- <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
- <Button
- onClick={() => setIsFilterOpen(true)}
- className="px-5 lg:hidden"
- >
- <SlidersHorizontal size={18} />
- Filters
- {hasActiveFilters && (
- <span className="rounded-md bg-sage px-2 py-0.5 text-xs font-bold text-primary">
- {activeChips.length}
- </span>
- )}
- </Button>
+    document.getElementById('properties-results')?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
 
- <div className="flex items-center gap-2">
- <label htmlFor="sort-by" className="text-sm font-semibold text-primary">
- Sort by
- </label>
- <Select
- id="sort-by"
- ariaLabel="Sort by"
- value={sortOption}
- options={sortOptions}
- onChange={(event) =>
- updateParams({
- sort: event.target.value === 'recommended' ? '' : event.target.value,
- })
- }
- className="w-52 max-w-full"
- />
- </div>
- </div>
+  return (
+    <main className='mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8'>
+      <h1 className='page-title'>All homes</h1>
+      <p aria-live='polite' className='mt-2 tabular-nums text-primary/80'>
+        {filteredProperties.length}{' '}
+        {filteredProperties.length === 1 ? 'home' : 'homes'} found
+        {filters.search && (
+          <>
+            {' '}
+            for <span className='font-semibold text-primary'>“{filters.search}”</span>
+          </>
+        )}
+      </p>
 
- {hasActiveFilters && (
- <div className="mt-4 flex flex-wrap items-center gap-2">
- {activeChips.map((chip) => (
- <span
- key={chip.key}
- className="inline-flex max-w-full min-h-11 items-center gap-1.5 rounded-md bg-sage py-1 pl-3.5 pr-1.5 text-xs font-semibold text-primary"
- >
- <span className="min-w-0 truncate">{chip.label}</span>
- <button
- type="button"
- aria-label={`Remove ${chip.label} filter`}
- onClick={chip.onRemove}
- className="inline-flex size-8 shrink-0 items-center justify-center rounded-md transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
- >
- <X size={13} />
- </button>
- </span>
- ))}
- <Link
- to="/properties"
- className="text-sm font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
- >
- Clear all
- </Link>
- </div>
- )}
+      <form onSubmit={handleSearchSubmit} className='mt-6 flex flex-col gap-2 sm:flex-row'>
+        <div className='relative min-w-0 flex-1'>
+          <Search
+            size={17}
+            className='pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary'
+          />
+          <label htmlFor='property-search' className='sr-only'>
+            Search homes
+          </label>
+          <input
+            key={filters.search}
+            ref={searchInputRef}
+            id='property-search'
+            name='search'
+            type='text'
+            inputMode='search'
+            autoComplete='off'
+            defaultValue={filters.search}
+            placeholder='Search by locality, project or type'
+            className={`${inputClass} peer pl-10 pr-11`}
+          />
+          <button
+            type='button'
+            aria-label='Clear search'
+            onClick={handleClearSearch}
+            className='absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-primary/60 transition hover:bg-primary/5 hover:text-primary peer-placeholder-shown:invisible focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary'
+          >
+            <X size={16} />
+          </button>
+        </div>
+        <Button type='submit'>Search</Button>
+      </form>
 
- <div className="mt-8 flex items-start gap-8">
- <aside className="sticky top-28 hidden max-h-[calc(100vh-9rem)] w-72 shrink-0 overflow-y-auto overscroll-contain rounded-lg border border-transparent bg-white p-5 shadow-sm lg:block">
- <div className="flex items-center justify-between">
- <h2 className="flex items-center gap-2 text-base font-bold text-primary">
- <SlidersHorizontal size={18} className="text-secondary" />
- Filters
- </h2>
- {hasActiveFilters && (
- <Link
- to="/properties"
- className="text-xs font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
- >
- Clear all
- </Link>
- )}
- </div>
- <div className="mt-5">
- <PropertyFilters
- key={filterPanelKey}
- values={filterValues}
- drafts={filterDrafts}
- actions={filterActions}
- idPrefix="desktop-filters"
- />
- </div>
- </aside>
+      <div className='mt-5 flex flex-wrap items-center gap-2'>
+        {categories.map((value) => (
+          <Link
+            key={value}
+            to={buildCategoryUrl(value)}
+            aria-current={filters.category === value ? 'true' : undefined}
+            className={`inline-flex min-h-11 items-center rounded-md px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+              filters.category === value
+                ? 'bg-primary text-white'
+                : 'border border-primary/15 bg-white text-primary hover:bg-sage/30'
+            }`}
+          >
+            {value === 'All' ? 'All types' : value}
+          </Link>
+        ))}
+      </div>
 
- <section id="properties-results" className="min-w-0 flex-1 scroll-mt-32">
- {sortedProperties.length > 0 ? (
- <>
- <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
- {paginatedProperties.map((property) => (
- <PropertyCard
- key={property.id}
- property={property}
- moveInQueryString={moveInQueryString}
- />
- ))}
- </div>
- <div className="mt-10">
- <Pagination
- currentPage={currentPage}
- totalPages={totalPages}
- buildPageHref={buildPageHref}
- onNavigate={handlePageNavigate}
- />
- </div>
- </>
- ) : (
- <EmptyState
- icon={SearchX}
- title="No homes match your filters"
- text="Try removing a filter, widening the rent range or picking a later move-in date to see more apartments, villas and rooms."
- actionLabel="Clear all filters"
- actionTo="/properties"
- />
- )}
-
- {hasActiveFilters && sortedProperties.length > 0 && (
- <p className="mt-8 text-center text-sm text-primary/80">
- <Link
- to="/properties"
- className="font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
- >
- Clear all filters
- </Link>
- </p>
- )}
- </section>
- </div>
-
- <Modal
- isOpen={isFilterOpen}
- onClose={() => setIsFilterOpen(false)}
- title="Filters"
- variant="right"
- footer={
- <div className="flex gap-3">
- <Button
- variant="outline"
- href="/properties"
- className="flex-1"
- onClick={() => setIsFilterOpen(false)}
- >
- Clear all
- </Button>
- <Button
- className="flex-1"
- onClick={() => setIsFilterOpen(false)}
- >
- Show {sortedProperties.length}{' '}
- {sortedProperties.length === 1 ? 'home' : 'homes'}
- </Button>
- </div>
- }
- >
- <PropertyFilters
- key={filterPanelKey}
- values={filterValues}
- drafts={filterDrafts}
- actions={filterActions}
- idPrefix="mobile-filters"
- />
- </Modal>
- </main>
- )
+      <section id='properties-results' className='mt-8 scroll-mt-32'>
+        {filteredProperties.length > 0 ? (
+          <>
+            <div className='grid gap-5 sm:grid-cols-2 xl:grid-cols-3'>
+              {paginatedProperties.map((property) => (
+                <PropertyCard key={property.id} property={property} />
+              ))}
+            </div>
+            <div className='mt-10'>
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                buildPageHref={buildPageHref}
+                onNavigate={handlePageNavigate}
+              />
+            </div>
+          </>
+        ) : (
+          <EmptyState
+            icon={SearchX}
+            title='No homes found'
+            text='Try a different search or choose another property type.'
+            actionLabel='Show all homes'
+            actionTo='/properties'
+          />
+        )}
+      </section>
+    </main>
+  )
 }
 
 export default AllProperties
